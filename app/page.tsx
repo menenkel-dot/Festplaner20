@@ -13,7 +13,7 @@ import {
   Calendar, Clock, MapPin, Users, Plus, Trash2, CheckSquare, 
   Square, FileText, ClipboardList, Euro, Check, X, Share2, 
   ExternalLink, Menu, TrendingDown, TrendingUp, HelpCircle,
-  Copy, Armchair, Table2, ChevronRight, AlertCircle, Sparkles, Paperclip, FileDown,
+  Copy, Armchair, Table2, ChevronLeft, ChevronRight, AlertCircle, Sparkles, Paperclip, FileDown,
   LogIn, BarChart3, UserCog, ShieldCheck, Pencil, Mail, Send, Bell, Upload, Filter, ArrowUp, ArrowDown, QrCode, Phone, Package
 } from "lucide-react";
 import { jsPDF } from "jspdf";
@@ -175,6 +175,72 @@ interface FestDay {
   tableCount: number;
   gridCols: number;
   reservationTimes?: string[];
+}
+
+function FestivalDayStrip({ children, selectedId }: { children: React.ReactNode; selectedId: string }) {
+  const viewport = React.useRef<HTMLDivElement>(null);
+  const row = React.useRef<HTMLDivElement>(null);
+  const [overflow, setOverflow] = React.useState(false);
+  const [canLeft, setCanLeft] = React.useState(false);
+  const [canRight, setCanRight] = React.useState(false);
+
+  React.useEffect(() => {
+    const view = viewport.current!;
+    const content = row.current!;
+    const container = view.parentElement!;
+    const update = () => {
+      setOverflow(content.scrollWidth > container.clientWidth);
+      setCanLeft(view.scrollLeft > 1);
+      setCanRight(view.scrollLeft + view.clientWidth < view.scrollWidth - 1);
+    };
+    const observer = new ResizeObserver(update);
+    observer.observe(container);
+    observer.observe(view);
+    observer.observe(content);
+    view.addEventListener("scroll", update);
+    return () => {
+      observer.disconnect();
+      view.removeEventListener("scroll", update);
+    };
+  }, []);
+
+  React.useEffect(() => {
+    const view = viewport.current!;
+    const selected = view.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!selected) return;
+    const bounds = view.getBoundingClientRect();
+    const rect = selected.getBoundingClientRect();
+    if (rect.left < bounds.left || rect.right > bounds.right) {
+      view.scrollBy({ left: rect.left - bounds.left + (rect.width - bounds.width) / 2 });
+    }
+  }, [selectedId, overflow]);
+
+  const arrow = (left: boolean) => {
+    const Icon = left ? ChevronLeft : ChevronRight;
+    const label = left ? "Frühere Festtage anzeigen" : "Spätere Festtage anzeigen";
+    return (
+      <button type="button" title={label} aria-label={label} disabled={left ? !canLeft : !canRight}
+        className="grid h-10 w-9 shrink-0 place-items-center rounded-md border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-35"
+        onClick={() => {
+          const view = viewport.current!;
+          view.scrollBy({ left: (left ? -1 : 1) * view.clientWidth * 0.85, behavior: "smooth" });
+        }}>
+        <Icon size={18} />
+      </button>
+    );
+  };
+
+  return (
+    <div className="flex items-center gap-1">
+      {overflow && arrow(true)}
+      <div ref={viewport} className="min-w-0 flex-1 overflow-x-auto overscroll-x-contain rounded-lg bg-slate-100 [scrollbar-width:none]">
+        <div ref={row} role="group" aria-label="Festtag auswählen" className="flex w-max gap-1 p-1">
+          {children}
+        </div>
+      </div>
+      {overflow && arrow(false)}
+    </div>
+  );
 }
 
 interface FestInfo {
@@ -7461,7 +7527,7 @@ export default function Page() {
                         </h4>
                         
                         {/* Day Selector */}
-                        <div role="group" aria-label="Festtag auswählen" className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-1 bg-slate-100 p-1 rounded-lg">
+                        <FestivalDayStrip selectedId={adminResDayId}>
                           {(festInfo.daysConfig || []).map((day) => (
                             <button
                               key={day.id}
@@ -7470,7 +7536,7 @@ export default function Page() {
                                 setAdminResDayId(day.id);
                                 setAdminResTime(getReservationOptionsForDay(day.name)[0] || "");
                               }}
-                              className={`min-h-10 min-w-0 px-3 py-2 text-xs font-bold rounded-md transition-colors ${
+                              className={`min-h-10 shrink-0 whitespace-nowrap px-3 py-2 text-xs font-bold rounded-md transition-colors ${
                                 adminResDayId === day.id 
                                   ? "bg-white text-emerald-700 shadow-sm border border-slate-200" 
                                   : "text-slate-500 hover:text-slate-700"
@@ -7479,7 +7545,7 @@ export default function Page() {
                               {day.name}
                             </button>
                           ))}
-                        </div>
+                        </FestivalDayStrip>
                       </div>
 
                       {(() => {
