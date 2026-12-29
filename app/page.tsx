@@ -1,6 +1,7 @@
 ﻿'use client';
 
 import * as React from "react";
+import { AddButton, FormDialog } from "@/app/components/form-dialog";
 import { Manrope } from "next/font/google";
 import "./planner.css";
 import Image from "next/image";
@@ -696,6 +697,8 @@ export default function Page() {
   const [notification, setNotification] = React.useState<{message: string; type: "success" | "info" | "error"} | null>(null);
 
   // --- Dynamic Forms State ---
+  const [extraForm, setExtraForm] = React.useState<"field" | "account" | "category" | "user" | "role" | null>(null);
+  const formError = notification?.type === "error" ? notification.message : undefined;
   const [showProgForm, setShowProgForm] = React.useState(false);
   const [showCheckForm, setShowCheckForm] = React.useState(false);
   const [showProtoForm, setShowProtoForm] = React.useState(false);
@@ -775,6 +778,7 @@ export default function Page() {
   const [newShiftNotes, setNewShiftNotes] = React.useState("");
   const [editingShiftId, setEditingShiftId] = React.useState<string | null>(null);
   const [shiftDayFilter, setShiftDayFilter] = React.useState("Alle");
+  const [helperShiftId, setHelperShiftId] = React.useState<string | null>(null);
 
   // Reservierung Admin Form
   const [newResTableId, setNewResTableId] = React.useState(1);
@@ -1653,6 +1657,7 @@ export default function Page() {
         permissions: roleName.toLowerCase() === "admin" ? FULL_ADMIN_PERMISSION_IDS : newRolePermissions,
       });
       if (error) throw error;
+      setExtraForm(null);
       setNewRoleName("");
       setNewRoleDescription("");
       setNewRolePermissions(["dashboard", ...DASHBOARD_WIDGET_PERMISSION_IDS]);
@@ -1713,6 +1718,7 @@ export default function Page() {
         },
       });
       if (error) throw error;
+      setExtraForm(null);
       setNewUserEmail("");
       setNewUserPassword("");
       setNewUserFullName("");
@@ -2268,6 +2274,7 @@ export default function Page() {
     ]);
     setChecklistCategories(updated);
     saveToStorage("vfp_checklist_categories", updated);
+    setExtraForm(null);
     setNewChecklistCategoryName("");
     showToast("Kategorie angelegt.", "success");
   };
@@ -2895,7 +2902,13 @@ export default function Page() {
 
   // In-dashboard Manual Helper Adding
   const handleManualAddHelper = (shiftId: string, helperName: string) => {
-    if (!helperName.trim()) return;
+    const shift = shifts.find(item => item.id === shiftId);
+    if (!shift || !helperName.trim()) return;
+    if (shift.helpers.includes(helperName.trim())) {
+      showToast("Dieser Name ist bereits für die Schicht eingetragen.", "error");
+      return;
+    }
+    setHelperShiftId(null);
     const updated = shifts.map(s => {
       if (s.id === shiftId) {
         if (s.helpers.includes(helperName.trim())) return s;
@@ -2965,11 +2978,13 @@ export default function Page() {
     const normalized = next.map((field, index) => ({ ...field, sortOrder: index }));
     setReservationFields(normalized);
     saveToStorage("vfp_reservation_fields", normalized);
+    setExtraForm(null);
     resetReservationFieldForm();
     showToast(editingReservationFieldId ? "Reservierungsfeld aktualisiert." : "Reservierungsfeld angelegt.", "success");
   };
 
   const handleEditReservationField = (field: FestivalReservationField) => {
+    setExtraForm("field");
     setEditingReservationFieldId(field.id);
     setNewReservationFieldLabel(field.label);
     setNewReservationFieldType(field.fieldType);
@@ -3145,11 +3160,13 @@ export default function Page() {
 
     setFinanceAccounts(updated);
     saveToStorage("vfp_finance_accounts", updated);
+    setExtraForm(null);
     resetFinanceAccountForm();
     showToast(editingFinanceAccountId ? "Konto aktualisiert." : "Konto angelegt.", "success");
   };
 
   const handleEditFinanceAccount = (account: FinanceAccount) => {
+    setExtraForm("account");
     setEditingFinanceAccountId(account.id);
     setNewFinanceAccountName(account.name);
     setNewFinanceAccountBankName(account.bankName ?? "");
@@ -5099,7 +5116,7 @@ export default function Page() {
   const brand = <div className="fp-brand"><span aria-hidden="true">F<b>P</b></span>Fest<b>Planer</b></div>;
   return (
     <div className={`fp-planner min-h-screen antialiased ${plannerFont.className}`}>
-      <header className="fp-header sticky top-0 z-30 flex items-center gap-4 border-b border-slate-200 bg-white px-4 md:px-8">
+      <header className="fp-header sticky top-0 z-30 flex items-center gap-2 sm:gap-4 border-b border-slate-200 bg-white px-3 md:px-8">
         <button aria-label="Menü öffnen" aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen(true)} className="lg:hidden p-2 rounded-lg border border-slate-200">
           <Menu size={21} />
         </button>
@@ -5109,8 +5126,21 @@ export default function Page() {
           </h1>
           <p className="truncate text-xs text-slate-500">{[festivalName, festInfo.location].filter(Boolean).join(" · ")}</p>
         </div>
-        {festInfo.date && <span className="hidden sm:flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2 text-xs font-bold text-slate-600"><Calendar size={16}/>{festInfo.date}</span>}
-        <span className="fp-avatar" aria-hidden="true">{initials}</span>
+        {festInfo.date && <span className="hidden lg:flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2 text-xs font-bold text-slate-600"><Calendar size={16}/>{festInfo.date}</span>}
+        {activeTab === "info" && <AddButton onClick={() => { resetProgramForm(); setShowProgForm(true); }}>Programmpunkt anlegen</AddButton>}
+        {activeTab === "shifts" && (
+          <AddButton onClick={() => {
+            resetShiftForm();
+            const days = festInfo.daysConfig;
+            setNewShiftDay(days.find(day => day.name === shiftDayFilter)?.name ?? days[0]?.name ?? "");
+            setShowShiftForm(true);
+          }}>Schicht anlegen</AddButton>
+        )}
+        {activeTab === "invitations" && <AddButton onClick={() => { resetInvitationForm(); setShowInvitationForm(true); }}>Kontakt anlegen</AddButton>}
+        {activeTab === "contacts" && <AddButton onClick={() => { resetContactForm(); setShowContactForm(true); }}>Kontakt anlegen</AddButton>}
+        {activeTab === "reservations" && <AddButton onClick={() => setShowResForm(true)}>Reservierung anlegen</AddButton>}
+        {activeTab === "costs" && <AddButton onClick={() => setShowFinForm(true)}>Position anlegen</AddButton>}
+        <span className="hidden md:block"><span className="fp-avatar" aria-hidden="true">{initials}</span></span>
       </header>
 
       {/* Floating notifications for actions - Clean Minimalism */}
@@ -5642,8 +5672,9 @@ export default function Page() {
                         <span>Hier Fest planen:</span>
                       </div>
                       
-                      {isEditingFest ? (
-                        <div className="space-y-3 mt-2 pr-4">
+                      {isEditingFest && (
+                        <FormDialog title="Festdetails bearbeiten" error={formError} onClose={() => { setIsEditingFest(false); setEditedFest(festInfo); }}>
+                          <div className="space-y-3">
                           <input
                             type="text"
                             className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 w-full text-sm font-bold focus:ring-1 focus:ring-blue-600 focus:outline-none focus:bg-white"
@@ -5705,7 +5736,8 @@ export default function Page() {
                             </button>
                           </div>
                         </div>
-                      ) : (
+                      </FormDialog>
+                    )}
                         <div className="space-y-2">
                           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                             {festInfo.name || "Neues Vereinsfest"}
@@ -5726,17 +5758,14 @@ export default function Page() {
                             </div>
                           </div>
                         </div>
-                      )}
                     </div>
 
-                    {!isEditingFest && (
                       <button
                         onClick={() => setIsEditingFest(true)}
                         className="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors shrink-0 self-start sm:self-center"
                       >
                         Details bearbeiten
                       </button>
-                    )}
                   </div>
                 </div>
 
@@ -5744,7 +5773,7 @@ export default function Page() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                   
                   {/* Program Lineups */}
-                  <div className="lg:col-span-8 bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
+                  <div className="min-w-0 lg:col-span-12 bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
                     <h3 className="text-xs font-bold text-slate-400 tracking-wider uppercase flex items-center space-x-2">
                       <Clock className="w-4.5 h-4.5 text-blue-600" />
                       <span>Fest-Programm & Ablaufplan</span>
@@ -5787,40 +5816,8 @@ export default function Page() {
                     </div>
                   </div>
 
-                  {/* Add Program Item Sidebar */}
-                  <div className="lg:col-span-4 bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-                    {!showProgForm ? (
-                      <button
-                        onClick={() => {
-                          resetProgramForm();
-                          setShowProgForm(true);
-                        }}
-                        className="w-full h-full min-h-[120px] aspect-none border-2 border-dashed border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 rounded-xl flex flex-col items-center justify-center text-slate-500 hover:text-blue-600 transition-all space-y-2 group"
-                      >
-                        <div className="w-10 h-10 bg-slate-100 group-hover:bg-blue-100 rounded-full flex items-center justify-center transition-colors">
-                          <Plus className="w-5 h-5 text-slate-400 group-hover:text-blue-600 transition-colors" />
-                        </div>
-                        <span className="font-bold text-xs uppercase tracking-wider">Festtag/Programmpunkt hinzufügen</span>
-                      </button>
-                    ) : (
-                      <div className="space-y-4">
-                        <div className="flex items-center justify-between">
-                          <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center space-x-1.5">
-                            {editingProgramId ? (
-                              <Pencil className="w-4 h-4 text-blue-600" />
-                            ) : (
-                              <Plus className="w-4 h-4 text-blue-600" />
-                            )}
-                            <span>{editingProgramId ? "Programmpunkt bearbeiten" : "Programmpunkt hinzufügen"}</span>
-                          </h3>
-                          <button 
-                            onClick={handleCancelProgramForm}
-                            className="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-600 transition-colors"
-                          >
-                            <X className="w-4 h-4" />
-                          </button>
-                        </div>
-
+                  {showProgForm && (
+                    <FormDialog title={editingProgramId ? "Programmpunkt bearbeiten" : "Programmpunkt anlegen"} error={formError} onClose={handleCancelProgramForm}>
                         <form onSubmit={handleSaveProgram} className="space-y-3">
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <div>
@@ -5896,9 +5893,8 @@ export default function Page() {
                             {editingProgramId ? "Änderungen speichern" : "Speichern"}
                           </button>
                         </form>
-                      </div>
-                    )}
-                  </div>
+                    </FormDialog>
+                  )}
 
                 </div>
               </motion.div>
@@ -5916,11 +5912,12 @@ export default function Page() {
                 
                 {/* CHECKLISTS (LEFT OR CO-8) */}
                 <div className="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-6 space-y-4">
-                  <div className="flex justify-between items-center pb-2 border-b border-slate-200">
+                  <div className="flex flex-wrap gap-2 justify-between items-center pb-2 border-b border-slate-200">
                     <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center space-x-2">
                       <ClipboardList className="w-4.5 h-4.5 text-blue-600" />
                       <span>Festausschuss-Checkliste ({checklistProgress}% gelöst)</span>
                     </h3>
+                    <AddButton onClick={() => setShowCheckForm(true)}>Aufgabe anlegen</AddButton>
                   </div>
 
                   <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-3">
@@ -6000,38 +5997,47 @@ export default function Page() {
                       <span className="text-[10px] font-medium text-slate-400">{checklistCategories.length} Kategorien</span>
                     </summary>
                     <div className="border-t border-slate-200 p-3 space-y-3">
-                      <form onSubmit={handleAddChecklistCategory} className="flex flex-col gap-2 sm:flex-row">
-                        <label className="flex-1 space-y-1">
-                          <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Neue Kategorie</span>
-                          <input
-                            type="text"
-                            maxLength={80}
-                            value={newChecklistCategoryName}
-                            onChange={(event) => setNewChecklistCategoryName(event.target.value)}
-                            placeholder="z.B. Infrastruktur"
-                            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
-                          />
-                        </label>
-                        <button type="submit" className="self-end rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800 sm:w-auto w-full">
-                          Kategorie anlegen
-                        </button>
-                      </form>
+                      <div className="flex justify-end">
+                        <AddButton onClick={() => setExtraForm("category")}>Kategorie anlegen</AddButton>
+                      </div>
+                      {extraForm === "category" && (
+                        <FormDialog title="Kategorie anlegen" error={formError} busy={userAdminLoading} onClose={() => { setExtraForm(null); }}>
+                          <form onSubmit={handleAddChecklistCategory} className="space-y-3">
+                            <label className="flex-1 space-y-1">
+                              <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Neue Kategorie</span>
+                              <input
+                                type="text"
+                                maxLength={80}
+                                value={newChecklistCategoryName}
+                                onChange={(event) => setNewChecklistCategoryName(event.target.value)}
+                                placeholder="z.B. Infrastruktur"
+                                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                              />
+                            </label>
+                            <button type="submit" className="self-end rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800 sm:w-auto w-full">
+                              Kategorie anlegen
+                            </button>
+                          </form>
+                        </FormDialog>
+                      )}
 
                       <div className="space-y-2">
                         {orderedChecklistCategories.map((category, index) => (
                           <div key={category.id} className="flex flex-col gap-2 rounded-lg border border-slate-200 bg-slate-50 p-2 sm:flex-row sm:items-center">
                             {editingChecklistCategoryId === category.id ? (
-                              <form onSubmit={handleSaveChecklistCategory} className="flex min-w-0 flex-1 gap-2">
-                                <input
-                                  type="text"
-                                  maxLength={80}
-                                  value={editingChecklistCategoryName}
-                                  onChange={(event) => setEditingChecklistCategoryName(event.target.value)}
-                                  className="min-w-0 flex-1 rounded-md border border-blue-200 bg-white px-2 py-1.5 text-xs text-slate-700 focus:outline-none focus:ring-1 focus:ring-blue-600"
-                                  autoFocus
-                                />
-                                <button type="submit" className="rounded-md bg-blue-600 px-2.5 py-1.5 text-xs font-semibold text-white">Speichern</button>
-                              </form>
+                              <FormDialog title="Kategorie umbenennen" error={formError} onClose={() => setEditingChecklistCategoryId(null)}>
+                                <form onSubmit={handleSaveChecklistCategory} className="flex flex-col gap-2 sm:flex-row">
+                                  <input
+                                    type="text"
+                                    maxLength={80}
+                                    value={editingChecklistCategoryName}
+                                    onChange={(event) => setEditingChecklistCategoryName(event.target.value)}
+                                    className="min-w-0 flex-1 rounded-md border border-blue-200 bg-white px-2 py-1.5 text-xs text-slate-700 focus:outline-none focus:ring-1 focus:ring-blue-600"
+                                    autoFocus
+                                  />
+                                  <button type="submit" className="rounded-md bg-blue-600 px-2.5 py-1.5 text-xs font-semibold text-white">Speichern</button>
+                                </form>
+                              </FormDialog>
                             ) : (
                               <div className="min-w-0 flex-1">
                                 <p className="truncate text-xs font-semibold text-slate-800">{category.name}</p>
@@ -6164,27 +6170,9 @@ export default function Page() {
                     )}
                   </div>
 
-                  {/* Add Checklist task mini form */}
-                  {!showCheckForm ? (
-                    <button
-                      onClick={() => setShowCheckForm(true)}
-                      className="w-full mt-4 py-3 border-2 border-dashed border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 rounded-lg flex items-center justify-center space-x-2 text-slate-500 hover:text-blue-600 transition-all group"
-                    >
-                      <Plus className="w-4 h-4 text-slate-400 group-hover:text-blue-600" />
-                      <span className="font-bold text-xs uppercase tracking-wider">Aufgabe hinzufügen</span>
-                    </button>
-                  ) : (
-                    <form onSubmit={handleAddChecklist} className="mt-4 pt-2 bg-slate-50 rounded-lg p-4 border border-slate-200 space-y-3">
-                      <div className="flex justify-between items-center mb-2">
-                        <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Schnellaufgabe hinzufügen:</span>
-                        <button 
-                          type="button"
-                          onClick={() => setShowCheckForm(false)}
-                          className="p-1 hover:bg-slate-200 rounded text-slate-400 transition-colors"
-                        >
-                          <X className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
+                  {showCheckForm && (
+                    <FormDialog title="Aufgabe anlegen" error={formError} onClose={() => setShowCheckForm(false)}>
+                      <form onSubmit={handleAddChecklist} className="space-y-3">
                       <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
                         <div className="sm:col-span-8">
                           <input
@@ -6235,6 +6223,7 @@ export default function Page() {
                         </button>
                       </div>
                     </form>
+                    </FormDialog>
                   )}
                 </div>
 
@@ -6243,10 +6232,13 @@ export default function Page() {
                   
                   {/* Meeting Minutes Cards */}
                   <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
-                    <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center space-x-2">
-                      <FileText className="w-4.5 h-4.5 text-blue-600" />
-                      <span>Sitzungsprotokolle</span>
-                    </h3>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center space-x-2">
+                        <FileText className="w-4.5 h-4.5 text-blue-600" />
+                        <span>Sitzungsprotokolle</span>
+                      </h3>
+                      <AddButton onClick={() => { resetProtocolForm(); setShowProtoForm(true); }}>Protokoll anlegen</AddButton>
+                    </div>
 
                     <div className="space-y-3.5 max-h-[360px] overflow-y-auto pr-1">
                       {protocols.map((p) => (
@@ -6316,40 +6308,10 @@ export default function Page() {
                     </div>
                   </div>
 
-                  {/* Add Protocol Form */}
-                  <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-                    {!showProtoForm ? (
-                      <button
-                        onClick={() => {
-                          resetProtocolForm();
-                          setShowProtoForm(true);
-                        }}
-                        className="w-full h-full min-h-[120px] aspect-none border-2 border-dashed border-slate-200 hover:border-slate-400 hover:bg-slate-50/50 rounded-xl flex flex-col items-center justify-center text-slate-500 hover:text-slate-700 transition-all space-y-2 group"
-                      >
-                        <div className="w-10 h-10 bg-slate-100 group-hover:bg-slate-200 rounded-full flex items-center justify-center transition-colors">
-                          <Plus className="w-5 h-5 text-slate-400 group-hover:text-slate-600 transition-colors" />
-                        </div>
-                        <span className="font-bold text-xs uppercase tracking-wider">Sitzung dokumentieren</span>
-                      </button>
-                    ) : (
-                      <div className="space-y-4">
-                        <div className="flex items-center justify-between">
-                          <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                            {editingProtocolId ? "Protokoll bearbeiten" : "Sitzung dokumentieren"}
-                          </h3>
-                          <button
-                            onClick={() => {
-                              resetProtocolForm();
-                              setShowProtoForm(false);
-                            }}
-                            className="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-600 transition-colors"
-                          >
-                            <X className="w-4 h-4" />
-                          </button>
-                        </div>
-                        
+                  {showProtoForm && (
+                    <FormDialog title={editingProtocolId ? "Protokoll bearbeiten" : "Protokoll anlegen"} error={formError} onClose={() => { resetProtocolForm(); setShowProtoForm(false); }}>
                         <form onSubmit={handleSaveProtocol} className="space-y-2.5">
-                          <div className="grid grid-cols-2 gap-2">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <input
                               type="text"
                               className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-705 placeholder-slate-400 focus:bg-white"
@@ -6424,9 +6386,8 @@ export default function Page() {
                             {editingProtocolId ? "Änderungen speichern" : "Sitzung speichern"}
                           </button>
                         </form>
-                      </div>
-                    )}
-                  </div>
+                    </FormDialog>
+                  )}
 
                 </div>
 
@@ -6442,7 +6403,7 @@ export default function Page() {
                 exit={{ opacity: 0, y: -10 }}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-6"
               >
-                <div className="lg:col-span-8 rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+                <div className="min-w-0 lg:col-span-12 rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
                   <div className="flex flex-col gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
                     <h3 className="flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-slate-400">
                       <Mail className="h-4.5 w-4.5 text-blue-600" />
@@ -6550,33 +6511,8 @@ export default function Page() {
                   )}
                 </div>
 
-                <div className="lg:col-span-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-                  {!showInvitationForm ? (
-                    <button
-                      type="button"
-                      onClick={() => setShowInvitationForm(true)}
-                      className="flex min-h-[160px] w-full flex-col items-center justify-center space-y-2 rounded-xl border-2 border-dashed border-slate-200 text-slate-500 transition-all hover:border-slate-400 hover:bg-slate-50/50 hover:text-slate-700"
-                    >
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100">
-                        <Plus className="h-5 w-5 text-slate-400" />
-                      </div>
-                      <span className="text-xs font-bold uppercase tracking-wider">Kontakt hinzufügen</span>
-                    </button>
-                  ) : (
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                          {editingInvitationId ? "Kontakt bearbeiten" : "Kontakt hinzufügen"}
-                        </h3>
-                        <button
-                          type="button"
-                          onClick={handleCancelInvitationForm}
-                          className="rounded p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
-                        >
-                          <X className="h-4 w-4" />
-                        </button>
-                      </div>
-
+                {showInvitationForm && (
+                  <FormDialog title={editingInvitationId ? "Kontakt bearbeiten" : "Kontakt anlegen"} error={formError} busy={userAdminLoading} onClose={handleCancelInvitationForm}>
                       <form onSubmit={handleSaveInvitation} className="space-y-3">
                         <label className="block space-y-1">
                           <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">E-Mail *</span>
@@ -6688,9 +6624,8 @@ export default function Page() {
                           {editingInvitationId ? "Kontakt speichern" : "Kontakt anlegen"}
                         </button>
                       </form>
-                    </div>
-                  )}
-                </div>
+                  </FormDialog>
+                )}
               </motion.div>
             )}
 
@@ -6703,7 +6638,7 @@ export default function Page() {
                 exit={{ opacity: 0, y: -10 }}
                 className="grid grid-cols-1 gap-6 lg:grid-cols-12"
               >
-                <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-8">
+                <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm min-w-0 lg:col-span-12">
                   <div className="flex flex-col gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                       <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -6712,17 +6647,6 @@ export default function Page() {
                       </h3>
                       <p className="mt-1 text-xs text-slate-500">Ansprechpartner, die der Verein für die Festplanung benötigt.</p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        resetContactForm();
-                        setShowContactForm(true);
-                      }}
-                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-white hover:bg-slate-800 lg:hidden"
-                    >
-                      <Plus className="h-3.5 w-3.5" />
-                      Kontakt hinzufügen
-                    </button>
                   </div>
 
                   <input
@@ -6797,37 +6721,8 @@ export default function Page() {
                   )}
                 </div>
 
-                <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-4">
-                  {!showContactForm ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        resetContactForm();
-                        setShowContactForm(true);
-                      }}
-                      className="flex min-h-[190px] w-full flex-col items-center justify-center space-y-2 rounded-xl border-2 border-dashed border-slate-200 text-slate-500 transition-all hover:border-slate-400 hover:bg-slate-50/50 hover:text-slate-700"
-                    >
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100">
-                        <Plus className="h-5 w-5 text-slate-400" />
-                      </div>
-                      <span className="text-xs font-bold uppercase tracking-wider">Kontakt hinzufügen</span>
-                    </button>
-                  ) : (
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                          {editingContactId ? "Kontakt bearbeiten" : "Kontakt hinzufügen"}
-                        </h3>
-                        <button
-                          type="button"
-                          onClick={handleCancelContactForm}
-                          className="rounded p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
-                          aria-label="Formular schließen"
-                        >
-                          <X className="h-4 w-4" />
-                        </button>
-                      </div>
-
+                {showContactForm && (
+                  <FormDialog title={editingContactId ? "Kontakt bearbeiten" : "Kontakt anlegen"} error={formError} busy={contactSaving} onClose={handleCancelContactForm}>
                       <form onSubmit={handleSaveContact} className="space-y-3">
                         <label className="block space-y-1">
                           <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Funktion</span>
@@ -6897,9 +6792,8 @@ export default function Page() {
                           {contactSaving ? "Wird gespeichert ..." : editingContactId ? "Kontakt speichern" : "Kontakt anlegen"}
                         </button>
                       </form>
-                    </div>
-                  )}
-                </div>
+                  </FormDialog>
+                )}
               </motion.div>
             )}
 
@@ -6959,7 +6853,7 @@ export default function Page() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                   
                   {/* Shifts status and list */}
-                  <div className="lg:col-span-8 bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
+                  <div className="min-w-0 lg:col-span-12 bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-100 flex-wrap">
                       <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center space-x-2">
                         <Users className="w-4.5 h-4.5 text-blue-600" />
@@ -7106,34 +7000,23 @@ export default function Page() {
                                       )}
                                     </div>
 
-                                    {/* Simple quick field to add help */}
                                     {spotsLeft > 0 && (
-                                      <div className="pt-1.5 flex items-center space-x-1">
-                                        <input
-                                          id={`input-helper-${s.id}`}
-                                          type="text"
-                                          placeholder="Name eintragen..."
-                                          className="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-700 flex-1 focus:ring-1 focus:ring-blue-600 focus:outline-none transition-all"
-                                          onKeyDown={(e) => {
-                                            if (e.key === "Enter") {
-                                              const val = (e.target as HTMLInputElement).value;
-                                              handleManualAddHelper(s.id, val);
-                                              (e.target as HTMLInputElement).value = "";
-                                            }
-                                          }}
-                                        />
-                                        <button
-                                          onClick={() => {
-                                            const inputEl = document.getElementById(`input-helper-${s.id}`) as HTMLInputElement;
-                                            if (inputEl && inputEl.value.trim()) {
-                                              handleManualAddHelper(s.id, inputEl.value);
-                                              inputEl.value = "";
-                                            }
-                                          }}
-                                          className="bg-slate-200 hover:bg-slate-300 text-slate-700 px-2 py-1.5 rounded-lg text-xs"
-                                        >
-                                          +
-                                        </button>
+                                      <div className="flex justify-end">
+                                        <AddButton onClick={() => setHelperShiftId(s.id)}>Helfer eintragen</AddButton>
+                                        {helperShiftId === s.id && (
+                                          <FormDialog title="Helfer eintragen" error={formError} onClose={() => setHelperShiftId(null)}>
+                                            <form className="space-y-4" onSubmit={(event) => {
+                                              event.preventDefault();
+                                              handleManualAddHelper(s.id, String(new FormData(event.currentTarget).get("helper") ?? ""));
+                                            }}>
+                                              <p className="text-sm font-bold">{s.role} · {s.day} · {s.time}</p>
+                                              <label className="block text-sm">Name
+                                                <input name="helper" required pattern=".*\S.*" className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2" />
+                                              </label>
+                                              <button type="submit" className="w-full rounded-lg bg-blue-600 py-2 text-sm font-bold text-white">Eintragen</button>
+                                            </form>
+                                          </FormDialog>
+                                        )}
                                       </div>
                                     )}
                                   </div>
@@ -7146,40 +7029,19 @@ export default function Page() {
                     </div>
                   </div>
 
-                  {/* Add Shift Sidebar */}
-                  <div className="lg:col-span-4 bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-                    {!showShiftForm ? (
-                      <button
-                        onClick={() => {
-                          resetShiftForm();
-                          setShowShiftForm(true);
-                        }}
-                        className="w-full h-full min-h-[120px] aspect-none border-2 border-dashed border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 rounded-xl flex flex-col items-center justify-center text-slate-500 hover:text-blue-600 transition-all space-y-2 group"
-                      >
-                        <div className="w-10 h-10 bg-slate-100 group-hover:bg-blue-100 rounded-full flex items-center justify-center transition-colors">
-                          <Plus className="w-5 h-5 text-slate-400 group-hover:text-blue-600 transition-colors" />
+                  {showShiftForm && (
+                    <FormDialog title={editingShiftId ? "Schicht bearbeiten" : "Schicht anlegen"} error={formError} onClose={handleCancelShiftForm}>
+                      {!festInfo.daysConfig.length ? (
+                        <div className="space-y-4 text-sm">
+                          <p>Für eine Schicht wird zuerst ein Festtag benötigt.</p>
+                          {hasPermission("info") && (
+                            <button type="button" className="rounded-lg bg-blue-600 px-4 py-2 font-bold text-white"
+                              onClick={() => { handleCancelShiftForm(); openTab("info"); }}>
+                              Zum Festprogramm
+                            </button>
+                          )}
                         </div>
-                        <span className="font-bold text-xs uppercase tracking-wider">Schicht ausschreiben</span>
-                      </button>
-                    ) : (
-                      <div className="space-y-4">
-                        <div className="flex items-center justify-between">
-                          <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center space-x-1.5">
-                            {editingShiftId ? (
-                              <Pencil className="w-4 h-4 text-blue-600" />
-                            ) : (
-                              <Plus className="w-4 h-4 text-blue-600" />
-                            )}
-                            <span>{editingShiftId ? "Schicht bearbeiten" : "Schicht ausschreiben"}</span>
-                          </h3>
-                          <button 
-                            onClick={handleCancelShiftForm}
-                            className="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-600 transition-colors"
-                          >
-                            <X className="w-4 h-4" />
-                          </button>
-                        </div>
-                        
+                      ) : (
                         <form onSubmit={handleSaveShift} className="space-y-3">
                           <div>
                             <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
@@ -7274,12 +7136,12 @@ export default function Page() {
                             type="submit"
                             className="w-full bg-blue-600 hover:bg-blue-750 text-white font-semibold py-2 px-4 rounded-lg shadow-sm transition-colors text-xs uppercase"
                           >
-                            {editingShiftId ? "Änderungen speichern" : "Schicht veröffentlichen"}
+                            {editingShiftId ? "Änderungen speichern" : "Schicht anlegen"}
                           </button>
                         </form>
-                      </div>
-                    )}
-                  </div>
+                      )}
+                    </FormDialog>
+                  )}
 
                 </div>
               </motion.div>
@@ -7358,71 +7220,68 @@ export default function Page() {
                     </div>
                   </summary>
                   <div className="border-t border-slate-100 p-5 sm:p-6 space-y-5">
-                    <form onSubmit={handleSaveReservationField} className="rounded-lg border border-slate-200 bg-slate-50 p-4 space-y-3">
-                      <div className="flex items-center justify-between gap-3">
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600">
-                          {editingReservationFieldId ? "Feld bearbeiten" : "Neues Feld"}
-                        </h4>
-                        {editingReservationFieldId && (
-                          <button type="button" onClick={resetReservationFieldForm} className="text-xs font-semibold text-slate-500 hover:text-slate-800">
-                            Abbrechen
-                          </button>
-                        )}
-                      </div>
-                      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                        <label className="space-y-1">
-                          <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Bezeichnung *</span>
-                          <input
-                            type="text"
-                            maxLength={100}
-                            value={newReservationFieldLabel}
-                            onChange={(event) => setNewReservationFieldLabel(event.target.value)}
-                            placeholder="z.B. Anzahl Weißwürste"
-                            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 focus:outline-none focus:ring-1 focus:ring-emerald-600"
-                          />
-                        </label>
-                        <label className="space-y-1">
-                          <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Feldart *</span>
-                          <select
-                            value={newReservationFieldType}
-                            onChange={(event) => setNewReservationFieldType(event.target.value as ReservationFieldType)}
-                            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 focus:outline-none focus:ring-1 focus:ring-emerald-600"
-                          >
-                            <option value="number">Anzahl</option>
-                            <option value="boolean">Ja / Nein</option>
-                            <option value="text">Freitext</option>
-                          </select>
-                        </label>
-                      </div>
-                      <label className="space-y-1 block">
-                        <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Hilfetext</span>
-                        <input
-                          type="text"
-                          maxLength={200}
-                          value={newReservationFieldHelpText}
-                          onChange={(event) => setNewReservationFieldHelpText(event.target.value)}
-                          placeholder="Optionale Erklärung oder Beispielangabe"
-                          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 focus:outline-none focus:ring-1 focus:ring-emerald-600"
-                        />
-                      </label>
-                      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                        <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700">
-                          <input
-                            type="checkbox"
-                            checked={newReservationFieldRequired}
-                            onChange={(event) => setNewReservationFieldRequired(event.target.checked)}
-                            className="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
-                          />
-                          Pflichtfeld
-                        </label>
-                        <button
-                          type="submit"
-                          className="w-full rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 sm:w-auto"
-                        >
-                          {editingReservationFieldId ? "Änderungen speichern" : "Feld anlegen"}
-                        </button>
-                      </div>
-                    </form>
+                    <div className="flex justify-end">
+                      <AddButton onClick={() => setExtraForm("field")}>Feld anlegen</AddButton>
+                    </div>
+                    {extraForm === "field" && (
+                      <FormDialog title={editingReservationFieldId ? "Feld bearbeiten" : "Feld anlegen"} error={formError} busy={userAdminLoading} onClose={() => { resetReservationFieldForm(); setExtraForm(null); }}>
+                        <form onSubmit={handleSaveReservationField} className="rounded-lg border border-slate-200 bg-slate-50 p-4 space-y-3">
+                          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                            <label className="space-y-1">
+                              <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Bezeichnung *</span>
+                              <input
+                                type="text"
+                                maxLength={100}
+                                value={newReservationFieldLabel}
+                                onChange={(event) => setNewReservationFieldLabel(event.target.value)}
+                                placeholder="z.B. Anzahl Weißwürste"
+                                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                              />
+                            </label>
+                            <label className="space-y-1">
+                              <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Feldart *</span>
+                              <select
+                                value={newReservationFieldType}
+                                onChange={(event) => setNewReservationFieldType(event.target.value as ReservationFieldType)}
+                                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                              >
+                                <option value="number">Anzahl</option>
+                                <option value="boolean">Ja / Nein</option>
+                                <option value="text">Freitext</option>
+                              </select>
+                            </label>
+                          </div>
+                          <label className="space-y-1 block">
+                            <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Hilfetext</span>
+                            <input
+                              type="text"
+                              maxLength={200}
+                              value={newReservationFieldHelpText}
+                              onChange={(event) => setNewReservationFieldHelpText(event.target.value)}
+                              placeholder="Optionale Erklärung oder Beispielangabe"
+                              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                            />
+                          </label>
+                          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                            <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700">
+                              <input
+                                type="checkbox"
+                                checked={newReservationFieldRequired}
+                                onChange={(event) => setNewReservationFieldRequired(event.target.checked)}
+                                className="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                              />
+                              Pflichtfeld
+                            </label>
+                            <button
+                              type="submit"
+                              className="w-full rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 sm:w-auto"
+                            >
+                              {editingReservationFieldId ? "Änderungen speichern" : "Feld anlegen"}
+                            </button>
+                          </div>
+                        </form>
+                      </FormDialog>
+                    )}
 
                     <div className="space-y-2">
                       {reservationFields.map((field, index) => (
@@ -7466,7 +7325,7 @@ export default function Page() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                   
                   {/* Reservations checklist with approve action */}
-                  <div className="lg:col-span-8 space-y-4">
+                  <div className="min-w-0 lg:col-span-12 space-y-4">
 
                     {/* Active reservations list */}
                     <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
@@ -7835,33 +7694,8 @@ export default function Page() {
 
                   </div>
 
-                  {/* Add manual reservation Sidebar */}
-                  <div className="lg:col-span-4 bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-                    {!showResForm ? (
-                      <button
-                        onClick={() => setShowResForm(true)}
-                        className="w-full h-full min-h-[120px] aspect-none border-2 border-dashed border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/50 rounded-xl flex flex-col items-center justify-center text-slate-500 hover:text-emerald-600 transition-all space-y-2 group"
-                      >
-                        <div className="w-10 h-10 bg-slate-100 group-hover:bg-emerald-100 rounded-full flex items-center justify-center transition-colors">
-                          <Plus className="w-5 h-5 text-slate-400 group-hover:text-emerald-600 transition-colors" />
-                        </div>
-                        <span className="font-bold text-xs uppercase tracking-wider">Manuelle Reservierung</span>
-                      </button>
-                    ) : (
-                      <div className="space-y-4">
-                        <div className="flex items-center justify-between">
-                          <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center space-x-1.5">
-                            <Plus className="w-4 h-4 text-emerald-600" />
-                            <span>Manuelle Reservierung</span>
-                          </h3>
-                          <button 
-                            onClick={() => setShowResForm(false)}
-                            className="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-600 transition-colors"
-                          >
-                            <X className="w-4 h-4" />
-                          </button>
-                        </div>
-
+                  {showResForm && (
+                    <FormDialog title="Reservierung anlegen" error={formError} onClose={() => setShowResForm(false)}>
                         <form onSubmit={handleAddReservation} className="space-y-3">
                           <div>
                             <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
@@ -8114,9 +7948,8 @@ export default function Page() {
                             Eintragen
                           </button>
                         </form>
-                      </div>
-                    )}
-                  </div>
+                    </FormDialog>
+                  )}
 
                 </div>
               </motion.div>
@@ -8468,66 +8301,67 @@ export default function Page() {
                     </span>
                   </summary>
                   <div className="space-y-5 border-t border-slate-200 px-6 pb-6 pt-5">
-                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-4">
-                      <div>
-                        <h3 className="text-sm font-bold text-slate-900">Neuer Benutzer</h3>
-                        <p className="mt-1 text-xs leading-relaxed text-slate-500">Erstelle einen Login für diesen Verein und weise direkt eine Rolle zu.</p>
-                      </div>
-                      <form onSubmit={handleCreateUser} className="space-y-3">
-                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                          <label className="block space-y-1">
-                            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Vollständiger Name</span>
-                            <input
-                              type="text"
-                              placeholder="Name des Benutzers"
-                              value={newUserFullName}
-                              onChange={(e) => setNewUserFullName(e.target.value)}
-                              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none"
-                            />
-                          </label>
-                          <label className="block space-y-1">
-                            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">E-Mail *</span>
-                            <input
-                              type="email"
-                              placeholder="name@example.at"
-                              value={newUserEmail}
-                              onChange={(e) => setNewUserEmail(e.target.value)}
-                              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none"
-                            />
-                          </label>
-                          <label className="block space-y-1">
-                            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Initiales Passwort *</span>
-                            <input
-                              type="password"
-                              placeholder="Mindestens 6 Zeichen"
-                              value={newUserPassword}
-                              onChange={(e) => setNewUserPassword(e.target.value)}
-                              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none"
-                            />
-                          </label>
-                          <label className="block space-y-1">
-                            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Rolle *</span>
-                            <select
-                              value={newUserRoleId}
-                              onChange={(e) => setNewUserRoleId(e.target.value)}
-                              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none"
-                            >
-                              <option value="">Rolle auswählen</option>
-                              {appRoles.map((role) => (
-                                <option key={role.id} value={role.id}>{role.name}</option>
-                              ))}
-                            </select>
-                          </label>
-                        </div>
-                        <button
-                          type="submit"
-                          disabled={userAdminLoading || !newUserEmail || !newUserPassword || !newUserRoleId}
-                          className="w-full bg-slate-900 hover:bg-slate-800 disabled:bg-slate-200 disabled:text-slate-500 text-white font-bold py-2.5 rounded-lg transition-colors text-xs uppercase tracking-wider sm:w-auto sm:px-5"
-                        >
-                          Benutzer anlegen
-                        </button>
-                      </form>
+                    <div className="flex justify-end">
+                      <AddButton onClick={() => setExtraForm("user")}>Benutzer anlegen</AddButton>
                     </div>
+                    {extraForm === "user" && (
+                      <FormDialog title="Benutzer anlegen" error={formError} busy={userAdminLoading} onClose={() => { setNewUserPassword(""); setExtraForm(null); }}>
+                        <form onSubmit={handleCreateUser} className="space-y-3">
+                          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                            <label className="block space-y-1">
+                              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Vollständiger Name</span>
+                              <input
+                                type="text"
+                                placeholder="Name des Benutzers"
+                                value={newUserFullName}
+                                onChange={(e) => setNewUserFullName(e.target.value)}
+                                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none"
+                              />
+                            </label>
+                            <label className="block space-y-1">
+                              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">E-Mail *</span>
+                              <input
+                                type="email"
+                                placeholder="name@example.at"
+                                value={newUserEmail}
+                                onChange={(e) => setNewUserEmail(e.target.value)}
+                                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none"
+                              />
+                            </label>
+                            <label className="block space-y-1">
+                              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Initiales Passwort *</span>
+                              <input
+                                type="password"
+                                placeholder="Mindestens 6 Zeichen"
+                                value={newUserPassword}
+                                onChange={(e) => setNewUserPassword(e.target.value)}
+                                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none"
+                              />
+                            </label>
+                            <label className="block space-y-1">
+                              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Rolle *</span>
+                              <select
+                                value={newUserRoleId}
+                                onChange={(e) => setNewUserRoleId(e.target.value)}
+                                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none"
+                              >
+                                <option value="">Rolle auswählen</option>
+                                {appRoles.map((role) => (
+                                  <option key={role.id} value={role.id}>{role.name}</option>
+                                ))}
+                              </select>
+                            </label>
+                          </div>
+                          <button
+                            type="submit"
+                            disabled={userAdminLoading || !newUserEmail || !newUserPassword || !newUserRoleId}
+                            className="w-full bg-slate-900 hover:bg-slate-800 disabled:bg-slate-200 disabled:text-slate-500 text-white font-bold py-2.5 rounded-lg transition-colors text-xs uppercase tracking-wider sm:w-auto sm:px-5"
+                          >
+                            Benutzer anlegen
+                          </button>
+                        </form>
+                      </FormDialog>
+                    )}
 
                     <div className="space-y-2">
                     {appUsers.map((user) => (
@@ -8580,81 +8414,82 @@ export default function Page() {
                     </span>
                   </summary>
                   <div className="space-y-5 border-t border-slate-200 px-6 pb-6 pt-5">
-                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-4">
-                      <div>
-                        <h3 className="text-sm font-bold text-slate-900">Neue Rolle</h3>
-                        <p className="mt-1 text-xs leading-relaxed text-slate-500">Lege fest, welche Bereiche Benutzer dieser Rolle sehen und bearbeiten dürfen.</p>
-                      </div>
-                      <form onSubmit={handleCreateRole} className="space-y-3">
-                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                          <label className="block space-y-1">
-                            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Rollenname *</span>
-                            <input
-                              type="text"
-                              placeholder="z.B. Kassier, Schichtleitung"
-                              value={newRoleName}
-                              onChange={(e) => setNewRoleName(e.target.value)}
-                              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none"
-                            />
-                          </label>
-                          <label className="block space-y-1">
-                            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Beschreibung</span>
-                            <input
-                              type="text"
-                              placeholder="Kurze interne Beschreibung"
-                              value={newRoleDescription}
-                              onChange={(e) => setNewRoleDescription(e.target.value)}
-                              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none"
-                            />
-                          </label>
-                        </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                          {ADMIN_PERMISSIONS.map((permission) => (
-                            <label key={permission.id} className="flex items-center space-x-2 text-xs text-slate-600 bg-white border border-slate-200 rounded-lg px-3 py-2">
-                              <input
-                                type="checkbox"
-                                checked={newRolePermissions.includes(permission.id)}
-                                onChange={(e) => {
-                                  toggleRolePermission(setNewRolePermissions, permission.id, e.target.checked);
-                                }}
-                              />
-                              <span>{permission.label}</span>
-                            </label>
-                          ))}
-                        </div>
-                        {newRolePermissions.includes("dashboard") && (
-                          <div className="rounded-lg border border-blue-100 bg-blue-50/50 p-3 space-y-2">
-                            <div>
-                              <p className="text-[10px] font-bold uppercase tracking-widest text-blue-700">Sichtbare Dashboard-Kacheln</p>
-                              <p className="text-[10px] text-blue-700/80 mt-0.5 leading-normal">
-                                Diese Auswahl gilt nur, wenn die Rolle Zugriff auf das Dashboard hat.
-                              </p>
-                            </div>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                              {DASHBOARD_WIDGET_PERMISSIONS.map((permission) => (
-                                <label key={permission.id} className="flex items-center space-x-2 text-xs text-slate-600 bg-white border border-blue-100 rounded-lg px-3 py-2">
-                                  <input
-                                    type="checkbox"
-                                    checked={newRolePermissions.includes(permission.id)}
-                                    onChange={(e) => {
-                                      toggleRolePermission(setNewRolePermissions, permission.id, e.target.checked);
-                                    }}
-                                  />
-                                  <span>{permission.label}</span>
-                                </label>
-                              ))}
-                            </div>
-                          </div>
-                        )}
-                        <button
-                          type="submit"
-                          disabled={userAdminLoading || !newRoleName.trim() || newRolePermissions.length === 0}
-                          className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-500 text-white font-bold py-2.5 rounded-lg transition-colors text-xs uppercase tracking-wider sm:w-auto sm:px-5"
-                        >
-                          Rolle anlegen
-                        </button>
-                      </form>
+                    <div className="flex justify-end">
+                      <AddButton onClick={() => setExtraForm("role")}>Rolle anlegen</AddButton>
                     </div>
+                    {extraForm === "role" && (
+                      <FormDialog title="Rolle anlegen" error={formError} busy={userAdminLoading} onClose={() => { setExtraForm(null); }}>
+                        <form onSubmit={handleCreateRole} className="space-y-3">
+                          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                            <label className="block space-y-1">
+                              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Rollenname *</span>
+                              <input
+                                type="text"
+                                placeholder="z.B. Kassier, Schichtleitung"
+                                value={newRoleName}
+                                onChange={(e) => setNewRoleName(e.target.value)}
+                                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none"
+                              />
+                            </label>
+                            <label className="block space-y-1">
+                              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Beschreibung</span>
+                              <input
+                                type="text"
+                                placeholder="Kurze interne Beschreibung"
+                                value={newRoleDescription}
+                                onChange={(e) => setNewRoleDescription(e.target.value)}
+                                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none"
+                              />
+                            </label>
+                          </div>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                            {ADMIN_PERMISSIONS.map((permission) => (
+                              <label key={permission.id} className="flex items-center space-x-2 text-xs text-slate-600 bg-white border border-slate-200 rounded-lg px-3 py-2">
+                                <input
+                                  type="checkbox"
+                                  checked={newRolePermissions.includes(permission.id)}
+                                  onChange={(e) => {
+                                    toggleRolePermission(setNewRolePermissions, permission.id, e.target.checked);
+                                  }}
+                                />
+                                <span>{permission.label}</span>
+                              </label>
+                            ))}
+                          </div>
+                          {newRolePermissions.includes("dashboard") && (
+                            <div className="rounded-lg border border-blue-100 bg-blue-50/50 p-3 space-y-2">
+                              <div>
+                                <p className="text-[10px] font-bold uppercase tracking-widest text-blue-700">Sichtbare Dashboard-Kacheln</p>
+                                <p className="text-[10px] text-blue-700/80 mt-0.5 leading-normal">
+                                  Diese Auswahl gilt nur, wenn die Rolle Zugriff auf das Dashboard hat.
+                                </p>
+                              </div>
+                              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                                {DASHBOARD_WIDGET_PERMISSIONS.map((permission) => (
+                                  <label key={permission.id} className="flex items-center space-x-2 text-xs text-slate-600 bg-white border border-blue-100 rounded-lg px-3 py-2">
+                                    <input
+                                      type="checkbox"
+                                      checked={newRolePermissions.includes(permission.id)}
+                                      onChange={(e) => {
+                                        toggleRolePermission(setNewRolePermissions, permission.id, e.target.checked);
+                                      }}
+                                    />
+                                    <span>{permission.label}</span>
+                                  </label>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                          <button
+                            type="submit"
+                            disabled={userAdminLoading || !newRoleName.trim() || newRolePermissions.length === 0}
+                            className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-500 text-white font-bold py-2.5 rounded-lg transition-colors text-xs uppercase tracking-wider sm:w-auto sm:px-5"
+                          >
+                            Rolle anlegen
+                          </button>
+                        </form>
+                      </FormDialog>
+                    )}
 
                     <div className="space-y-3">
                     {appRoles.map((role) => {
@@ -8663,6 +8498,7 @@ export default function Page() {
                       return (
                         <div key={role.id} className="rounded-lg border border-slate-200 bg-slate-50 p-3">
                           {isEditing ? (
+                            <FormDialog title="Rolle bearbeiten" error={formError} busy={userAdminLoading} onClose={() => setEditingRoleId(null)}>
                             <form onSubmit={handleUpdateRole} className="space-y-3">
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                 <input
@@ -8734,6 +8570,7 @@ export default function Page() {
                                 </button>
                               </div>
                             </form>
+                            </FormDialog>
                           ) : (
                             <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-3">
                               <div className="space-y-2">
@@ -8823,6 +8660,7 @@ export default function Page() {
                   })}
                   userId={supabaseUser.id}
                   onToast={showToast}
+                  formError={formError}
                 />
               </motion.div>
             )}
@@ -8992,65 +8830,63 @@ export default function Page() {
                     </span>
                   </div>
 
-                  <form onSubmit={handleSaveFinanceAccount} className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 lg:grid-cols-[1fr_1fr_1fr_1fr_auto] lg:items-end">
-                    <label className="block space-y-1">
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Kontoname *</span>
-                      <input
-                        type="text"
-                        value={newFinanceAccountName}
-                        onChange={(e) => setNewFinanceAccountName(e.target.value)}
-                        placeholder="z.B. Hauptkonto, Barkasse"
-                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-600"
-                      />
-                    </label>
-                    <label className="block space-y-1">
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Bank</span>
-                      <input
-                        type="text"
-                        value={newFinanceAccountBankName}
-                        onChange={(e) => setNewFinanceAccountBankName(e.target.value)}
-                        placeholder="Bankname"
-                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-600"
-                      />
-                    </label>
-                    <label className="block space-y-1">
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">IBAN</span>
-                      <input
-                        type="text"
-                        value={newFinanceAccountIban}
-                        onChange={(e) => setNewFinanceAccountIban(e.target.value)}
-                        placeholder="Optional"
-                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-600"
-                      />
-                    </label>
-                    <label className="block space-y-1">
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Beschreibung</span>
-                      <input
-                        type="text"
-                        value={newFinanceAccountDescription}
-                        onChange={(e) => setNewFinanceAccountDescription(e.target.value)}
-                        placeholder="Optional"
-                        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-600"
-                      />
-                    </label>
-                    <div className="flex gap-2">
-                      <button
-                        type="submit"
-                        className="inline-flex flex-1 items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-white hover:bg-slate-800 lg:flex-none"
-                      >
-                        {editingFinanceAccountId ? "Speichern" : "Konto anlegen"}
-                      </button>
-                      {editingFinanceAccountId && (
-                        <button
-                          type="button"
-                          onClick={resetFinanceAccountForm}
-                          className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-600 hover:bg-slate-50"
-                        >
-                          Abbrechen
-                        </button>
-                      )}
-                    </div>
-                  </form>
+                  <div className="flex justify-end">
+                    <AddButton onClick={() => setExtraForm("account")}>Konto anlegen</AddButton>
+                  </div>
+                  {extraForm === "account" && (
+                    <FormDialog title={editingFinanceAccountId ? "Konto bearbeiten" : "Konto anlegen"} error={formError} busy={userAdminLoading} onClose={() => { resetFinanceAccountForm(); setExtraForm(null); }}>
+                      <form onSubmit={handleSaveFinanceAccount} className="space-y-3">
+                        <label className="block space-y-1">
+                          <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Kontoname *</span>
+                          <input
+                            type="text"
+                            value={newFinanceAccountName}
+                            onChange={(e) => setNewFinanceAccountName(e.target.value)}
+                            placeholder="z.B. Hauptkonto, Barkasse"
+                            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-600"
+                          />
+                        </label>
+                        <label className="block space-y-1">
+                          <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Bank</span>
+                          <input
+                            type="text"
+                            value={newFinanceAccountBankName}
+                            onChange={(e) => setNewFinanceAccountBankName(e.target.value)}
+                            placeholder="Bankname"
+                            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-600"
+                          />
+                        </label>
+                        <label className="block space-y-1">
+                          <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">IBAN</span>
+                          <input
+                            type="text"
+                            value={newFinanceAccountIban}
+                            onChange={(e) => setNewFinanceAccountIban(e.target.value)}
+                            placeholder="Optional"
+                            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-600"
+                          />
+                        </label>
+                        <label className="block space-y-1">
+                          <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Beschreibung</span>
+                          <input
+                            type="text"
+                            value={newFinanceAccountDescription}
+                            onChange={(e) => setNewFinanceAccountDescription(e.target.value)}
+                            placeholder="Optional"
+                            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-600"
+                          />
+                        </label>
+                        <div className="flex gap-2">
+                          <button
+                            type="submit"
+                            className="inline-flex flex-1 items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-white hover:bg-slate-800 lg:flex-none"
+                          >
+                            {editingFinanceAccountId ? "Speichern" : "Konto anlegen"}
+                          </button>
+                        </div>
+                      </form>
+                    </FormDialog>
+                  )}
 
                   <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
                     {financeAccounts.map((account) => {
@@ -9324,7 +9160,7 @@ export default function Page() {
                   </div>
 
                   {/* Add manual transaction Sidebar */}
-                  <div className="lg:col-span-4 bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
+                  <div className="lg:col-span-4 self-start bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
                     
                     {/* Budget configuration box */}
                     <div className="p-4 bg-slate-50 rounded-lg border border-slate-200">
@@ -9345,30 +9181,8 @@ export default function Page() {
                       <p className="text-[10px] text-slate-400 mt-1 leading-normal">Aktuelle Auslastung: {Math.round((totalExpenses / (budget || 1)) * 100)}% des Budgets verplant.</p>
                     </div>
 
-                    {/* Form */}
-                    <div className="space-y-4 pt-1">
-                      {!showFinForm ? (
-                        <button
-                          onClick={() => setShowFinForm(true)}
-                          className="w-full h-full min-h-[120px] aspect-none border-2 border-dashed border-slate-200 hover:border-slate-400 hover:bg-slate-50/50 rounded-xl flex flex-col items-center justify-center text-slate-500 hover:text-slate-700 transition-all space-y-2 group mt-4"
-                        >
-                          <div className="w-10 h-10 bg-slate-100 group-hover:bg-slate-200 rounded-full flex items-center justify-center transition-colors">
-                            <Plus className="w-5 h-5 text-slate-400 group-hover:text-slate-600 transition-colors" />
-                          </div>
-                          <span className="font-bold text-xs uppercase tracking-wider">Neue Position buchen</span>
-                        </button>
-                      ) : (
-                        <div className="space-y-3">
-                          <div className="flex items-center justify-between">
-                            <h3 className="text-[10px] font-bold text-slate-450 uppercase tracking-wider">Posten verbuchen</h3>
-                            <button 
-                              onClick={() => setShowFinForm(false)}
-                              className="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-600 transition-colors"
-                            >
-                              <X className="w-4 h-4" />
-                            </button>
-                          </div>
-                          
+                    {showFinForm && (
+                      <FormDialog title="Position anlegen" error={formError} onClose={() => setShowFinForm(false)}>
                           <form onSubmit={handleAddFinance} className="space-y-3">
                             <div className="rounded-lg border border-blue-100 bg-blue-50 px-3 py-2">
                               <div className="flex items-center justify-between gap-3">
@@ -9612,9 +9426,8 @@ export default function Page() {
                               Position verbuchen
                             </button>
                           </form>
-                        </div>
-                      )}
-                    </div>
+                      </FormDialog>
+                    )}
 
                   </div>
 

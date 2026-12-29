@@ -1,1 +1,5 @@
 @import "tailwindcss";
+
+html:has(dialog:modal) {
+  overflow: hidden;
+}

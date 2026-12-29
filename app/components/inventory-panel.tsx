@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from "react";
+import { AddButton, FormDialog } from "./form-dialog";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
   AlertTriangle,
@@ -11,7 +12,6 @@ import {
   Package,
   PackageX,
   Pencil,
-  Plus,
   RefreshCw,
   Scale,
   Search,
@@ -42,6 +42,7 @@ interface InventoryPanelProps {
   festDays: InventoryFestDay[];
   userId: string;
   onToast: (message: string, type?: "success" | "info" | "error") => void;
+  formError?: string;
 }
 
 type InventoryStatusFilter = "all" | "low" | "out";
@@ -138,6 +139,7 @@ export function InventoryPanel({
   festDays,
   userId,
   onToast,
+  formError,
 }: InventoryPanelProps) {
   const [items, setItems] = React.useState<InventoryItem[]>([]);
   const [movements, setMovements] = React.useState<InventoryMovement[]>([]);
@@ -163,15 +165,6 @@ export function InventoryPanel({
   const [movementQuantity, setMovementQuantity] = React.useState("");
   const [movementDayKey, setMovementDayKey] = React.useState("");
   const [movementNote, setMovementNote] = React.useState("");
-
-  React.useEffect(() => {
-    if (!sidePanel) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSidePanel(null);
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [sidePanel]);
 
   React.useEffect(() => {
     let active = true;
@@ -500,14 +493,7 @@ export function InventoryPanel({
             </div>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={openNewItemForm}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800"
-        >
-          <Plus className="h-4 w-4" />
-          Artikel anlegen
-        </button>
+        <AddButton onClick={openNewItemForm}>Artikel anlegen</AddButton>
       </div>
 
       {loadError && (
@@ -551,17 +537,8 @@ export function InventoryPanel({
         </button>
       </div>
 
-      {sidePanel && (
-        <button
-          type="button"
-          aria-label="Erfassung schließen"
-          onClick={() => setSidePanel(null)}
-          className="fixed inset-0 z-40 bg-slate-950/45 xl:hidden"
-        />
-      )}
-
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-        <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 xl:col-span-8">
+      <div>
+        <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h3 className="text-sm font-bold text-slate-900">Artikel und Bestände</h3>
@@ -718,25 +695,16 @@ export function InventoryPanel({
           )}
         </section>
 
-        <aside
-          aria-label="Warenwirtschaft erfassen"
-          className={`${sidePanel ? "fixed inset-x-3 bottom-3 top-16 z-50 block overflow-y-auto" : "hidden"} rounded-lg border border-slate-200 bg-white p-5 shadow-2xl sm:inset-x-6 sm:p-6 xl:sticky xl:inset-auto xl:top-24 xl:z-auto xl:col-span-4 xl:block xl:max-h-[calc(100vh-7rem)] xl:overflow-y-auto xl:shadow-sm`}
-        >
-          {!sidePanel ? (
-            <div className="flex min-h-[240px] flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-200 p-6 text-center">
-              <Package className="h-8 w-8 text-slate-300" />
-              <p className="mt-3 text-xs font-bold uppercase tracking-wider text-slate-500">Bestand verwalten</p>
-              <p className="mt-1 max-w-xs text-xs leading-relaxed text-slate-500">Wähle bei einem Artikel „Bestand ändern“, um eine Lieferung, einen Verbrauch oder eine Zählung zu buchen.</p>
-              <button type="button" onClick={openNewItemForm} className="mt-4 inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-700 hover:bg-slate-50">
-                <Plus className="h-3.5 w-3.5" />Artikel anlegen
-              </button>
-            </div>
-          ) : sidePanel.kind === "item" ? (
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">{sidePanel.itemId ? "Artikel bearbeiten" : "Artikel anlegen"}</h3>
-                <button type="button" onClick={() => setSidePanel(null)} aria-label="Formular schließen" className="rounded p-1 text-slate-400 hover:bg-slate-100"><X className="h-4 w-4" /></button>
-              </div>
+        {sidePanel && (
+          <FormDialog
+            title={sidePanel.kind === "item"
+              ? (sidePanel.itemId ? "Artikel bearbeiten" : "Artikel anlegen")
+              : sidePanel.kind === "movement" ? "Bestand ändern" : "Bewegungsverlauf"}
+            busy={saving}
+            error={formError}
+            onClose={() => setSidePanel(null)}
+          >
+            {sidePanel.kind === "item" ? (
               <form onSubmit={handleSaveItem} className="space-y-3">
                 <label className="block space-y-1">
                   <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Artikelname *</span>
@@ -779,16 +747,9 @@ export function InventoryPanel({
                   {saving ? "Wird gespeichert ..." : sidePanel.itemId ? "Artikel speichern" : "Artikel anlegen"}
                 </button>
               </form>
-            </div>
           ) : sidePanel.kind === "movement" && panelItem ? (
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Bestand ändern</h3>
-                  <p className="mt-1 text-sm font-bold text-slate-900">{panelItem.name}</p>
-                </div>
-                <button type="button" onClick={() => setSidePanel(null)} aria-label="Formular schließen" className="rounded p-1 text-slate-400 hover:bg-slate-100"><X className="h-4 w-4" /></button>
-              </div>
+              <p className="font-bold">{panelItem.name}</p>
               {festDays.length === 0 ? (
                 <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-xs font-semibold text-amber-800">Lege zuerst Festtage im Fest-Programm an.</div>
               ) : (
@@ -851,13 +812,7 @@ export function InventoryPanel({
             </div>
           ) : sidePanel.kind === "history" && panelItem ? (
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Bewegungsverlauf</h3>
-                  <p className="mt-1 text-sm font-bold text-slate-900">{panelItem.name}</p>
-                </div>
-                <button type="button" onClick={() => setSidePanel(null)} aria-label="Verlauf schließen" className="rounded p-1 text-slate-400 hover:bg-slate-100"><X className="h-4 w-4" /></button>
-              </div>
+              <p className="font-bold">{panelItem.name}</p>
               <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
                 <span className="text-[9px] font-bold uppercase tracking-widest text-slate-400">Aktueller Bestand</span>
                 <strong className="mt-1 block text-xl text-slate-900">{formatQuantity(metricsByItem.get(panelItem.id)?.stock ?? 0)} {panelItem.unit}</strong>
@@ -883,7 +838,8 @@ export function InventoryPanel({
               </div>
             </div>
           ) : null}
-        </aside>
+          </FormDialog>
+        )}
       </div>
     </div>
   );

@@ -3,7 +3,8 @@
 import * as React from "react";
 import Link from "next/link";
 import type { User } from "@supabase/supabase-js";
-import { Building2, LogIn, Plus, ShieldCheck, Trash2, Users } from "lucide-react";
+import { Building2, LogIn, ShieldCheck, Trash2, Users } from "lucide-react";
+import { AddButton, FormDialog } from "@/app/components/form-dialog";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 
 interface ClubRow {
@@ -79,7 +80,8 @@ export default function SysAdminPage() {
   const [deleteConfirmByClub, setDeleteConfirmByClub] = React.useState<Record<string, string>>({});
   const [clubSearch, setClubSearch] = React.useState("");
   const [adminDraftByClub, setAdminDraftByClub] = React.useState<Record<string, ClubAdminDraft>>({});
-  const [adminFormOpenByClub, setAdminFormOpenByClub] = React.useState<Record<string, boolean>>({});
+  const [showClubForm, setShowClubForm] = React.useState(false);
+  const [adminClubId, setAdminClubId] = React.useState<string | null>(null);
   const [creatingAdminClubId, setCreatingAdminClubId] = React.useState<string | null>(null);
 
   const loadData = React.useCallback(async () => {
@@ -181,6 +183,7 @@ export default function SysAdminPage() {
       if (error) throw error;
       const createdClubName = clubName.trim();
       const createdAdminEmail = adminEmail.trim();
+      setShowClubForm(false);
       setClubName("");
       setAdminFullName("");
       setAdminEmail("");
@@ -333,7 +336,7 @@ export default function SysAdminPage() {
         ? `Admin ${draft.email.trim()} wurde für ${club.name} angelegt. Der Login ist sofort nutzbar.`
         : `Der bestehende Login ${draft.email.trim()} wurde ${club.name} als Admin zugeordnet. Das bisherige Passwort bleibt gültig.`;
       setAdminDraftByClub((current) => ({ ...current, [club.id]: EMPTY_ADMIN_DRAFT }));
-      setAdminFormOpenByClub((current) => ({ ...current, [club.id]: false }));
+      setAdminClubId(null);
       await loadData();
       setMessage(successMessage);
     } catch (error) {
@@ -457,12 +460,9 @@ export default function SysAdminPage() {
           </div>
         )}
 
-        <section className="grid grid-cols-1 gap-6 lg:grid-cols-5">
-          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-2">
-            <div className="mb-4 flex items-center gap-2">
-              <Plus className="h-5 w-5 text-blue-600" />
-              <h2 className="text-sm font-bold uppercase tracking-wider text-slate-700">Neuer Verein</h2>
-            </div>
+        <section>
+          {showClubForm && (
+            <FormDialog title="Verein anlegen" busy={loading} error={message} onClose={() => { setShowClubForm(false); setAdminPassword(""); }}>
             <form onSubmit={handleCreateClub} className="space-y-3">
               <input
                 type="text"
@@ -503,14 +503,16 @@ export default function SysAdminPage() {
                 {loading ? "Wird angelegt..." : "Verein mit Admin anlegen"}
               </button>
             </form>
-          </div>
+            </FormDialog>
+          )}
 
-          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-3">
-            <div className="mb-4 flex items-center justify-between gap-3">
+          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <Building2 className="h-5 w-5 text-blue-600" />
                 <h2 className="text-sm font-bold uppercase tracking-wider text-slate-700">Vereine</h2>
               </div>
+              <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={loadData}
@@ -519,6 +521,8 @@ export default function SysAdminPage() {
               >
                 Aktualisieren
               </button>
+                <AddButton onClick={() => { setMessage(""); setShowClubForm(true); }}>Verein anlegen</AddButton>
+              </div>
             </div>
             <input
               type="search"
@@ -611,19 +615,15 @@ export default function SysAdminPage() {
                         </div>
                       )}
 
-                      <details
-                        open={adminFormOpenByClub[club.id] ?? adminCount === 0}
-                        onToggle={(event) => {
-                          const isOpen = event.currentTarget.open;
-                          setAdminFormOpenByClub((current) => current[club.id] === isOpen
-                            ? current
-                            : { ...current, [club.id]: isOpen });
-                        }}
-                        className="mb-3 overflow-hidden rounded-lg border border-blue-200 bg-blue-50/50"
-                      >
-                        <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-3 text-xs font-bold text-blue-800 hover:bg-blue-50 [&::-webkit-details-marker]:hidden">
-                          <Plus className="h-4 w-4" /> Vereins-Admin hinzufügen
-                        </summary>
+                      <div className="mb-3 flex justify-end">
+                        <AddButton onClick={() => { setMessage(""); setAdminClubId(club.id); }}>Vereins-Admin anlegen</AddButton>
+                      </div>
+                      {adminClubId === club.id && (
+                        <FormDialog title={`Admin für ${club.name} anlegen`} busy={creatingAdminClubId === club.id} error={message}
+                          onClose={() => {
+                            setAdminClubId(null);
+                            setAdminDraftByClub(current => ({ ...current, [club.id]: { ...current[club.id], password: "" } }));
+                          }}>
                         <form onSubmit={(event) => handleCreateClubAdmin(event, club)} className="grid gap-3 border-t border-blue-100 bg-white p-3 sm:grid-cols-2">
                           <label className="space-y-1 sm:col-span-2">
                             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Vollständiger Name</span>
@@ -670,7 +670,8 @@ export default function SysAdminPage() {
                             {creatingAdminClubId === club.id ? "Admin wird angelegt ..." : "Admin anlegen"}
                           </button>
                         </form>
-                      </details>
+                        </FormDialog>
+                      )}
 
                       <div className="space-y-1">
                       {clubMembers.map((member) => (
