@@ -1,6 +1,8 @@
 ﻿'use client';
 
 import * as React from "react";
+import { Manrope } from "next/font/google";
+import "./planner.css";
 import Image from "next/image";
 import { motion, AnimatePresence } from "motion/react";
 import { readSheet } from "read-excel-file/browser";
@@ -31,6 +33,8 @@ import {
   saveClubContactToSupabase,
   saveFinancialItemsToSupabase,
 } from "@/lib/festplaner-supabase";
+
+const plannerFont = Manrope({ subsets: ["latin"] });
 
 // --- Types & Interfaces ---
 interface ProgramItem {
@@ -4055,24 +4059,28 @@ export default function Page() {
   const visibleDashboardMetrics = [
     {
       id: "dashboard:reserved_tables",
+      Icon: Table2, tone: "blue",
       label: "Reservierte Tische",
       value: totalTables > 0 ? `${reservedTables}/${totalTables}` : "Deaktiviert",
       hint: totalTables > 0 ? `${openTables} Tische frei` : "Keine aktiven Tischreservierungen",
     },
     {
       id: "dashboard:pending_reservations",
+      Icon: Clock, tone: "gold",
       label: "Offene Anfragen",
       value: pendingReservations,
       hint: `${confirmedReservations} bestätigt`,
     },
     {
       id: "dashboard:open_shift_spots",
+      Icon: Users, tone: "purple",
       label: "Offene Schichtplätze",
       value: openShiftSpots,
       hint: `${shifts.length} Schichten angelegt`,
     },
     {
       id: "dashboard:checklist_progress",
+      Icon: CheckSquare, tone: "teal",
       label: "Checkliste",
       value: `${checklistProgress}%`,
       hint: `${checklist.filter(c => !c.completed).length} Aufgaben offen`,
@@ -5084,39 +5092,25 @@ export default function Page() {
   // ==========================================
   // VIEW MODE 3: STANDARD EXECUTIVE ADMIN PLANNER (MAIN VIEW)
   // ==========================================
+  const profileName = appUsers.find(user => user.user_id === supabaseUser.id)?.full_name?.trim();
+  const initials = (profileName || supabaseUser.email?.split("@")[0] || "FP")
+    .split(/[ ._-]+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("").toUpperCase();
+  const festivalName = festInfo.name || "Vereinsfest";
+  const brand = <div className="fp-brand"><span aria-hidden="true">F<b>P</b></span>Fest<b>Planer</b></div>;
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans transition-all antialiased">
-      
-      {/* Top navigation header */}
-      <header className="sticky top-0 z-30 bg-white border-b border-slate-200 py-4 px-4 md:px-8 flex justify-between items-center">
-        <div className="flex items-center space-x-3">
-          <div className="h-16 w-24">
-            <BrandLogo
-              src={brandLogoSrc}
-              alt="FestPlaner Logo"
-              width={192}
-              height={128}
-              className="h-full w-full object-contain"
-              priority
-            />
-          </div>
-          <div>
-            <h1 className="text-sm md:text-md font-bold text-slate-900 tracking-tight leading-tight">
-              {festInfo.name || "Vereinsfest Planer"}
-            </h1>
-            <p className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">
-              Festverwaltung
-            </p>
-          </div>
-        </div>
-
-        {/* Mobile menu toggle */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden p-1.5 border border-slate-200 hover:bg-slate-50 text-slate-650 rounded-lg transition-colors"
-        >
-          <Menu className="w-5 h-5" />
+    <div className={`fp-planner min-h-screen antialiased ${plannerFont.className}`}>
+      <header className="fp-header sticky top-0 z-30 flex items-center gap-4 border-b border-slate-200 bg-white px-4 md:px-8">
+        <button aria-label="Menü öffnen" aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen(true)} className="lg:hidden p-2 rounded-lg border border-slate-200">
+          <Menu size={21} />
         </button>
+        <div className="min-w-0 flex-1">
+          <h1 className="truncate text-lg md:text-xl font-extrabold tracking-tight">
+            {activeTab === "dashboard" ? (profileName ? "Hallo, " + profileName.split(" ")[0] + "!" : "Dashboard") : ADMIN_PERMISSIONS.find(item => item.id === activeTab)?.label}
+          </h1>
+          <p className="truncate text-xs text-slate-500">{[festivalName, festInfo.location].filter(Boolean).join(" · ")}</p>
+        </div>
+        {festInfo.date && <span className="hidden sm:flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2 text-xs font-bold text-slate-600"><Calendar size={16}/>{festInfo.date}</span>}
+        <span className="fp-avatar" aria-hidden="true">{initials}</span>
       </header>
 
       {/* Floating notifications for actions - Clean Minimalism */}
@@ -5375,12 +5369,19 @@ export default function Page() {
       </AnimatePresence>
 
       {/* Sidebar layouts */}
-      <div className="flex flex-1 relative">
-        
-        {/* Navigation Sidebar Drawer */}
-        <aside className={`fixed inset-y-0 left-0 z-40 transform lg:static lg:translate-x-0 w-64 bg-white border-r border-slate-200 flex flex-col p-6 shrink-0 transition-transform duration-300 ease-in-out ${
-          mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
-        }`}>
+      <div className="fp-workspace">
+        <aside className={`fixed inset-y-0 left-0 z-40 w-72 bg-white border-r border-slate-200 flex flex-col p-4 transition-transform lg:translate-x-0 ${mobileMenuOpen ? "translate-x-0" : "-translate-x-full invisible lg:visible"}`}>
+          <div className="flex items-center justify-between mb-4 px-2">
+            {brand}
+            <button aria-label="Menü schließen" className="lg:hidden p-2" onClick={() => setMobileMenuOpen(false)}><X size={20}/></button>
+          </div>
+          <div className="mb-3 flex items-center gap-3 p-3 rounded-xl bg-slate-50">
+            {brandLogoSrc !== "/logo.png" ? <BrandLogo src={brandLogoSrc} alt="Vereinslogo" width={40} height={40} className="size-10 object-contain"/> :
+              <Sparkles className="shrink-0 rounded-lg bg-teal-100 text-teal-700 p-2 size-9"/>}
+            <div className="min-w-0 break-words text-sm font-bold">{festivalName}
+              <div className="text-xs font-medium text-slate-500">{festInfo.date}</div>
+            </div>
+          </div>
           {clubs.length > 0 && (
             <div className="pb-3">
               <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5 pl-3">
@@ -5404,174 +5405,36 @@ export default function Page() {
             </div>
           )}
 
-          <nav aria-label="Hauptnavigation" className="min-h-0 flex-1 overflow-y-auto pr-1">
-            <section aria-labelledby="sidebar-master-data-title" className="space-y-1.5">
-              <h2 id="sidebar-master-data-title" className="px-3 pb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                Stammdaten
-              </h2>
-
-              <button
-                onClick={() => openTab("dashboard")}
-                className={`${!hasPermission("dashboard") ? "hidden" : "flex"} items-center justify-between px-3.5 py-2.5 rounded-lg font-semibold text-xs text-left transition-all ${
-                  activeTab === "dashboard"
-                    ? "bg-blue-50 text-blue-700 font-bold"
-                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                }`}
-              >
-                <span className="flex items-center space-x-3">
-                  <BarChart3 className="w-4 h-4 shrink-0" />
-                  <span>Dashboard</span>
-                </span>
-                <ChevronRight className="w-3.5 h-3.5 opacity-60" />
-              </button>
-
-              <button
-                onClick={() => openTab("info")}
-                className={`${!hasPermission("info") ? "hidden" : "flex"} items-center justify-between px-3.5 py-2.5 rounded-lg font-semibold text-xs text-left transition-all ${
-                  activeTab === "info"
-                    ? "bg-blue-50 text-blue-700 font-bold"
-                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                }`}
-              >
-                <span className="flex items-center space-x-3">
-                  <Calendar className="w-4 h-4 shrink-0" />
-                  <span>Festprogramm</span>
-                </span>
-                <ChevronRight className="w-3.5 h-3.5 opacity-60" />
-              </button>
-
-            <button
-              onClick={() => openTab("contacts")}
-              className={`${!hasPermission("contacts") ? "hidden" : "flex"} items-center justify-between px-3.5 py-2.5 rounded-lg font-semibold text-xs text-left transition-all ${
-                activeTab === "contacts"
-                  ? "bg-blue-50 text-blue-700 font-bold"
-                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-              }`}
-            >
-              <span className="flex items-center space-x-3">
-                <Phone className="w-4 h-4 shrink-0" />
-                <span>Kontakte</span>
-              </span>
-              <ChevronRight className="w-3.5 h-3.5 opacity-60" />
-            </button>
-            </section>
-
-            <section aria-labelledby="sidebar-functions-title" className="mt-5 space-y-1.5 border-t border-slate-200 pt-4">
-              <h2 id="sidebar-functions-title" className="px-3 pb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                Funktionen
-              </h2>
-
-          <button
-            onClick={() => openTab("meetings")}
-            className={`${!hasPermission("meetings") ? "hidden" : "flex"} items-center justify-between px-3.5 py-2.5 rounded-lg font-semibold text-xs text-left transition-all ${
-              activeTab === "meetings" 
-                ? "bg-blue-50 text-blue-700 font-bold" 
-                : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-            }`}
-          >
-            <span className="flex items-center space-x-3">
-              <ClipboardList className="w-4 h-4 shrink-0" />
-              <span>Protokolle und Aufgaben</span>
-            </span>
-            <ChevronRight className="w-3.5 h-3.5 opacity-60" />
-          </button>
-
-          <button
-            onClick={() => openTab("invitations")}
-            className={`${!hasPermission("invitations") ? "hidden" : "flex"} items-center justify-between px-3.5 py-2.5 rounded-lg font-semibold text-xs text-left transition-all ${
-              activeTab === "invitations" 
-                ? "bg-blue-50 text-blue-700 font-bold" 
-                : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-            }`}
-          >
-            <span className="flex items-center space-x-3">
-              <Mail className="w-4 h-4 shrink-0" />
-              <span>Einladungen</span>
-            </span>
-            <ChevronRight className="w-3.5 h-3.5 opacity-60" />
-          </button>
-
-          <button
-            onClick={() => openTab("shifts")}
-            className={`${!hasPermission("shifts") ? "hidden" : "flex"} items-center justify-between px-3.5 py-2.5 rounded-lg font-semibold text-xs text-left transition-all ${
-              activeTab === "shifts" 
-                ? "bg-blue-50 text-blue-700 font-bold" 
-                : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-            }`}
-          >
-            <span className="flex items-center space-x-3">
-              <Users className="w-4 h-4 shrink-0" />
-              <span>Helfer & Schichtplan</span>
-            </span>
-            <ChevronRight className="w-3.5 h-3.5 opacity-60" />
-          </button>
-
-          <button
-            onClick={() => openTab("reservations")}
-            className={`${!hasPermission("reservations") ? "hidden" : "flex"} items-center justify-between px-3.5 py-2.5 rounded-lg font-semibold text-xs text-left transition-all ${
-              activeTab === "reservations" 
-                ? "bg-blue-50 text-blue-700 font-bold" 
-                : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-            }`}
-          >
-            <span className="flex items-center space-x-3">
-              <Table2 className="w-4 h-4 shrink-0" />
-              <span>Reservierungen</span>
-            </span>
-            <ChevronRight className="w-3.5 h-3.5 opacity-60" />
-          </button>
-
-          <button
-            onClick={() => openTab("costs")}
-            className={`${!hasPermission("costs") ? "hidden" : "flex"} items-center justify-between px-3.5 py-2.5 rounded-lg font-semibold text-xs text-left transition-all ${
-              activeTab === "costs" 
-                ? "bg-blue-50 text-blue-700 font-bold" 
-                : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-            }`}
-          >
-            <span className="flex items-center space-x-3">
-              <Euro className="w-4 h-4 shrink-0" />
-              <span>Finanzen & Kosten</span>
-            </span>
-            <ChevronRight className="w-3.5 h-3.5 opacity-60" />
-          </button>
-
-          <button
-            onClick={() => openTab("inventory")}
-            className={`${!hasPermission("inventory") ? "hidden" : "flex"} items-center justify-between px-3.5 py-2.5 rounded-lg font-semibold text-xs text-left transition-all ${
-              activeTab === "inventory"
-                ? "bg-blue-50 text-blue-700 font-bold"
-                : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-            }`}
-          >
-            <span className="flex items-center space-x-3">
-              <Package className="w-4 h-4 shrink-0" />
-              <span>Warenwirtschaft</span>
-            </span>
-            <ChevronRight className="w-3.5 h-3.5 opacity-60" />
-          </button>
-
-          <button
-            onClick={() => openTab("users")}
-            className={`${!hasPermission("users") ? "hidden" : "flex"} items-center justify-between px-3.5 py-2.5 rounded-lg font-semibold text-xs text-left transition-all ${
-              activeTab === "users" 
-                ? "bg-blue-50 text-blue-700 font-bold" 
-                : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-            }`}
-          >
-            <span className="flex items-center space-x-3">
-              <UserCog className="w-4 h-4 shrink-0" />
-              <span>Einstellungen</span>
-            </span>
-            <ChevronRight className="w-3.5 h-3.5 opacity-60" />
-          </button>
-            </section>
+          <nav aria-label="Hauptnavigation" className="flex-1">
+            {([
+              ["Stammdaten", ["dashboard", "info", "contacts"]],
+              ["Funktionen", ["meetings", "invitations", "shifts", "reservations", "costs", "inventory", "users"]],
+            ] as const).map(([group, tabs]) => {
+              const visible = tabs.filter(tab => hasPermission(tab));
+              if (!visible.length) return null;
+              return <section key={group} aria-label={group}>
+                <h2>{group}</h2>
+                {visible.map(tab => {
+                  const Icon = {dashboard: BarChart3, info: Calendar, contacts: Phone, meetings: ClipboardList,
+                    invitations: Mail, shifts: Users, reservations: Table2, costs: Euro, inventory: Package, users: UserCog}[tab];
+                  return <button key={tab} onClick={() => openTab(tab)} aria-current={activeTab === tab ? "page" : undefined}>
+                    <Icon size={18}/>{tab === "info" ? "Festprogramm" : ADMIN_PERMISSIONS.find(item => item.id === tab)?.label}
+                    {activeTab === tab && <ChevronRight className="ml-auto" size={16}/>}
+                  </button>;
+                })}
+              </section>;
+            })}
           </nav>
 
           <div className="mt-4 pt-4 border-t border-slate-200 space-y-3">
-            <p className="text-[11px] text-slate-500 leading-normal break-all">
-              Angemeldet als <span className="font-bold text-slate-800">{supabaseUser.email}</span>
-            </p>
+            <div className="flex items-center gap-3">
+              <span className="fp-avatar" aria-hidden="true">{initials}</span>
+              <div className="text-xs text-slate-500 break-all">
+                <strong className="block text-slate-900">{profileName || supabaseUser.email}</strong>
+                {profileName && <span className="block">{supabaseUser.email}</span>}
+                {currentRoleName}
+              </div>
+            </div>
             {syncMessage && (
               <p className="text-[10px] text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-lg px-2 py-1.5 font-bold uppercase tracking-wider">
                 {syncMessage}
@@ -5606,34 +5469,35 @@ export default function Page() {
                 exit={{ opacity: 0, y: -10 }}
                 className="space-y-6"
               >
-                <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-                  <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
-                    <div>
-                      <span className="text-[10px] text-blue-600 font-bold uppercase tracking-widest">Admin Dashboard</span>
-                      <h2 className="text-2xl font-bold text-slate-900 mt-1">{festInfo.name}</h2>
-                      <p className="text-sm text-slate-500 mt-1">{festInfo.date} · {festInfo.location}</p>
-                    </div>
-                    {hasPermission("reservations") && (
-                      <button
-                        onClick={() => setActiveTab("reservations")}
-                        className="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-4 py-2 rounded-lg transition-colors"
-                      >
-                        Reservierungen prüfen
-                      </button>
-                    )}
+                {visibleDashboardMetrics.length > 0 && (
+                  <div className="fp-metrics">
+                    {visibleDashboardMetrics.map(({id, Icon, tone, value, label, hint}) => (
+                      <div key={id} className="fp-metric bg-white rounded-xl border border-slate-200">
+                        <span data-tone={tone}><Icon size={22}/></span>
+                        <div className="min-w-0 break-words">
+                          <strong className="block text-xl font-extrabold tracking-tight">{value}</strong>
+                          <p className="text-sm font-bold">{label}</p>
+                          <p className="text-xs text-slate-500">{hint}</p>
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                </div>
-
-                <div className="rounded-xl border border-blue-100 bg-blue-50/40 p-5 shadow-sm">
+                )}
+                <div className="fp-steps rounded-xl p-5">
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                       <span className="text-[10px] font-bold uppercase tracking-widest text-blue-700">Nächste Schritte</span>
                       <h3 className="mt-1 text-lg font-bold text-slate-900">Fest startklar machen</h3>
                       <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-600">
-                        Diese Checkliste zeigt, welche Grunddaten für einen sauberen Vereins-Workflow noch fehlen.
+                        Hier siehst du, was für dein Fest noch fehlt.
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
+                      {hasPermission("reservations") && (
+                        <button onClick={() => openTab("reservations")} className="inline-flex items-center gap-2 bg-blue-600 text-white font-bold text-sm px-4 py-2 rounded-lg">
+                          Reservierungen prüfen <ChevronRight size={16}/>
+                        </button>
+                      )}
                       <span className="rounded-full border border-blue-100 bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-blue-700">
                         {workflowSteps.filter((step) => step.done).length}/{workflowSteps.length} erledigt
                       </span>
@@ -5676,17 +5540,6 @@ export default function Page() {
                   )}
                 </div>
 
-                {visibleDashboardMetrics.length > 0 && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-                    {visibleDashboardMetrics.map((metric) => (
-                    <div key={metric.label} className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-                      <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">{metric.label}</span>
-                      <strong className="text-2xl font-bold text-slate-900 block mt-2">{metric.value}</strong>
-                      <p className="text-xs text-slate-500 mt-1 font-medium">{metric.hint}</p>
-                    </div>
-                    ))}
-                  </div>
-                )}
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   {hasDashboardWidgetPermission("dashboard:reservations_by_day") && (
@@ -5706,7 +5559,7 @@ export default function Page() {
                                   <span>{count}/{day.tableCount}</span>
                                 </div>
                                 <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
-                                  <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${Math.min(100, pct)}%` }}></div>
+                                  <div className="h-full fp-progress rounded-full" style={{ width: `${Math.min(100, pct)}%` }}></div>
                                 </div>
                               </div>
                             );
@@ -5737,7 +5590,7 @@ export default function Page() {
                                 <span>{open} offen</span>
                               </div>
                               <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
-                                <div className="h-full bg-blue-500 rounded-full" style={{ width: `${Math.min(100, pct)}%` }}></div>
+                                <div className="h-full fp-progress rounded-full" style={{ width: `${Math.min(100, pct)}%` }}></div>
                               </div>
                               <p className="text-[10px] text-slate-400 font-medium">
                                 {filled}/{needed} Plätze besetzt · {dayShifts.length} Schicht(en)
@@ -5752,6 +5605,9 @@ export default function Page() {
                   {hasDashboardWidgetPermission("dashboard:next_tasks") && (
                     <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm lg:col-span-2">
                       <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Nächste Aufgaben</h3>
+                      {!checklist.some(item => !item.completed) && (
+                        <p className="text-sm text-slate-500">Keine offenen Aufgaben.</p>
+                      )}
                       <div className="space-y-2">
                         {checklist.filter((item) => !item.completed).slice(0, 5).map((item) => (
                           <div key={item.id} className="border border-slate-200 rounded-lg p-3 bg-slate-50/60">

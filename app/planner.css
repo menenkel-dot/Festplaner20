@@ -1,0 +1,130 @@
+.fp-planner {
+  --navy: #073b8c;
+  --color-blue-600: #073b8c;
+  --color-blue-700: #063174;
+  --color-blue-50: #edf6ff;
+  --color-slate-900: #10233f;
+  --color-slate-500: #586d86;
+  --color-slate-400: #64778e;
+  --color-slate-200: #e2eaf3;
+  --color-slate-50: #f4f8fc;
+  color: #10233f;
+  background: #f6f8fb;
+}
+.fp-header { min-height: 78px; }
+.fp-workspace > aside { overflow-y: auto; overscroll-behavior: contain; }
+.fp-workspace > aside > * { flex-shrink: 0; }
+@media (min-width: 64rem) {
+  .fp-planner { padding-left: 18rem; }
+  .fp-header { min-height: 90px; }
+}
+.fp-brand {
+  display: flex;
+  align-items: center;
+  color: var(--navy);
+  font-size: 24px;
+  letter-spacing: -1.2px;
+  font-weight: 800;
+}
+.fp-brand span {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 38px;
+  height: 38px;
+  background: #eef6ff;
+  border: 1px solid #dce8f4;
+  border-radius: 11px;
+  font-size: 18px;
+  margin-right: 10px;
+}
+.fp-brand b { color: #00bcb3; font-weight: 800; }
+.fp-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy), #0a71c5);
+  font-size: 12px;
+  font-weight: 800;
+  color: white;
+}
+.fp-workspace > aside nav h2 {
+  margin: 14px 12px 6px;
+  color: #65768c;
+  font-size: 11px;
+  font-weight: 700;
+}
+.fp-workspace > aside nav button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  color: #566a82;
+  font-size: 13px;
+  font-weight: 650;
+  padding: 11px 12px;
+  border-radius: 11px;
+  margin-bottom: 3px;
+}
+.fp-workspace > aside nav button:hover { background: #f3f8fc; }
+.fp-workspace > aside nav button[aria-current] {
+  color: var(--navy);
+  background: linear-gradient(95deg, #e9f4ff, #e1fbf8);
+  font-weight: 800;
+}
+.fp-workspace > aside nav button[aria-current] svg:first-child { color: #008e88; }
+.fp-planner button:enabled { cursor: pointer; }
+.fp-planner :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid #008982;
+  outline-offset: 2px;
+}
+.fp-planner :is(button, a, label.cursor-pointer).rounded-lg {
+  border-radius: 10px;
+  letter-spacing: normal;
+  text-transform: none;
+  transition: background-color .16s, box-shadow .16s, color .16s;
+}
+.fp-planner :is(button, a, label.cursor-pointer).rounded-lg:is(.text-\[10px\],.text-\[11px\]) {
+  font-size: 12px;
+  line-height: 1.4;
+}
+.fp-planner :is(button,a,label.cursor-pointer):is(.bg-blue-600,.bg-slate-900).text-white:not(:disabled) {
+  background-color: var(--navy);
+  box-shadow: 0 3px 8px #073b8c1a;
+  font-weight: 750;
+}
+.fp-planner :is(button,a,label.cursor-pointer):is(.bg-blue-600,.bg-slate-900).text-white:not(:disabled):hover {
+  background-color: #0954ab;
+  box-shadow: 0 4px 12px #073b8c2b;
+}
+.fp-planner :is(input,textarea,select).rounded-lg { border-radius: 10px; border-color: #d6e1ed; }
+.fp-planner :is(input,textarea,select).rounded-lg:focus { background-color: white; border-color: #009b94; }
+.fp-planner input[type=checkbox] { accent-color: #008d85; }
+.fp-workspace main .bg-white.rounded-xl.border {
+  border-radius: 16px;
+  box-shadow: 0 5px 16px #142d4d09;
+}
+.fp-workspace main h3.uppercase.text-slate-400 {
+  font-size: 15px;
+  line-height: 1.4;
+  color: #18304f;
+  text-transform: none;
+  letter-spacing: -.02em;
+}
+.fp-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%, 220px),1fr));
+  gap: 16px;
+}
+.fp-metric { display: flex; align-items: center; padding: 18px; gap: 14px; }
+.fp-metric > span { display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 13px; }
+.fp-metric [data-tone=teal] { color: #008a83; background: #dcfaf5; }
+.fp-metric [data-tone=gold] { color: #bb710d; background: #fff4e1; }
+.fp-metric [data-tone=purple] { color: #6854ec; background: #f0edff; }
+.fp-metric [data-tone=blue] { color: var(--navy); background: #edf4ff; }
+.fp-steps { background: linear-gradient(110deg,#edf5ff,#edfcfa); border: 1px solid #dcebf4; }
+.fp-progress { background: linear-gradient(90deg, #0d73bb, #08c8bd); }
