@@ -4561,8 +4561,8 @@ export default function Page() {
                         )}
 
                         {usesTentPlan ? (
-                          <div className="-mx-3 sm:mx-0">
-                            <div className="overflow-x-auto px-3 pb-3 sm:px-0 sm:pb-0 overscroll-x-contain">
+                          <div className="min-w-0">
+                            <div className="overflow-x-auto pb-3 sm:pb-0 overscroll-x-contain">
                               <div
                                 className="grid gap-3"
                                 style={{
@@ -5488,7 +5488,7 @@ export default function Page() {
         )}
 
         {/* Main Workspace Frame */}
-        <main className="flex-1 p-4 md:p-8 overflow-y-auto space-y-6">
+        <main className="min-w-0 flex-1 p-4 md:p-8 overflow-y-auto space-y-6 [overflow-wrap:anywhere]">
 
           <AnimatePresence mode="wait">
             {activeTab === "dashboard" && (
@@ -7453,23 +7453,24 @@ export default function Page() {
                     </div>
                     
                     {/* Visual Floor Plan */}
-                    <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-                      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                    <div className="min-w-0 bg-white rounded-xl border border-slate-200 p-4 sm:p-6 shadow-sm">
+                      <div className="space-y-4 mb-4">
                         <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center space-x-1.5">
                           <Armchair className="w-4.5 h-4.5 text-emerald-600" />
                           <span>Einstellungen für Reservierung und Tischplan im Festzelt</span>
                         </h4>
                         
                         {/* Day Selector */}
-                        <div className="flex space-x-2 bg-slate-100 p-1 rounded-lg">
+                        <div role="group" aria-label="Festtag auswählen" className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-1 bg-slate-100 p-1 rounded-lg">
                           {(festInfo.daysConfig || []).map((day) => (
                             <button
                               key={day.id}
+                              aria-pressed={adminResDayId === day.id}
                               onClick={() => {
                                 setAdminResDayId(day.id);
                                 setAdminResTime(getReservationOptionsForDay(day.name)[0] || "");
                               }}
-                              className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors ${
+                              className={`min-h-10 min-w-0 px-3 py-2 text-xs font-bold rounded-md transition-colors ${
                                 adminResDayId === day.id 
                                   ? "bg-white text-emerald-700 shadow-sm border border-slate-200" 
                                   : "text-slate-500 hover:text-slate-700"
@@ -7498,7 +7499,7 @@ export default function Page() {
                           <div className="space-y-4">
                             {/* Admin Controls for the Day */}
                             <div className="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs space-y-3">
-                              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                                 <label className="flex items-center space-x-2 font-medium text-slate-700">
                                   <input
                                     type="checkbox"
@@ -7510,8 +7511,6 @@ export default function Page() {
                                   />
                                   <span>Reservierungen an diesem Tag aktivieren</span>
                                 </label>
-
-                                <div className="h-4 w-px bg-slate-300 hidden sm:block"></div>
 
                                 <div className="flex items-center space-x-2">
                                   <span className="font-medium text-slate-500">Tische gesamt:</span>
@@ -7546,7 +7545,7 @@ export default function Page() {
 
                               <div className="border-t border-slate-200 pt-3">
                                 {selectedProgram ? (
-                                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                                  <div className="flex flex-wrap items-center justify-between gap-3">
                                     <div className="space-y-1">
                                       <label className="flex items-center space-x-2 font-medium text-slate-700">
                                         <input
@@ -7604,7 +7603,7 @@ export default function Page() {
                             </div>
 
                             <div className="bg-blue-50/70 border border-blue-100 rounded-lg p-3 text-xs">
-                              <div className="flex items-center justify-between mb-2">
+                              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                                 <h5 className="font-bold text-blue-800 uppercase tracking-widest text-[10px]">Programm für {currentDay.name}</h5>
                                 <span className="text-[10px] font-bold text-blue-600">{dayProgram.length} Programmpunkt(e)</span>
                               </div>
@@ -7635,8 +7634,8 @@ export default function Page() {
                             </div>
 
                             {selectedProgramUsesTentPlan ? (
-                              <div className="-mx-3 sm:mx-0">
-                                <div className="overflow-x-auto px-3 pb-3 sm:px-0 sm:pb-0 overscroll-x-contain">
+                              <div className="min-w-0">
+                                <div className="overflow-x-auto pb-3 sm:pb-0 overscroll-x-contain">
                                   <div
                                     className="grid gap-2 bg-slate-50/50 p-3 rounded-lg border border-slate-200 text-center text-[10px] font-bold"
                                     style={{
