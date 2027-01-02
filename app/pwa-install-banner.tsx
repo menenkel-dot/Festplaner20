@@ -100,10 +100,10 @@ export function PwaInstallBanner() {
   return (
     <aside
       aria-label="FestPlaner installieren"
-      className="fixed inset-x-3 z-[70] mx-auto max-w-3xl rounded-lg border border-slate-200 bg-white p-3 shadow-[0_16px_50px_rgba(15,23,42,0.22)] sm:p-4"
-      style={{ bottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
+      className="fp-glass fixed inset-x-4 md:inset-x-8 z-[70] mx-auto max-w-3xl rounded-lg border border-slate-200 bg-white p-4"
+      style={{ bottom: 'max(1rem, env(safe-area-inset-bottom))' }}
     >
-      <div className="flex items-start gap-3">
+      <div className="flex items-start gap-2">
         <Image
           src="/app.png"
           alt=""
@@ -112,14 +112,14 @@ export function PwaInstallBanner() {
           className="h-11 w-11 shrink-0 rounded-lg border border-slate-200 object-cover sm:h-12 sm:w-12"
         />
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-bold text-slate-900">FestPlaner installieren</p>
+          <p className="text-body font-semibold text-slate-900">FestPlaner installieren</p>
           {showIosInstructions ? (
-            <p className="mt-1 text-xs leading-5 text-slate-600 sm:text-sm">
-              Tippe in Safari auf <Share2 className="mx-1 inline h-4 w-4 align-text-bottom" aria-hidden="true" />
+            <p className="mt-2 text-caption text-slate-600 sm:text-body">
+              Tippe in Safari auf <Share2 className="mx-2 inline h-4 w-4 align-text-bottom" aria-hidden="true" />
               <strong>Teilen</strong> und dann auf <strong>Zum Home-Bildschirm</strong>.
             </p>
           ) : (
-            <p className="mt-1 text-xs leading-5 text-slate-600 sm:text-sm">
+            <p className="mt-2 text-caption text-slate-600 sm:text-body">
               Öffne die Vereinsverwaltung direkt vom Startbildschirm und nutze sie wie eine App.
             </p>
           )}
@@ -136,12 +136,12 @@ export function PwaInstallBanner() {
       </div>
 
       {!showIosInstructions && (
-        <div className="mt-3 flex justify-end">
+        <div className="mt-2 flex justify-end">
           <button
             type="button"
             onClick={install}
             disabled={isInstalling}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800 disabled:cursor-wait disabled:opacity-60 sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-slate-900 px-4 py-2 text-body font-semibold text-white transition hover:bg-slate-800 disabled:cursor-wait disabled:opacity-60 sm:w-auto"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             {isInstalling ? 'Installationsdialog wird geöffnet ...' : 'App installieren'}

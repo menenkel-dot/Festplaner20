@@ -125,12 +125,12 @@ function getInventoryErrorMessage(error: unknown, fallback: string) {
 
 function InventoryStatusBadge({ item, stock }: { item: InventoryItem; stock: number }) {
   if (stock <= 0) {
-    return <span className="inline-flex shrink-0 rounded-full border border-rose-200 bg-rose-50 px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-rose-700">Nicht verfügbar</span>;
+    return <span className="inline-flex shrink-0 rounded-full border border-rose-200 bg-rose-50 px-2 py-2 text-caption font-semibold text-rose-700">Nicht verfügbar</span>;
   }
   if (stock <= item.minimumStock) {
-    return <span className="inline-flex shrink-0 rounded-full border border-amber-200 bg-amber-50 px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-amber-700">Nachbestellen</span>;
+    return <span className="inline-flex shrink-0 rounded-full border border-amber-200 bg-amber-50 px-2 py-2 text-caption font-semibold text-amber-700">Nachbestellen</span>;
   }
-  return <span className="inline-flex shrink-0 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-emerald-700">Ausreichend</span>;
+  return <span className="inline-flex shrink-0 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-2 text-caption font-semibold text-emerald-700">Ausreichend</span>;
 }
 
 export function InventoryPanel({
@@ -471,25 +471,25 @@ export function InventoryPanel({
 
   if (!festivalId) {
     return (
-      <div className="rounded-xl border border-amber-200 bg-amber-50 p-8 text-center shadow-sm">
+      <div className="rounded-xl border border-amber-200 bg-amber-50 p-8 text-center">
         <Package className="mx-auto h-8 w-8 text-amber-500" />
-        <h2 className="mt-3 text-sm font-bold text-amber-900">Noch kein Fest angelegt</h2>
-        <p className="mt-1 text-xs text-amber-800">Lege zuerst im Fest-Programm ein Fest an. Danach kann die Warenwirtschaft verwendet werden.</p>
+        <h2 className="mt-2 text-body font-semibold text-amber-900">Noch kein Fest angelegt</h2>
+        <p className="mt-2 text-caption text-amber-800">Lege zuerst im Fest-Programm ein Fest an. Danach kann die Warenwirtschaft verwendet werden.</p>
       </div>
     );
   }
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:flex-row lg:items-start lg:justify-between">
+      <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-6 lg:flex-row lg:items-start lg:justify-between">
         <div>
           <div className="flex items-center gap-2">
             <div className="rounded-lg bg-blue-50 p-2 text-blue-700">
               <Package className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-slate-900">Warenwirtschaft</h2>
-              <p className="text-xs text-slate-500">Lieferungen, Verbräuche und Zählstände je Festtag.</p>
+              <h2 className="text-body font-semibold text-slate-900">Warenwirtschaft</h2>
+              <p className="text-caption text-slate-500">Lieferungen, Verbräuche und Zählstände je Festtag.</p>
             </div>
           </div>
         </div>
@@ -497,12 +497,12 @@ export function InventoryPanel({
       </div>
 
       {loadError && (
-        <div className="flex flex-col gap-3 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-800 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-caption font-semibold text-rose-800 sm:flex-row sm:items-center sm:justify-between">
           <span>{loadError}</span>
           <button
             type="button"
             onClick={() => setReloadVersion((current) => current + 1)}
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-rose-200 bg-white px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-rose-700 hover:bg-rose-100"
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-rose-200 bg-white px-4 py-2 text-caption font-semibold text-rose-700 hover:bg-rose-100"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Erneut laden
@@ -515,11 +515,11 @@ export function InventoryPanel({
           type="button"
           aria-pressed={statusFilter === "low"}
           onClick={() => setStatusFilter((current) => current === "low" ? "all" : "low")}
-          className={`flex items-center justify-between rounded-lg border p-5 text-left shadow-sm transition-colors ${statusFilter === "low" ? "border-amber-500 bg-amber-100 ring-2 ring-amber-500/20" : "border-amber-200 bg-amber-50 hover:bg-amber-100/70"}`}
+          className={`flex items-center justify-between rounded-lg border p-6 text-left transition-colors ${statusFilter === "low" ? "border-amber-500 bg-amber-100 ring-2 ring-amber-500/20" : "border-amber-200 bg-amber-50 hover:bg-amber-100/70"}`}
         >
           <div>
-            <span className="block text-[10px] font-bold uppercase tracking-widest text-amber-700">Nachbestellen</span>
-            <strong className="mt-1 block text-2xl text-amber-900">{lowStockCount}</strong>
+            <span className="block text-caption font-semibold text-amber-700">Nachbestellen</span>
+            <strong className="mt-2 block text-title text-amber-900">{lowStockCount}</strong>
           </div>
           <AlertTriangle className="h-6 w-6 text-amber-600" />
         </button>
@@ -527,22 +527,22 @@ export function InventoryPanel({
           type="button"
           aria-pressed={statusFilter === "out"}
           onClick={() => setStatusFilter((current) => current === "out" ? "all" : "out")}
-          className={`flex items-center justify-between rounded-lg border p-5 text-left shadow-sm transition-colors ${statusFilter === "out" ? "border-rose-500 bg-rose-100 ring-2 ring-rose-500/20" : "border-rose-200 bg-rose-50 hover:bg-rose-100/70"}`}
+          className={`flex items-center justify-between rounded-lg border p-6 text-left transition-colors ${statusFilter === "out" ? "border-rose-500 bg-rose-100 ring-2 ring-rose-500/20" : "border-rose-200 bg-rose-50 hover:bg-rose-100/70"}`}
         >
           <div>
-            <span className="block text-[10px] font-bold uppercase tracking-widest text-rose-700">Nicht verfügbar</span>
-            <strong className="mt-1 block text-2xl text-rose-900">{outOfStockCount}</strong>
+            <span className="block text-caption font-semibold text-rose-700">Nicht verfügbar</span>
+            <strong className="mt-2 block text-title text-rose-900">{outOfStockCount}</strong>
           </div>
           <PackageX className="h-6 w-6 text-rose-600" />
         </button>
       </div>
 
       <div>
-        <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-          <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+        <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-6">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h3 className="text-sm font-bold text-slate-900">Artikel und Bestände</h3>
-              <p className="mt-1 text-xs text-slate-500">Sieh den aktuellen Bestand und buche Änderungen über eine zentrale Aktion.</p>
+              <h3 className="text-body font-semibold text-slate-900">Artikel und Bestände</h3>
+              <p className="mt-2 text-caption text-slate-500">Sieh den aktuellen Bestand und buche Änderungen über eine zentrale Aktion.</p>
             </div>
             {(search || categoryFilter !== "all" || statusFilter !== "all") && (
               <button
@@ -552,7 +552,7 @@ export function InventoryPanel({
                   setCategoryFilter("all");
                   setStatusFilter("all");
                 }}
-                className="mt-2 inline-flex items-center gap-1.5 self-start rounded-lg px-2 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500 hover:bg-slate-100 hover:text-slate-800 sm:mt-0"
+                className="mt-2 inline-flex items-center gap-2 self-start rounded-lg px-2 py-2 text-caption font-semibold text-slate-500 hover:bg-slate-100 hover:text-slate-800 sm:mt-0"
               >
                 <X className="h-3.5 w-3.5" />
                 Filter zurücksetzen
@@ -562,25 +562,25 @@ export function InventoryPanel({
           <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
             <label className="relative">
               <span className="sr-only">Artikel durchsuchen</span>
-              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+              <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
               <input
                 type="search"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Artikel durchsuchen"
-                className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-12 pr-4 text-caption focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
               />
             </label>
             <label>
               <span className="sr-only">Kategorie filtern</span>
-              <select value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value)} className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600">
+              <select value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value)} className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600">
                 <option value="all">Alle Kategorien</option>
                 {categories.map((category) => <option key={category} value={category}>{category}</option>)}
               </select>
             </label>
             <label>
               <span className="sr-only">Bestandsstatus filtern</span>
-              <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value as InventoryStatusFilter)} className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600">
+              <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value as InventoryStatusFilter)} className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600">
                 <option value="all">Alle Artikel</option>
                 <option value="low">Nachbestellen</option>
                 <option value="out">Nicht verfügbar</option>
@@ -589,13 +589,13 @@ export function InventoryPanel({
           </div>
 
           <div className="hidden lg:block">
-            <table className="w-full text-left text-xs">
+            <table className="w-full text-left text-caption">
               <thead>
-                <tr className="border-b border-slate-200 text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                  <th className="py-2 pr-3">Artikel</th>
-                  <th className="py-2 pr-3">Aktueller Bestand</th>
-                  <th className="py-2 pr-3">Mindestbestand</th>
-                  <th className="py-2 pr-3">Status</th>
+                <tr className="border-b border-slate-200 text-caption font-semibold text-slate-400">
+                  <th className="py-2 pr-4">Artikel</th>
+                  <th className="py-2 pr-4">Aktueller Bestand</th>
+                  <th className="py-2 pr-4">Mindestbestand</th>
+                  <th className="py-2 pr-4">Status</th>
                   <th className="py-2 text-right">Aktionen</th>
                 </tr>
               </thead>
@@ -604,21 +604,21 @@ export function InventoryPanel({
                   const metrics = metricsByItem.get(item.id) ?? { stock: 0 };
                   return (
                     <tr key={item.id} className="align-top hover:bg-slate-50/70">
-                      <td className="py-3 pr-3">
-                        <p className="font-bold text-slate-800">{item.name}</p>
-                        <p className="mt-0.5 text-[10px] text-slate-500">{item.category || "Ohne Kategorie"} · {item.unit}</p>
+                      <td className="py-2 pr-4">
+                        <p className="font-semibold text-slate-800">{item.name}</p>
+                        <p className="mt-2 text-caption text-slate-500">{item.category || "Ohne Kategorie"} · {item.unit}</p>
                       </td>
-                      <td className="py-3 pr-3 text-sm font-bold text-slate-900">{formatQuantity(metrics.stock)} {item.unit}</td>
-                      <td className="py-3 pr-3 text-slate-600">{formatQuantity(item.minimumStock)} {item.unit}</td>
-                      <td className="py-3 pr-3">
+                      <td className="py-2 pr-4 text-body font-semibold text-slate-900">{formatQuantity(metrics.stock)} {item.unit}</td>
+                      <td className="py-2 pr-4 text-slate-600">{formatQuantity(item.minimumStock)} {item.unit}</td>
+                      <td className="py-2 pr-4">
                         <InventoryStatusBadge item={item} stock={metrics.stock} />
                       </td>
-                      <td className="py-3 text-right">
+                      <td className="py-2 text-right">
                         <div className="inline-flex items-center gap-2">
-                          <button type="button" onClick={() => openMovementForm(item)} className="rounded-lg bg-slate-900 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-white hover:bg-slate-800">
+                          <button type="button" onClick={() => openMovementForm(item)} className="rounded-lg bg-slate-900 px-4 py-2 text-caption font-semibold text-white hover:bg-slate-800">
                             Bestand ändern
                           </button>
-                          <button type="button" onClick={() => setSidePanel({ kind: "history", itemId: item.id })} title="Verlauf anzeigen" className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-700 hover:bg-slate-50">
+                          <button type="button" onClick={() => setSidePanel({ kind: "history", itemId: item.id })} title="Verlauf anzeigen" className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption font-semibold text-slate-700 hover:bg-slate-50">
                             <History className="h-3.5 w-3.5" /> Verlauf
                           </button>
                           <details className="relative text-left">
@@ -626,11 +626,11 @@ export function InventoryPanel({
                               <MoreHorizontal className="h-4 w-4" />
                               <span className="sr-only">Weitere Aktionen für {item.name}</span>
                             </summary>
-                            <div className="absolute right-0 z-20 mt-1 w-52 overflow-hidden rounded-lg border border-slate-200 bg-white p-1 shadow-lg">
-                              <button type="button" onClick={(event) => { event.currentTarget.closest("details")?.removeAttribute("open"); openEditItemForm(item); }} className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                            <div className="fp-glass absolute right-0 z-20 mt-2 w-52 overflow-hidden rounded-lg border border-slate-200 bg-white p-2">
+                              <button type="button" onClick={(event) => { event.currentTarget.closest("details")?.removeAttribute("open"); openEditItemForm(item); }} className="flex w-full items-center gap-2 rounded-md px-4 py-2 text-left text-caption font-semibold text-slate-700 hover:bg-slate-50">
                                 <Pencil className="h-4 w-4" /> Artikel bearbeiten
                               </button>
-                              <button type="button" disabled={deletingItemId === item.id} onClick={(event) => { event.currentTarget.closest("details")?.removeAttribute("open"); void handleDeleteItem(item); }} className="mt-1 flex w-full items-center gap-2 border-t border-slate-100 px-3 py-2 text-left text-xs font-semibold text-rose-700 hover:bg-rose-50 disabled:cursor-wait disabled:opacity-50">
+                              <button type="button" disabled={deletingItemId === item.id} onClick={(event) => { event.currentTarget.closest("details")?.removeAttribute("open"); void handleDeleteItem(item); }} className="mt-2 flex w-full items-center gap-2 border-t border-slate-100 px-4 py-2 text-left text-caption font-semibold text-rose-700 hover:bg-rose-50 disabled:cursor-wait disabled:opacity-50">
                                 <Trash2 className="h-4 w-4" /> {deletingItemId === item.id ? "Wird gelöscht ..." : "Artikel löschen"}
                               </button>
                             </div>
@@ -644,43 +644,43 @@ export function InventoryPanel({
             </table>
           </div>
 
-          <div className="space-y-3 lg:hidden">
+          <div className="space-y-2 lg:hidden">
             {visibleItems.map((item) => {
               const metrics = metricsByItem.get(item.id) ?? { stock: 0 };
               return (
                 <article key={item.id} className="rounded-lg border border-slate-200 bg-white p-4">
-                  <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <h4 className="truncate text-sm font-bold text-slate-900">{item.name}</h4>
-                      <p className="mt-1 text-[10px] font-semibold text-slate-500">{item.category || "Ohne Kategorie"} · {item.unit}</p>
+                      <h4 className="truncate text-body font-semibold text-slate-900">{item.name}</h4>
+                      <p className="mt-2 text-caption font-semibold text-slate-500">{item.category || "Ohne Kategorie"} · {item.unit}</p>
                     </div>
                     <InventoryStatusBadge item={item} stock={metrics.stock} />
                   </div>
 
-                  <div className="mt-4 flex items-end justify-between gap-4 rounded-lg bg-slate-50 p-3">
+                  <div className="mt-4 flex items-end justify-between gap-4 rounded-lg bg-slate-50 p-4">
                     <div>
-                      <span className="block text-[9px] font-bold uppercase tracking-wider text-slate-500">Aktueller Bestand</span>
-                      <strong className="mt-1 block text-xl text-slate-900">{formatQuantity(metrics.stock)} <span className="text-sm font-semibold text-slate-500">{item.unit}</span></strong>
+                      <span className="block text-caption font-semibold text-slate-500">Aktueller Bestand</span>
+                      <strong className="mt-2 block text-headline text-slate-900">{formatQuantity(metrics.stock)} <span className="text-body font-semibold text-slate-500">{item.unit}</span></strong>
                     </div>
-                    <p className="text-right text-[10px] font-semibold text-slate-500">Mindestbestand<br /><span className="text-xs text-slate-700">{formatQuantity(item.minimumStock)} {item.unit}</span></p>
+                    <p className="text-right text-caption font-semibold text-slate-500">Mindestbestand<br /><span className="text-caption text-slate-700">{formatQuantity(item.minimumStock)} {item.unit}</span></p>
                   </div>
 
                   <div className="mt-4 grid grid-cols-2 gap-2">
-                    <button type="button" onClick={() => openMovementForm(item)} className="inline-flex min-h-11 items-center justify-center rounded-lg bg-slate-900 px-3 text-[10px] font-bold uppercase tracking-wider text-white hover:bg-slate-800">
+                    <button type="button" onClick={() => openMovementForm(item)} className="inline-flex min-h-11 items-center justify-center rounded-lg bg-slate-900 px-4 text-caption font-semibold text-white hover:bg-slate-800">
                       Bestand ändern
                     </button>
-                    <button type="button" onClick={() => setSidePanel({ kind: "history", itemId: item.id })} className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-[10px] font-bold uppercase tracking-wider text-slate-700 hover:bg-slate-50">
+                    <button type="button" onClick={() => setSidePanel({ kind: "history", itemId: item.id })} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-caption font-semibold text-slate-700 hover:bg-slate-50">
                       <History className="h-3.5 w-3.5" /> Verlauf
                     </button>
                   </div>
 
                   <details className="mt-2 rounded-lg border border-slate-200">
-                    <summary className="flex min-h-10 cursor-pointer list-none items-center justify-center gap-2 px-3 text-[10px] font-bold uppercase tracking-wider text-slate-600 hover:bg-slate-50 [&::-webkit-details-marker]:hidden">
+                    <summary className="flex min-h-10 cursor-pointer list-none items-center justify-center gap-2 px-4 text-caption font-semibold text-slate-600 hover:bg-slate-50 [&::-webkit-details-marker]:hidden">
                       <MoreHorizontal className="h-4 w-4" /> Weitere Aktionen
                     </summary>
-                    <div className="grid gap-1 border-t border-slate-200 p-2">
-                      <button type="button" onClick={(event) => { event.currentTarget.closest("details")?.removeAttribute("open"); openEditItemForm(item); }} className="flex min-h-10 items-center gap-2 rounded-md px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50"><Pencil className="h-4 w-4" /> Artikel bearbeiten</button>
-                      <button type="button" disabled={deletingItemId === item.id} onClick={(event) => { event.currentTarget.closest("details")?.removeAttribute("open"); void handleDeleteItem(item); }} className="flex min-h-10 items-center gap-2 border-t border-slate-100 px-3 text-xs font-semibold text-rose-700 hover:bg-rose-50 disabled:cursor-wait disabled:opacity-50"><Trash2 className="h-4 w-4" /> {deletingItemId === item.id ? "Wird gelöscht ..." : "Artikel löschen"}</button>
+                    <div className="grid gap-2 border-t border-slate-200 p-2">
+                      <button type="button" onClick={(event) => { event.currentTarget.closest("details")?.removeAttribute("open"); openEditItemForm(item); }} className="flex min-h-10 items-center gap-2 rounded-md px-4 text-caption font-semibold text-slate-700 hover:bg-slate-50"><Pencil className="h-4 w-4" /> Artikel bearbeiten</button>
+                      <button type="button" disabled={deletingItemId === item.id} onClick={(event) => { event.currentTarget.closest("details")?.removeAttribute("open"); void handleDeleteItem(item); }} className="flex min-h-10 items-center gap-2 border-t border-slate-100 px-4 text-caption font-semibold text-rose-700 hover:bg-rose-50 disabled:cursor-wait disabled:opacity-50"><Trash2 className="h-4 w-4" /> {deletingItemId === item.id ? "Wird gelöscht ..." : "Artikel löschen"}</button>
                     </div>
                   </details>
                 </article>
@@ -689,7 +689,7 @@ export function InventoryPanel({
           </div>
 
           {(loading || visibleItems.length === 0) && (
-            <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-4 py-10 text-center text-xs font-semibold text-slate-500">
+            <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-4 py-12 text-center text-caption font-semibold text-slate-500">
               {loading ? "Warenwirtschaft wird geladen ..." : items.length === 0 ? "Noch keine Artikel vorhanden." : "Keine Artikel für diesen Filter gefunden."}
             </div>
           )}
@@ -705,57 +705,57 @@ export function InventoryPanel({
             onClose={() => setSidePanel(null)}
           >
             {sidePanel.kind === "item" ? (
-              <form onSubmit={handleSaveItem} className="space-y-3">
-                <label className="block space-y-1">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Artikelname *</span>
-                  <input type="text" value={itemName} onChange={(event) => setItemName(event.target.value)} maxLength={120} placeholder="z. B. Bier 50 l" autoFocus className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600" />
+              <form onSubmit={handleSaveItem} className="space-y-2">
+                <label className="block space-y-2">
+                  <span className="text-caption font-semibold text-slate-500">Artikelname *</span>
+                  <input type="text" value={itemName} onChange={(event) => setItemName(event.target.value)} maxLength={120} placeholder="z. B. Bier 50 l" autoFocus className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600" />
                 </label>
                 <div className="grid grid-cols-2 gap-2">
-                  <label className="block space-y-1">
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Kategorie</span>
-                    <input type="text" value={itemCategory} onChange={(event) => setItemCategory(event.target.value)} maxLength={120} placeholder="Getränke" className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600" />
+                  <label className="block space-y-2">
+                    <span className="text-caption font-semibold text-slate-500">Kategorie</span>
+                    <input type="text" value={itemCategory} onChange={(event) => setItemCategory(event.target.value)} maxLength={120} placeholder="Getränke" className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600" />
                   </label>
-                  <label className="block space-y-1">
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Einheit *</span>
-                    <input type="text" list="inventory-unit-suggestions" value={itemUnit} onChange={(event) => setItemUnit(event.target.value)} maxLength={40} placeholder="Fass" className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600" />
+                  <label className="block space-y-2">
+                    <span className="text-caption font-semibold text-slate-500">Einheit *</span>
+                    <input type="text" list="inventory-unit-suggestions" value={itemUnit} onChange={(event) => setItemUnit(event.target.value)} maxLength={40} placeholder="Fass" className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600" />
                     <datalist id="inventory-unit-suggestions">{UNIT_SUGGESTIONS.map((unit) => <option key={unit} value={unit} />)}</datalist>
                   </label>
                 </div>
-                <label className="block space-y-1">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Mindestbestand</span>
-                  <input type="number" min={0} step="0.001" value={itemMinimumStock} onChange={(event) => setItemMinimumStock(event.target.value)} className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600" />
+                <label className="block space-y-2">
+                  <span className="text-caption font-semibold text-slate-500">Mindestbestand</span>
+                  <input type="number" min={0} step="0.001" value={itemMinimumStock} onChange={(event) => setItemMinimumStock(event.target.value)} className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600" />
                 </label>
                 {!sidePanel.itemId && (
-                  <div className="grid grid-cols-2 gap-2 rounded-lg border border-blue-100 bg-blue-50/50 p-3">
-                    <label className="block space-y-1">
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-blue-700">Startbestand</span>
-                      <input type="number" min={0} step="0.001" value={itemInitialStock} onChange={(event) => setItemInitialStock(event.target.value)} placeholder="Optional" disabled={festDays.length === 0} className="w-full rounded-lg border border-blue-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-600 disabled:bg-slate-100" />
+                  <div className="grid grid-cols-2 gap-2 rounded-lg border border-blue-100 bg-blue-50/50 p-4">
+                    <label className="block space-y-2">
+                      <span className="text-caption font-semibold text-blue-700">Startbestand</span>
+                      <input type="number" min={0} step="0.001" value={itemInitialStock} onChange={(event) => setItemInitialStock(event.target.value)} placeholder="Optional" disabled={festDays.length === 0} className="w-full rounded-lg border border-blue-200 bg-white px-4 py-2 text-caption focus:outline-none focus:ring-1 focus:ring-blue-600 disabled:bg-slate-100" />
                     </label>
-                    <label className="block space-y-1">
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-blue-700">Festtag</span>
-                      <select value={itemInitialDayKey} onChange={(event) => setItemInitialDayKey(event.target.value)} disabled={festDays.length === 0} className="w-full rounded-lg border border-blue-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-600 disabled:bg-slate-100">
+                    <label className="block space-y-2">
+                      <span className="text-caption font-semibold text-blue-700">Festtag</span>
+                      <select value={itemInitialDayKey} onChange={(event) => setItemInitialDayKey(event.target.value)} disabled={festDays.length === 0} className="w-full rounded-lg border border-blue-200 bg-white px-4 py-2 text-caption focus:outline-none focus:ring-1 focus:ring-blue-600 disabled:bg-slate-100">
                         {festDays.map((day) => <option key={getDayKey(day)} value={getDayKey(day)}>{day.label}</option>)}
                       </select>
                     </label>
                   </div>
                 )}
-                <label className="block space-y-1">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Notiz</span>
-                  <textarea value={itemNotes} onChange={(event) => setItemNotes(event.target.value)} maxLength={1000} rows={3} placeholder="Optionale Hinweise zum Artikel" className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600" />
+                <label className="block space-y-2">
+                  <span className="text-caption font-semibold text-slate-500">Notiz</span>
+                  <textarea value={itemNotes} onChange={(event) => setItemNotes(event.target.value)} maxLength={1000} rows={3} placeholder="Optionale Hinweise zum Artikel" className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600" />
                 </label>
-                <button type="submit" disabled={saving || !itemName.trim() || !itemUnit.trim()} className="w-full rounded-lg bg-slate-900 px-4 py-2.5 text-xs font-bold uppercase text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-300">
+                <button type="submit" disabled={saving || !itemName.trim() || !itemUnit.trim()} className="w-full rounded-lg bg-slate-900 px-4 py-2 text-caption font-semibold text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-600">
                   {saving ? "Wird gespeichert ..." : sidePanel.itemId ? "Artikel speichern" : "Artikel anlegen"}
                 </button>
               </form>
           ) : sidePanel.kind === "movement" && panelItem ? (
             <div className="space-y-4">
-              <p className="font-bold">{panelItem.name}</p>
+              <p className="font-semibold">{panelItem.name}</p>
               {festDays.length === 0 ? (
-                <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-xs font-semibold text-amber-800">Lege zuerst Festtage im Fest-Programm an.</div>
+                <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-caption font-semibold text-amber-800">Lege zuerst Festtage im Fest-Programm an.</div>
               ) : (
-                <form onSubmit={handleSaveMovement} className="space-y-3">
+                <form onSubmit={handleSaveMovement} className="space-y-2">
                   <fieldset className="space-y-2">
-                    <legend className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Was möchtest du buchen?</legend>
+                    <legend className="text-caption font-semibold text-slate-500">Was möchtest du buchen?</legend>
                     <div className="grid gap-2">
                       {MOVEMENT_OPTIONS.map((option) => {
                         const Icon = option.icon;
@@ -768,43 +768,43 @@ export function InventoryPanel({
                             aria-pressed={selected}
                             disabled={disabled}
                             onClick={() => selectMovementType(option.type)}
-                            className={`flex items-center gap-3 rounded-lg border p-3 text-left transition-colors ${selected ? "border-blue-600 bg-blue-50 ring-1 ring-blue-600" : "border-slate-200 bg-white hover:bg-slate-50"} disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-50`}
+                            className={`flex items-center gap-2 rounded-lg border p-4 text-left transition-colors ${selected ? "border-blue-600 bg-blue-50 ring-1 ring-blue-600" : "border-slate-200 bg-white hover:bg-slate-50"} disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-50`}
                           >
                             <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${selected ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-600"}`}><Icon className="h-4 w-4" /></span>
                             <span>
-                              <strong className="block text-xs text-slate-900">{option.label}</strong>
-                              <span className="mt-0.5 block text-[10px] text-slate-500">{disabled ? "Kein Bestand vorhanden" : option.description}</span>
+                              <strong className="block text-caption text-slate-900">{option.label}</strong>
+                              <span className="mt-2 block text-caption text-slate-500">{disabled ? "Kein Bestand vorhanden" : option.description}</span>
                             </span>
                           </button>
                         );
                       })}
                     </div>
                   </fieldset>
-                  <label className="block space-y-1">
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Festtag *</span>
-                    <select value={movementDayKey} onChange={(event) => setMovementDayKey(event.target.value)} className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600">
+                  <label className="block space-y-2">
+                    <span className="text-caption font-semibold text-slate-500">Festtag *</span>
+                    <select value={movementDayKey} onChange={(event) => setMovementDayKey(event.target.value)} className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600">
                       {festDays.map((day) => <option key={getDayKey(day)} value={getDayKey(day)}>{day.label}</option>)}
                     </select>
                   </label>
-                  <label className="block space-y-1">
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">{sidePanel.movementType === "count" ? "Gezählter Bestand" : "Menge"} ({panelItem.unit}) *</span>
-                    <input type="number" min={sidePanel.movementType === "count" ? 0 : 0.001} step="0.001" value={movementQuantity} onChange={(event) => setMovementQuantity(event.target.value)} autoFocus className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600" />
+                  <label className="block space-y-2">
+                    <span className="text-caption font-semibold text-slate-500">{sidePanel.movementType === "count" ? "Gezählter Bestand" : "Menge"} ({panelItem.unit}) *</span>
+                    <input type="number" min={sidePanel.movementType === "count" ? 0 : 0.001} step="0.001" value={movementQuantity} onChange={(event) => setMovementQuantity(event.target.value)} autoFocus className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600" />
                   </label>
-                  <div className="grid grid-cols-2 gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
+                  <div className="grid grid-cols-2 gap-2 rounded-lg border border-slate-200 bg-slate-50 p-4">
                     <div>
-                      <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500">Aktuell</span>
-                      <strong className="mt-1 block text-sm text-slate-900">{formatQuantity(panelCurrentStock)} {panelItem.unit}</strong>
+                      <span className="text-caption font-semibold text-slate-500">Aktuell</span>
+                      <strong className="mt-2 block text-body text-slate-900">{formatQuantity(panelCurrentStock)} {panelItem.unit}</strong>
                     </div>
                     <div>
-                      <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500">Danach</span>
-                      <strong className={`mt-1 block text-sm ${panelProjectedStock < 0 ? "text-rose-700" : "text-slate-900"}`}>{formatQuantity(panelProjectedStock)} {panelItem.unit}</strong>
+                      <span className="text-caption font-semibold text-slate-500">Danach</span>
+                      <strong className={`mt-2 block text-body ${panelProjectedStock < 0 ? "text-rose-700" : "text-slate-900"}`}>{formatQuantity(panelProjectedStock)} {panelItem.unit}</strong>
                     </div>
                   </div>
-                  <label className="block space-y-1">
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Notiz</span>
-                    <textarea value={movementNote} onChange={(event) => setMovementNote(event.target.value)} maxLength={1000} rows={3} placeholder="Optional, z. B. Lieferant oder Grund" className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600" />
+                  <label className="block space-y-2">
+                    <span className="text-caption font-semibold text-slate-500">Notiz</span>
+                    <textarea value={movementNote} onChange={(event) => setMovementNote(event.target.value)} maxLength={1000} rows={3} placeholder="Optional, z. B. Lieferant oder Grund" className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600" />
                   </label>
-                  <button type="submit" disabled={saving || movementQuantity === "" || !movementDayKey} className="w-full rounded-lg bg-slate-900 px-4 py-2.5 text-xs font-bold uppercase text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-300">
+                  <button type="submit" disabled={saving || movementQuantity === "" || !movementDayKey} className="w-full rounded-lg bg-slate-900 px-4 py-2 text-caption font-semibold text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-600">
                     {saving ? "Wird gespeichert ..." : "Buchung speichern"}
                   </button>
                 </form>
@@ -812,28 +812,28 @@ export function InventoryPanel({
             </div>
           ) : sidePanel.kind === "history" && panelItem ? (
             <div className="space-y-4">
-              <p className="font-bold">{panelItem.name}</p>
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                <span className="text-[9px] font-bold uppercase tracking-widest text-slate-400">Aktueller Bestand</span>
-                <strong className="mt-1 block text-xl text-slate-900">{formatQuantity(metricsByItem.get(panelItem.id)?.stock ?? 0)} {panelItem.unit}</strong>
+              <p className="font-semibold">{panelItem.name}</p>
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                <span className="text-caption font-semibold text-slate-400">Aktueller Bestand</span>
+                <strong className="mt-2 block text-headline text-slate-900">{formatQuantity(metricsByItem.get(panelItem.id)?.stock ?? 0)} {panelItem.unit}</strong>
               </div>
-              <div className="max-h-[520px] space-y-2 overflow-y-auto pr-1">
+              <div className="max-h-[520px] space-y-2 overflow-y-auto pr-2">
                 {[...(movementsByItem.get(panelItem.id) ?? [])].sort((left, right) => compareMovements(right, left)).map((movement) => (
-                  <div key={movement.id} className="rounded-lg border border-slate-200 p-3">
-                    <div className="flex items-start justify-between gap-3">
+                  <div key={movement.id} className="rounded-lg border border-slate-200 p-4">
+                    <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className={`text-xs font-bold ${movement.type === "receipt" ? "text-emerald-700" : movement.type === "consumption" ? "text-rose-700" : "text-blue-700"}`}>
+                        <p className={`text-caption font-semibold ${movement.type === "receipt" ? "text-emerald-700" : movement.type === "consumption" ? "text-rose-700" : "text-blue-700"}`}>
                           {MOVEMENT_LABELS[movement.type]} · {movement.type === "receipt" ? "+" : movement.type === "consumption" ? "−" : ""}{formatQuantity(movement.quantity)} {panelItem.unit}
                         </p>
-                        <p className="mt-1 text-[10px] font-semibold text-slate-500">{movement.dayLabel} · {formatMovementDate(movement.createdAt)}</p>
-                        {movement.note && <p className="mt-2 text-[11px] leading-relaxed text-slate-600">{movement.note}</p>}
+                        <p className="mt-2 text-caption font-semibold text-slate-500">{movement.dayLabel} · {formatMovementDate(movement.createdAt)}</p>
+                        {movement.note && <p className="mt-2 text-caption text-slate-600">{movement.note}</p>}
                       </div>
-                      <button type="button" onClick={() => handleDeleteMovement(movement)} title="Bewegung löschen" aria-label={`${MOVEMENT_LABELS[movement.type]} löschen`} className="rounded-md p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600"><Trash2 className="h-3.5 w-3.5" /></button>
+                      <button type="button" onClick={() => handleDeleteMovement(movement)} title="Bewegung löschen" aria-label={`${MOVEMENT_LABELS[movement.type]} löschen`} className="rounded-md p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600"><Trash2 className="h-3.5 w-3.5" /></button>
                     </div>
                   </div>
                 ))}
                 {(movementsByItem.get(panelItem.id) ?? []).length === 0 && (
-                  <div className="rounded-lg border border-dashed border-slate-200 p-6 text-center text-xs text-slate-500">Noch keine Bewegungen vorhanden.</div>
+                  <div className="rounded-lg border border-dashed border-slate-200 p-6 text-center text-caption text-slate-500">Noch keine Bewegungen vorhanden.</div>
                 )}
               </div>
             </div>

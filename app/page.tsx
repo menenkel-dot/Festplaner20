@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { AddButton, FormDialog } from "@/app/components/form-dialog";
-import { Manrope } from "next/font/google";
 import "./planner.css";
 import Image from "next/image";
 import { motion, AnimatePresence } from "motion/react";
@@ -35,7 +34,6 @@ import {
   saveFinancialItemsToSupabase,
 } from "@/lib/festplaner-supabase";
 
-const plannerFont = Manrope({ subsets: ["latin"] });
 
 // --- Types & Interfaces ---
 interface ProgramItem {
@@ -220,7 +218,7 @@ function FestivalDayStrip({ children, selectedId }: { children: React.ReactNode;
     const label = left ? "Frühere Festtage anzeigen" : "Spätere Festtage anzeigen";
     return (
       <button type="button" title={label} aria-label={label} disabled={left ? !canLeft : !canRight}
-        className="grid h-10 w-9 shrink-0 place-items-center rounded-md border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-35"
+        className="grid size-10 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-35"
         onClick={() => {
           const view = viewport.current!;
           view.scrollBy({ left: (left ? -1 : 1) * view.clientWidth * 0.85, behavior: "smooth" });
@@ -231,10 +229,10 @@ function FestivalDayStrip({ children, selectedId }: { children: React.ReactNode;
   };
 
   return (
-    <div className="flex items-center gap-1">
+    <div className="flex items-center gap-2">
       {overflow && arrow(true)}
-      <div ref={viewport} className="min-w-0 flex-1 overflow-x-auto overscroll-x-contain rounded-lg bg-slate-100 [scrollbar-width:none]">
-        <div ref={row} role="group" aria-label="Festtag auswählen" className="flex w-max gap-1 p-1">
+      <div ref={viewport} className="fp-glass @container min-w-0 flex-1 overflow-x-auto overscroll-x-contain rounded-xl [scrollbar-width:none]">
+        <div ref={row} role="group" aria-label="Festtag auswählen" className="flex w-max gap-2 p-2">
           {children}
         </div>
       </div>
@@ -4174,9 +4172,9 @@ export default function Page() {
   if (!isMounted) {
     return (
       <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center font-sans antialiased">
-        <div className="text-center space-y-3">
-          <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest animate-pulse">FestPlaner</div>
-          <p className="text-slate-700 text-sm font-semibold">Lade Dashboard...</p>
+        <div className="text-center space-y-2">
+          <div className="text-caption font-semibold text-slate-400">FestPlaner</div>
+          <p className="text-slate-700 text-body font-semibold">Lade Dashboard...</p>
         </div>
       </div>
     );
@@ -4186,8 +4184,8 @@ export default function Page() {
     return (
       <div className="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased">
         <div className="bg-white border-b border-slate-200">
-          <div className="max-w-3xl mx-auto px-4 py-10">
-            <div className="mb-5 flex justify-center">
+          <div className="max-w-3xl mx-auto fp-screen py-12">
+            <div className="mb-6 flex justify-center">
               <div className="h-28 w-56">
                 <BrandLogo
                   src={brandLogoSrc}
@@ -4199,10 +4197,10 @@ export default function Page() {
                 />
               </div>
             </div>
-            <div className="mx-auto max-w-xl rounded-xl border border-amber-200 bg-amber-50 p-6 text-center shadow-sm">
+            <div className="mx-auto max-w-xl rounded-xl border border-amber-200 bg-amber-50 p-6 text-center">
               <AlertCircle className="mx-auto h-8 w-8 text-amber-700" />
-              <h1 className="mt-3 text-xl font-bold text-slate-900">Link nicht verfügbar</h1>
-              <p className="mt-2 text-sm font-medium leading-relaxed text-slate-600">
+              <h1 className="mt-2 text-title font-semibold text-slate-900">Link nicht verfügbar</h1>
+              <p className="mt-2 text-body font-normal text-slate-600">
                 {publicLinkError} Bitte nutze den aktuellen Link deines Vereins oder frage beim Veranstalter nach.
               </p>
             </div>
@@ -4210,7 +4208,7 @@ export default function Page() {
         </div>
 
         {notification && (
-          <div className="fixed bottom-5 right-5 z-50 bg-slate-950 text-white py-3 px-5 rounded-lg shadow-lg flex items-center space-x-3 text-xs max-w-sm border border-slate-800">
+          <div className="fixed inset-x-4 bottom-4 ml-auto md:inset-x-8 z-50 bg-slate-900 text-white py-2 px-6 rounded-lg flex items-center space-x-2 text-caption max-w-sm border border-slate-800">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
             <span className="font-semibold">{notification.message}</span>
           </div>
@@ -4224,11 +4222,11 @@ export default function Page() {
   // ==========================================
   if (appMode === "helfer") {
     return (
-      <div className="min-h-screen bg-slate-50 text-slate-905 font-sans pb-12 antialiased">
+      <div className="min-h-screen bg-slate-50 text-slate-900 font-sans pb-12 antialiased">
         {/* Header Visual - Clean Minimalism */}
         <div className="bg-white border-b border-slate-200">
-          <div className="max-w-4xl mx-auto px-4 py-10">
-            <div className="mb-5 flex justify-center sm:justify-start">
+          <div className="max-w-4xl mx-auto fp-screen py-12">
+            <div className="mb-6 flex justify-center sm:justify-start">
               <div className="h-32 w-64">
                 <BrandLogo
                   src={brandLogoSrc}
@@ -4240,42 +4238,42 @@ export default function Page() {
                 />
               </div>
             </div>
-            <div className="flex items-center space-x-2 text-blue-605 text-xs tracking-widest uppercase font-bold mb-2">
+            <div className="flex items-center space-x-2 text-blue-600 text-caption font-semibold mb-2">
               <Sparkles className="w-4 h-4 text-blue-500" />
               <span>Mitglieder & Helferportal</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mb-2 leading-tight">
+            <h1 className="text-title font-semibold text-slate-900 mb-2">
               Schichtplan-Eintragung
             </h1>
-            <p className="text-slate-500 text-sm font-medium max-w-2xl">
-              Für das Fest: <strong className="text-slate-900 font-bold">{festInfo.name || "Ihr Vereinsfest"}</strong> · Datum: <span className="text-slate-700 font-semibold">{festInfo.date || "noch offen"}</span> · Ort: <span className="text-slate-700 font-semibold">{festInfo.location || "noch offen"}</span>
+            <p className="text-slate-500 text-body font-normal max-w-2xl">
+              Für das Fest: <strong className="text-slate-900 font-semibold">{festInfo.name || "Ihr Vereinsfest"}</strong> · Datum: <span className="text-slate-700 font-semibold">{festInfo.date || "noch offen"}</span> · Ort: <span className="text-slate-700 font-semibold">{festInfo.location || "noch offen"}</span>
             </p>
           </div>
         </div>
 
         {/* Floating Notification */}
         {notification && (
-          <div className="fixed bottom-5 right-5 z-50 bg-slate-950 text-white py-3 px-5 rounded-lg shadow-lg flex items-center space-x-3 text-xs max-w-sm border border-slate-800">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-450 animate-pulse"></span>
+          <div className="fixed inset-x-4 bottom-4 ml-auto md:inset-x-8 z-50 bg-slate-900 text-white py-2 px-6 rounded-lg flex items-center space-x-2 text-caption max-w-sm border border-slate-800">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
             <span className="font-semibold">{notification.message}</span>
           </div>
         )}
 
-        <main className="max-w-4xl mx-auto px-4 mt-8">
+        <main className="max-w-4xl mx-auto fp-screen mt-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             
             {/* Direct signup form */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-                <h3 className="text-xs font-bold text-slate-400 tracking-wider uppercase mb-5 flex items-center space-x-2">
+              <div className="bg-white rounded-xl border border-slate-200 p-6">
+                <h3 className="text-headline font-semibold text-slate-900 mb-6 flex items-center space-x-2">
                   <CheckSquare className="w-4 h-4 text-blue-600" />
                   <span>Schicht auswählen & eintragen</span>
                 </h3>
 
                 <form onSubmit={handlePublicHelperSubmit} className="space-y-4">
                   <div>
-                    <div className="flex items-center justify-between mb-2.5">
-                      <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                    <div className="flex items-center justify-between mb-2">
+                      <label className="block text-caption font-semibold text-slate-400">
                         Schritt 1: Freie Schicht auswählen
                       </label>
                     </div>
@@ -4284,10 +4282,10 @@ export default function Page() {
                       <button
                         type="button"
                         onClick={() => setShiftDayFilter("Alle")}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                        className={`px-4 py-2 rounded-lg text-caption font-semibold transition-colors ${
                           shiftDayFilter === "Alle" 
                             ? "bg-blue-600 text-white" 
-                            : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                            : "fp-glass border border-slate-200 text-slate-600 hover:bg-slate-200"
                         }`}
                       >
                         Alle Tage
@@ -4297,10 +4295,10 @@ export default function Page() {
                           key={dayName}
                           type="button"
                           onClick={() => setShiftDayFilter(dayName)}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                          className={`px-4 py-2 rounded-lg text-caption font-semibold transition-colors ${
                             shiftDayFilter === dayName 
                               ? "bg-slate-800 text-white" 
-                              : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                              : "fp-glass border border-slate-200 text-slate-600 hover:bg-slate-200"
                           }`}
                         >
                           {dayName}
@@ -4309,14 +4307,14 @@ export default function Page() {
                     </div>
 
                     {publicPortalLoading && (
-                      <div className="mb-3 rounded-lg border border-blue-100 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700">
+                      <div className="mb-2 rounded-lg border border-blue-100 bg-blue-50 px-4 py-2 text-caption font-semibold text-blue-700">
                         Lade aktuelle Schichten...
                       </div>
                     )}
 
-                    <div className="space-y-6 max-h-[380px] overflow-y-auto pr-1">
+                    <div className="space-y-6 max-h-[380px] overflow-y-auto pr-2">
                       {!publicPortalLoading && shifts.length === 0 && (
-                        <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-8 text-center text-xs font-semibold text-slate-500">
+                        <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-8 text-center text-caption font-semibold text-slate-500">
                           Aktuell sind noch keine Schichten veröffentlicht.
                         </div>
                       )}
@@ -4329,12 +4327,12 @@ export default function Page() {
                             return acc;
                           }, {} as Record<string, Shift[]>)
                       ).map(([day, dayShifts]) => (
-                        <div key={day} className="space-y-3">
-                          <h4 className="font-bold text-slate-800 text-sm border-b border-slate-200 pb-1.5 flex items-center space-x-2">
+                        <div key={day} className="space-y-2">
+                          <h4 className="font-semibold text-slate-800 text-body border-b border-slate-200 pb-2 flex items-center space-x-2">
                             <Calendar className="w-4 h-4 text-slate-400" />
                             <span>{day}</span>
                           </h4>
-                          <div className="space-y-2.5">
+                          <div className="space-y-2">
                             {dayShifts.map((s) => {
                               const filled = s.helpers.length;
                               const spotsLeft = Math.max(0, s.needed - filled);
@@ -4344,16 +4342,16 @@ export default function Page() {
                                 <div 
                                   key={s.id}
                                   onClick={() => spotsLeft > 0 && setPublicSelectedShiftId(s.id)}
-                                  className={`p-3.5 rounded-lg border text-left transition-all ${
+                                  className={`p-4 rounded-lg border text-left transition-all ${
                                     spotsLeft === 0 
-                                      ? 'bg-slate-50 border-slate-200 opacity-60 cursor-not-allowed' 
+                                      ? 'bg-slate-50 border-slate-200 cursor-not-allowed'
                                       : isSelected
                                       ? 'bg-white border-blue-600 ring-2 ring-blue-100 cursor-pointer'
                                       : 'bg-white border-slate-200 hover:border-slate-300 cursor-pointer'
                                   }`}
                                 >
-                                  <div className="flex justify-between items-start mb-1">
-                                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
+                                  <div className="flex justify-between items-start mb-2">
+                                    <span className={`text-caption font-semibold px-2 py-2 rounded ${
                                       spotsLeft === 0 
                                         ? 'bg-slate-100 text-slate-400' 
                                         : spotsLeft === 1
@@ -4364,30 +4362,30 @@ export default function Page() {
                                     </span>
                                   </div>
                                   
-                                  <h4 className="font-bold text-slate-900 text-sm leading-tight mt-1">
+                                  <h4 className="font-semibold text-slate-900 text-body mt-2">
                                     {s.role}
                                   </h4>
 
-                                  <div className="flex items-center space-x-4 mt-2 text-[11px] text-slate-500 font-medium">
-                                    <span className="flex items-center space-x-1">
+                                  <div className="flex items-center space-x-4 mt-2 text-caption text-slate-500 font-normal">
+                                    <span className="flex items-center space-x-2">
                                       <Clock className="w-3.5 h-3.5 text-blue-500" />
                                       <span>{getShiftDisplayTime(s)}</span>
                                     </span>
                                     {s.notes && (
-                                      <span className="text-slate-450 truncate max-w-[180px]">
+                                      <span className="text-slate-500 truncate max-w-[180px]">
                                         · {s.notes}
                                       </span>
                                     )}
                                   </div>
                                   {!getShiftTimes(s) && (
-                                    <p className="mt-2 text-[10px] font-bold text-amber-700">Zeit nachpflegen</p>
+                                    <p className="mt-2 text-caption font-semibold text-amber-700">Zeit nachpflegen</p>
                                   )}
 
                                   {s.helpers.length > 0 && (
-                                    <div className="mt-2 pt-2 border-t border-slate-150 flex flex-wrap gap-1 items-center">
-                                      <span className="text-[10px] uppercase font-bold text-slate-400 mr-1.5">Eingetragen:</span>
+                                    <div className="mt-2 pt-2 border-t border-slate-150 flex flex-wrap gap-2 items-center">
+                                      <span className="text-caption font-semibold text-slate-400 mr-2">Eingetragen:</span>
                                       {s.helpers.map((h, i) => (
-                                        <span key={i} className="text-[10px] bg-slate-50 text-slate-700 border border-slate-200 py-0.5 px-2 rounded font-medium">
+                                        <span key={i} className="text-caption bg-slate-50 text-slate-700 border border-slate-200 py-2 px-2 rounded font-normal">
                                           {h}
                                         </span>
                                       ))}
@@ -4403,13 +4401,13 @@ export default function Page() {
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5" htmlFor="h_name">
+                    <label className="block text-caption font-semibold text-slate-400 mb-2" htmlFor="h_name">
                       Schritt 2: Dein vollständiger Name
                     </label>
                     <input
                       id="h_name"
                       type="text"
-                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 text-xs font-medium text-slate-850 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-600 focus:bg-white transition-all"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption font-normal text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-600 focus:bg-white transition-all"
                       placeholder="z.B. Franz Huber"
                       value={publicHelperName}
                       onChange={(e) => setPublicHelperName(e.target.value)}
@@ -4419,7 +4417,7 @@ export default function Page() {
                   <button
                     type="submit"
                     disabled={!publicSelectedShiftId || !publicHelperName || publicPortalLoading}
-                    className="w-full bg-blue-600 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition-colors text-xs uppercase tracking-wider"
+                    className="w-full bg-blue-600 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed hover:bg-blue-700 text-white font-semibold py-2 rounded-lg transition-colors text-caption"
                   >
                     {publicPortalLoading ? "Bitte warten..." : "In den Schichtplan eintragen"}
                   </button>
@@ -4429,18 +4427,18 @@ export default function Page() {
 
             {/* Sidebar with program highlights */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-                <h3 className="text-xs font-bold text-slate-400 mb-4 tracking-wider uppercase flex items-center space-x-1.5">
+              <div className="bg-white rounded-xl border border-slate-200 p-6">
+                <h3 className="text-headline font-semibold text-slate-900 mb-4 flex items-center space-x-2">
                   <Calendar className="w-4 h-4 text-slate-500" />
                   <span>Festprogramm Überblick</span>
                 </h3>
                 <div className="space-y-4">
                   {program.map((p) => (
-                    <div key={p.id} className="border-l-2 border-slate-200 pl-3 py-0.5 relative">
+                    <div key={p.id} className="border-l-2 border-slate-200 pl-4 py-2 relative">
                       <div className="absolute w-1.5 h-1.5 rounded-full bg-blue-600 -left-[4px] top-1.5"></div>
-                      <span className="text-[9px] text-blue-600 font-bold tracking-wider uppercase block">{p.time}</span>
-                      <strong className="text-slate-850 text-xs font-semibold block mt-0.5 leading-tight">{p.title}</strong>
-                      <span className="text-[11px] text-slate-500 block leading-normal mt-0.5">{p.description}</span>
+                      <span className="text-caption text-blue-600 font-semibold block">{p.time}</span>
+                      <strong className="text-slate-900 text-caption font-semibold block mt-2">{p.title}</strong>
+                      <span className="text-caption text-slate-500 block mt-2">{p.description}</span>
                     </div>
                   ))}
                 </div>
@@ -4460,8 +4458,8 @@ export default function Page() {
       <div className="min-h-screen bg-slate-50 text-slate-900 font-sans pb-12 antialiased">
         {/* Header Visual - Clean Minimalism */}
         <div className="bg-white border-b border-slate-200">
-          <div className="max-w-4xl mx-auto px-4 py-10">
-            <div className="mb-5 flex justify-center sm:justify-start">
+          <div className="max-w-4xl mx-auto fp-screen py-12">
+            <div className="mb-6 flex justify-center sm:justify-start">
               <div className="h-32 w-64">
                 <BrandLogo
                   src={brandLogoSrc}
@@ -4473,15 +4471,15 @@ export default function Page() {
                 />
               </div>
             </div>
-            <div className="flex items-center space-x-2 text-emerald-600 text-xs tracking-widest uppercase font-bold mb-2">
+            <div className="flex items-center space-x-2 text-emerald-600 text-caption font-semibold mb-2">
               <Table2 className="w-4 h-4 text-emerald-500" />
               <span>Gäste Reservierungsportal</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mb-2 leading-tight">
+            <h1 className="text-title font-semibold text-slate-900 mb-2">
               Tischreservierung anfragen
             </h1>
-            <p className="text-slate-500 text-sm font-medium max-w-2xl font-sans">
-              Sichere dir einen Tisch auf dem Fest: <strong className="text-slate-900 font-bold">{festInfo.name || "Ihr Vereinsfest"}</strong>.
+            <p className="text-slate-500 text-body font-normal max-w-2xl font-sans">
+              Sichere dir einen Tisch auf dem Fest: <strong className="text-slate-900 font-semibold">{festInfo.name || "Ihr Vereinsfest"}</strong>.
               Wähle einen Termin aus und fülle die Kontaktdaten aus.
             </p>
           </div>
@@ -4489,34 +4487,34 @@ export default function Page() {
 
         {/* Floating Notification */}
         {notification && (
-          <div className="fixed bottom-5 right-5 z-50 bg-slate-950 text-white py-3 px-5 rounded-lg shadow-lg flex items-center space-x-3 text-xs max-w-sm border border-slate-800">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-450 animate-pulse"></span>
+          <div className="fixed inset-x-4 bottom-4 ml-auto md:inset-x-8 z-50 bg-slate-900 text-white py-2 px-6 rounded-lg flex items-center space-x-2 text-caption max-w-sm border border-slate-800">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
             <span className="font-semibold">{notification.message}</span>
           </div>
         )}
 
-        <main className="max-w-4xl mx-auto px-4 mt-8">
+        <main className="max-w-4xl mx-auto fp-screen mt-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             
             {/* Seating map layout selection */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-                <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 flex items-center space-x-1.5">
+              <div className="bg-white rounded-xl border border-slate-200 p-6">
+                <h3 className="text-headline font-semibold text-slate-900 mb-4 flex items-center space-x-2">
                   <Table2 className="w-4.5 h-4.5 text-emerald-600" />
                   <span>Schritt 1: Reservierung auswählen</span>
                 </h3>
 
-                <p className="text-xs text-slate-500 mb-4 font-sans leading-relaxed">
+                <p className="text-caption text-slate-500 mb-4 font-sans">
                   Ein Standardtisch bietet Platz für bis zu 8-10 Personen. Je nach Programmpunkt wähle deinen Tisch im Zeltplan oder reserviere ihn direkt aus dem verfügbaren Kontingent.
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">
+                    <label className="block text-caption font-semibold text-slate-400 mb-2">
                       Festtag auswählen
                     </label>
                     <select
-                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-700 focus:bg-white"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption font-semibold focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-700 focus:bg-white"
                       value={publicResDate}
                       onChange={(e) => {
                         const nextDate = e.target.value;
@@ -4534,11 +4532,11 @@ export default function Page() {
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">
+                    <label className="block text-caption font-semibold text-slate-400 mb-2">
                       Programmpunkt auswählen
                     </label>
                     <select
-                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-700 focus:bg-white"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption font-semibold focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-700 focus:bg-white"
                       value={publicResTime}
                       onChange={(e) => {
                         setPublicResTime(e.target.value);
@@ -4555,25 +4553,25 @@ export default function Page() {
                 </div>
 
                 {publicResTime ? (
-                  <div className={`mb-4 rounded-lg border p-3 text-xs font-medium leading-relaxed ${
+                  <div className={`mb-4 rounded-lg border p-4 text-caption font-normal ${
                     isReservationSlotOpen(publicResDate, publicResTime)
                       ? "border-emerald-100 bg-emerald-50 text-emerald-800"
                       : "border-red-100 bg-red-50 text-red-800"
                   }`}>
                     {getReservationCutoffText(publicResDate, publicResTime)}
                     {!isReservationSlotOpen(publicResDate, publicResTime) && (
-                      <span className="block mt-1 font-bold">Diese Reservierung ist nicht mehr möglich.</span>
+                      <span className="block mt-2 font-semibold">Diese Reservierung ist nicht mehr möglich.</span>
                     )}
                   </div>
                 ) : (
-                  <div className="mb-4 rounded-lg border border-amber-100 bg-amber-50 p-3 text-xs font-medium leading-relaxed text-amber-800">
+                  <div className="mb-4 rounded-lg border border-amber-100 bg-amber-50 p-4 text-caption font-normal text-amber-800">
                     Für diesen Festtag ist noch kein Programmpunkt angelegt. Tischreservierungen sind erst möglich, wenn ein Programmpunkt mit Startzeit existiert.
                   </div>
                 )}
 
                 {/* Grid representation */}
                 <div className="bg-slate-50 rounded-lg p-4 border border-slate-200">
-                  <div className="text-center font-mono text-[9px] text-slate-500 uppercase tracking-widest mb-4 py-1.5 border-y border-slate-200/50 font-bold bg-white/70">
+                  <div className="text-center font-normal text-caption text-slate-500 mb-4 py-2 border-y border-slate-200/50 font-semibold bg-white/70">
                     · FESTZELT BÜHNE ·
                   </div>
                   
@@ -4585,27 +4583,27 @@ export default function Page() {
                     
                     if (!activeDay.reservationsEnabled) {
                       return (
-                        <div className="text-center py-10 px-4 bg-white rounded-lg border border-slate-200">
-                          <p className="text-slate-600 font-medium text-sm">Für diesen Festtag sind aktuell keine Tischreservierungen möglich.</p>
-                          <p className="text-slate-400 text-xs mt-2">Bitte wählen Sie ein anderes Datum aus.</p>
+                        <div className="text-center py-12 px-4 bg-white rounded-lg border border-slate-200">
+                          <p className="text-slate-600 font-normal text-body">Für diesen Festtag sind aktuell keine Tischreservierungen möglich.</p>
+                          <p className="text-slate-400 text-caption mt-2">Bitte wählen Sie ein anderes Datum aus.</p>
                         </div>
                       );
                     }
 
                     if (!publicResTime) {
                       return (
-                        <div className="text-center py-10 px-4 bg-white rounded-lg border border-slate-200">
-                          <p className="text-slate-600 font-medium text-sm">Für diesen Festtag ist noch kein Programmpunkt angelegt.</p>
-                          <p className="text-slate-400 text-xs mt-2">Tischreservierungen werden an die Startzeit eines Programmpunktes gekoppelt.</p>
+                        <div className="text-center py-12 px-4 bg-white rounded-lg border border-slate-200">
+                          <p className="text-slate-600 font-normal text-body">Für diesen Festtag ist noch kein Programmpunkt angelegt.</p>
+                          <p className="text-slate-400 text-caption mt-2">Tischreservierungen werden an die Startzeit eines Programmpunktes gekoppelt.</p>
                         </div>
                       );
                     }
 
                     if (!slotOpen) {
                       return (
-                        <div className="text-center py-10 px-4 bg-red-50 rounded-lg border border-red-100">
-                          <p className="text-red-800 font-bold text-sm">Die Reservierungsfrist ist abgelaufen.</p>
-                          <p className="text-red-700 text-xs mt-2">{getReservationCutoffText(publicResDate, publicResTime)}</p>
+                        <div className="text-center py-12 px-4 bg-red-50 rounded-lg border border-red-100">
+                          <p className="text-red-800 font-semibold text-body">Die Reservierungsfrist ist abgelaufen.</p>
+                          <p className="text-red-700 text-caption mt-2">{getReservationCutoffText(publicResDate, publicResTime)}</p>
                         </div>
                       );
                     }
@@ -4613,13 +4611,13 @@ export default function Page() {
                     return (
                       <div className="space-y-4">
                         {dayProgram.length > 0 && (
-                          <div className="rounded-lg border border-blue-100 bg-blue-50/60 p-3">
-                            <h4 className="text-[10px] font-bold uppercase tracking-widest text-blue-700 mb-2">Programm an diesem Tag</h4>
-                            <div className="space-y-1.5">
+                          <div className="rounded-lg border border-blue-100 bg-blue-50/60 p-4">
+                            <h4 className="text-caption font-semibold text-blue-700 mb-2">Programm an diesem Tag</h4>
+                            <div className="space-y-2">
                               {dayProgram.map((item) => (
-                                <div key={item.id} className="flex items-start justify-between gap-3 text-xs">
+                                <div key={item.id} className="flex items-start justify-between gap-2 text-caption">
                                   <span className="font-semibold text-slate-800">{item.title}</span>
-                                  <span className="text-blue-700 font-bold shrink-0">{item.time.split(" - ")[1]}</span>
+                                  <span className="text-blue-700 font-semibold shrink-0">{item.time.split(" - ")[1]}</span>
                                 </div>
                               ))}
                             </div>
@@ -4628,9 +4626,9 @@ export default function Page() {
 
                         {usesTentPlan ? (
                           <div className="min-w-0">
-                            <div className="overflow-x-auto pb-3 sm:pb-0 overscroll-x-contain">
+                            <div className="overflow-x-auto pb-4 sm:pb-0 overscroll-x-contain">
                               <div
-                                className="grid gap-3"
+                                className="grid gap-2"
                                 style={{
                                   gridTemplateColumns: `repeat(${activeDay.gridCols}, minmax(5.75rem, 1fr))`,
                                   minWidth: `${activeDay.gridCols * 6.5}rem`,
@@ -4643,8 +4641,8 @@ export default function Page() {
                                   const isSelected = publicResSelectedTables.includes(tableNo);
 
                                   let btnStyle = "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100";
-                                  if (isReserved) btnStyle = "bg-slate-100 border-slate-205 text-slate-400 cursor-not-allowed pointer-events-none";
-                                  else if (isSelected) btnStyle = "bg-white border-blue-600 text-blue-600 font-bold ring-2 ring-blue-100 shadow-sm";
+                                  if (isReserved) btnStyle = "bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed pointer-events-none";
+                                  else if (isSelected) btnStyle = "bg-white border-blue-600 text-blue-600 font-semibold ring-2 ring-blue-100";
 
                                   return (
                                     <button
@@ -4662,10 +4660,10 @@ export default function Page() {
                                           return [...current, tableNo].sort((a, b) => a - b);
                                         });
                                       }}
-                                      className={`min-h-16 py-3.5 px-2 rounded-lg border text-center transition-all touch-manipulation ${btnStyle}`}
+                                      className={`min-h-16 py-4 px-2 rounded-lg border text-center transition-all touch-manipulation ${btnStyle}`}
                                     >
-                                      <span className="block font-bold text-xs">Tisch {tableNo}</span>
-                                      <span className="block text-[8px] font-bold uppercase mt-0.5 opacity-80 tracking-wider">
+                                      <span className="block font-semibold text-caption">Tisch {tableNo}</span>
+                                      <span className="block text-caption font-semibold mt-2">
                                         {isReserved ? 'Belegt' : 'Frei'}
                                       </span>
                                     </button>
@@ -4673,9 +4671,9 @@ export default function Page() {
                                 })}
                               </div>
                             </div>
-                            <div className="mt-2 flex items-center justify-between gap-3 px-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 sm:hidden">
+                            <div className="mt-2 flex items-center justify-between gap-2 px-4 text-caption font-semibold text-slate-400 sm:hidden">
                               <span>{activeDay.gridCols} Spalten im Zeltplan</span>
-                              <span className="inline-flex items-center gap-1">
+                              <span className="inline-flex items-center gap-2">
                                 <span>Nach rechts wischen</span>
                                 <ChevronRight className="h-3.5 w-3.5" />
                               </span>
@@ -4683,8 +4681,8 @@ export default function Page() {
                           </div>
                         ) : (
                           <div className="rounded-lg border border-emerald-100 bg-emerald-50/70 p-4 text-center">
-                            <p className="text-xs font-bold text-emerald-900">Für diesen Programmpunkt ist kein Zeltplan aktiv.</p>
-                            <p className="text-xs text-emerald-700 mt-1">Bitte trage die gewünschte Anzahl an Tischen in den Buchungsdaten ein.</p>
+                            <p className="text-caption font-semibold text-emerald-900">Für diesen Programmpunkt ist kein Zeltplan aktiv.</p>
+                            <p className="text-caption text-emerald-700 mt-2">Bitte trage die gewünschte Anzahl an Tischen in den Buchungsdaten ein.</p>
                           </div>
                         )}
                       </div>
@@ -4692,12 +4690,12 @@ export default function Page() {
                   })()}
 
                   {publicResTime && getReservationUsesTentPlan(publicResDate, publicResTime) && (
-                    <div className="flex justify-center space-x-4 mt-4 text-[9px] font-bold text-slate-500 uppercase tracking-widest">
-                      <span className="flex items-center space-x-1.5">
+                    <div className="flex justify-center space-x-4 mt-4 text-caption font-semibold text-slate-500">
+                      <span className="flex items-center space-x-2">
                         <span className="w-2.5 h-2.5 rounded bg-slate-50 border border-slate-200 inline-block"></span>
                         <span>Frei</span>
                       </span>
-                      <span className="flex items-center space-x-1.5">
+                      <span className="flex items-center space-x-2">
                         <span className="w-2.5 h-2.5 rounded bg-slate-100 border border-slate-200 inline-block"></span>
                         <span>Belegt</span>
                       </span>
@@ -4709,8 +4707,8 @@ export default function Page() {
 
             {/* Guest form sidebar */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-                <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 flex items-center space-x-1.5">
+              <div className="bg-white rounded-xl border border-slate-200 p-6">
+                <h3 className="text-headline font-semibold text-slate-900 mb-4 flex items-center space-x-2">
                   <Calendar className="w-4.5 h-4.5 text-emerald-600" />
                   <span>Schritt 2: Buchungsdaten eintragen</span>
                 </h3>
@@ -4720,25 +4718,25 @@ export default function Page() {
                   const selectedCount = usesTentPlan ? publicResSelectedTables.length : getNormalizedPublicTableCount();
 
                   return selectedCount > 0 && (!usesTentPlan || publicResSelectedTables.length > 0) ? (
-                  <div className="mb-4 p-3 bg-emerald-50 border border-emerald-200 rounded-lg flex items-center space-x-2 text-xs text-emerald-800 font-semibold">
-                    <span className="p-1 bg-emerald-600 text-white rounded">✓</span>
+                  <div className="mb-4 p-4 bg-emerald-50 border border-emerald-200 rounded-lg flex items-center space-x-2 text-caption text-emerald-800 font-semibold">
+                    <span className="p-2 bg-emerald-600 text-white rounded">✓</span>
                     <span>{usesTentPlan ? (publicResSelectedTables.length === 1 ? `Tisch ${publicResSelectedTables[0]} wurde ausgewählt.` : `${publicResSelectedTables.length} Tische wurden ausgewählt.`) : (selectedCount === 1 ? "1 Tisch wurde ausgewählt." : `${selectedCount} Tische wurden ausgewählt.`)}</span>
                   </div>
                   ) : (
-                  <div className="mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg flex items-center space-x-2 text-xs text-amber-805 font-medium">
-                    <AlertCircle className="w-4 h-4 text-amber-650 shrink-0" />
+                  <div className="mb-4 p-4 bg-amber-50 border border-amber-200 rounded-lg flex items-center space-x-2 text-caption text-amber-800 font-normal">
+                    <AlertCircle className="w-4 h-4 text-amber-700 shrink-0" />
                     <span>{usesTentPlan ? "Zeltplan links anklicken, um Tisch zu wählen!" : "Bitte gewünschte Tischanzahl auswählen."}</span>
                   </div>
                   );
                 })()}
 
-                <form onSubmit={handlePublicReservationSubmit} className="space-y-3">
+                <form onSubmit={handlePublicReservationSubmit} className="space-y-2">
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">
+                    <label className="block text-caption font-semibold text-slate-400 mb-2">
                       Reservierung als *
                     </label>
                     <select
-                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-800 placeholder-slate-400 focus:bg-white transition-all"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption font-normal focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-800 placeholder-slate-400 focus:bg-white transition-all"
                       value={publicResGuestType}
                       onChange={(e) => {
                         const value = e.target.value as 'private' | 'club';
@@ -4759,12 +4757,12 @@ export default function Page() {
                   {publicResGuestType === "club" && (
                     <>
                       <div>
-                        <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">
+                        <label className="block text-caption font-semibold text-slate-400 mb-2">
                           Vereinsname *
                         </label>
                         <input
                           type="text"
-                          className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-800 placeholder-slate-400 focus:bg-white transition-all"
+                          className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption font-normal focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-800 placeholder-slate-400 focus:bg-white transition-all"
                           placeholder="z.B. Trachtenverein Neustadt"
                           value={publicResClubName}
                           onChange={(e) => setPublicResClubName(e.target.value)}
@@ -4774,7 +4772,7 @@ export default function Page() {
 
                       {reservationFields.map((field) => (
                         <div key={field.id}>
-                          <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">
+                          <label className="block text-caption font-semibold text-slate-400 mb-2">
                             {field.label}{field.required ? " *" : ""}
                           </label>
                           {field.fieldType === "text" && (
@@ -4782,7 +4780,7 @@ export default function Page() {
                               type="text"
                               maxLength={500}
                               required={field.required}
-                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-800 placeholder-slate-400 focus:bg-white transition-all"
+                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption font-normal focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-800 placeholder-slate-400 focus:bg-white transition-all"
                               placeholder={field.helpText}
                               value={String(publicResFieldAnswers[field.id] ?? "")}
                               onChange={(event) => setPublicResFieldAnswers((current) => ({ ...current, [field.id]: event.target.value }))}
@@ -4794,7 +4792,7 @@ export default function Page() {
                               min={0}
                               step={1}
                               required={field.required}
-                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-800 placeholder-slate-400 focus:bg-white transition-all"
+                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption font-normal focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-800 placeholder-slate-400 focus:bg-white transition-all"
                               placeholder={field.helpText}
                               value={String(publicResFieldAnswers[field.id] ?? "")}
                               onChange={(event) => setPublicResFieldAnswers((current) => ({ ...current, [field.id]: event.target.value }))}
@@ -4803,7 +4801,7 @@ export default function Page() {
                           {field.fieldType === "boolean" && (
                             <select
                               required={field.required}
-                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-800 focus:bg-white transition-all"
+                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption font-normal focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-800 focus:bg-white transition-all"
                               value={publicResFieldAnswers[field.id] === undefined ? "" : publicResFieldAnswers[field.id] === true ? "true" : "false"}
                               onChange={(event) => setPublicResFieldAnswers((current) => {
                                 const next = { ...current };
@@ -4818,17 +4816,17 @@ export default function Page() {
                             </select>
                           )}
                           {field.helpText && field.fieldType === "boolean" && (
-                            <p className="mt-1 text-[10px] text-slate-400">{field.helpText}</p>
+                            <p className="mt-2 text-caption text-slate-400">{field.helpText}</p>
                           )}
                         </div>
                       ))}
 
                       <div>
-                        <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">
+                        <label className="block text-caption font-semibold text-slate-400 mb-2">
                           Weitere Bemerkungen
                         </label>
                         <textarea
-                          className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-800 placeholder-slate-400 focus:bg-white transition-all"
+                          className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption font-normal focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-800 placeholder-slate-400 focus:bg-white transition-all"
                           rows={3}
                           maxLength={2000}
                           placeholder="Optionale zusätzliche Hinweise"
@@ -4839,26 +4837,26 @@ export default function Page() {
                     </>
                   )}
 
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">
+                      <label className="block text-caption font-semibold text-slate-400 mb-2">
                         Vorname *
                       </label>
                       <input
                         type="text"
-                        className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-800 placeholder-slate-400 focus:bg-white transition-all"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption font-normal focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-800 placeholder-slate-400 focus:bg-white transition-all"
                         value={publicResFirstName}
                         onChange={(e) => setPublicResFirstName(e.target.value)}
                         required
                       />
                     </div>
                     <div>
-                      <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">
+                      <label className="block text-caption font-semibold text-slate-400 mb-2">
                         Name *
                       </label>
                       <input
                         type="text"
-                        className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-800 placeholder-slate-400 focus:bg-white transition-all"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption font-normal focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-800 placeholder-slate-400 focus:bg-white transition-all"
                         value={publicResLastName}
                         onChange={(e) => setPublicResLastName(e.target.value)}
                         required
@@ -4867,13 +4865,13 @@ export default function Page() {
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1" htmlFor="res_email">
+                    <label className="block text-caption font-semibold text-slate-400 mb-2" htmlFor="res_email">
                       E-Mail-Adresse *
                     </label>
                     <input
                       id="res_email"
                       type="email"
-                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-800 placeholder-slate-400 focus:bg-white transition-all"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption font-normal focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-800 placeholder-slate-400 focus:bg-white transition-all"
                       placeholder="deine@mailadresse.de"
                       value={publicResEmail}
                       onChange={(e) => setPublicResEmail(e.target.value)}
@@ -4882,12 +4880,12 @@ export default function Page() {
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">
+                    <label className="block text-caption font-semibold text-slate-400 mb-2">
                       Telefonnummer *
                     </label>
                     <input
                       type="tel"
-                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-800 placeholder-slate-400 focus:bg-white transition-all"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption font-normal focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-800 placeholder-slate-400 focus:bg-white transition-all"
                       placeholder="+49 ..."
                       value={publicResPhone}
                       onChange={(e) => setPublicResPhone(e.target.value)}
@@ -4895,21 +4893,21 @@ export default function Page() {
                     />
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">
+                      <label className="block text-caption font-semibold text-slate-400 mb-2">
                         Auswahl
                       </label>
-                      <div className="w-full bg-emerald-50/70 border border-emerald-100 text-emerald-800 rounded-lg px-3 py-2 text-xs font-bold leading-normal select-none">
+                      <div className="w-full bg-emerald-50/70 border border-emerald-100 text-emerald-800 rounded-lg px-4 py-2 text-caption font-semibold select-none">
                         {getReservationUsesTentPlan(publicResDate, publicResTime) ? publicResSelectedTables.length || 0 : getNormalizedPublicTableCount()} Tisch(e)
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">
+                      <label className="block text-caption font-semibold text-slate-400 mb-2">
                         Programmpunkt
                       </label>
-                      <div className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs font-bold leading-normal text-slate-700 select-none">
+                      <div className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption font-semibold text-slate-700 select-none">
                         {publicResTime || "-"}
                       </div>
                     </div>
@@ -4917,14 +4915,14 @@ export default function Page() {
 
                   {!getReservationUsesTentPlan(publicResDate, publicResTime) && (
                     <div>
-                      <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">
+                      <label className="block text-caption font-semibold text-slate-400 mb-2">
                         Anzahl Tische *
                       </label>
                       <input
                         type="number"
                         min={1}
                         max={Math.max(1, getReservationTableLimit(publicResDate, publicResTime) - getReservedTableCountForSlot(publicResDate, publicResTime))}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 text-xs font-medium focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-800 focus:bg-white transition-all"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption font-normal focus:outline-none focus:ring-1 focus:ring-emerald-500 text-slate-800 focus:bg-white transition-all"
                         value={publicResTableCount}
                         onChange={(e) => {
                           const freeForSlot = Math.max(1, getReservationTableLimit(publicResDate, publicResTime) - getReservedTableCountForSlot(publicResDate, publicResTime));
@@ -4945,21 +4943,21 @@ export default function Page() {
                     </div>
                   )}
 
-                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-2">
+                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 space-y-2">
                     <div className="flex items-start space-x-2">
                       <input
                         id="privacy_accepted"
                         type="checkbox"
-                        className="mt-0.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-600"
+                        className="mt-2 rounded border-slate-300 text-emerald-600 focus:ring-emerald-600"
                         checked={publicPrivacyAccepted}
                         onChange={(e) => setPublicPrivacyAccepted(e.target.checked)}
                         required
                       />
-                      <label htmlFor="privacy_accepted" className="text-[11px] text-slate-600 leading-relaxed font-medium">
+                      <label htmlFor="privacy_accepted" className="text-caption text-slate-600 font-normal">
                         Ich bestätige, dass meine Angaben zur Bearbeitung der Reservierungsanfrage gespeichert und durch den Veranstalter verarbeitet werden dürfen.
                       </label>
                     </div>
-                    <p className="text-[10px] text-slate-500 leading-relaxed">
+                    <p className="text-caption text-slate-500">
                       Datenschutz: Verarbeitet werden Name, Vorname, E-Mail-Adresse, Telefonnummer, Reservierungsdetails und bei Vereinen der Vereinsname. Die Daten werden ausschließlich zur Organisation und Rückmeldung zur Tischreservierung genutzt und nach Abschluss der Veranstaltung bzw. nach Ablauf gesetzlicher Aufbewahrungsfristen gelöscht. Eine Weitergabe an Dritte erfolgt nur, soweit dies zur Durchführung der Veranstaltung oder aufgrund rechtlicher Pflichten erforderlich ist.
                     </p>
                   </div>
@@ -4967,7 +4965,7 @@ export default function Page() {
                   <button
                     type="submit"
                     disabled={publicPortalLoading || !publicResTime || !isReservationSlotOpen(publicResDate, publicResTime) || (getReservationUsesTentPlan(publicResDate, publicResTime) ? !publicResSelectedTables.length : getNormalizedPublicTableCount() < 1) || !publicResFirstName || !publicResLastName || !publicResEmail || !publicResPhone || !publicPrivacyAccepted || (publicResGuestType === "club" && !publicResClubName)}
-                    className="w-full bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-semibold py-3 px-4 rounded-lg shadow-sm transition-colors text-xs uppercase tracking-wider mt-2"
+                    className="w-full bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-semibold py-2 px-4 rounded-lg transition-colors text-caption mt-2"
                   >
                     {publicPortalLoading ? "Reservierung wird gesendet..." : "Reservierungsanfrage Senden"}
                   </button>
@@ -4984,9 +4982,9 @@ export default function Page() {
   if (!authReady) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center font-sans antialiased">
-        <div className="text-center space-y-3">
-          <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest animate-pulse">FestPlaner</div>
-          <p className="text-slate-700 text-sm font-semibold">Prüfe Anmeldung...</p>
+        <div className="text-center space-y-2">
+          <div className="text-caption font-semibold text-slate-400">FestPlaner</div>
+          <p className="text-slate-700 text-body font-semibold">Prüfe Anmeldung...</p>
         </div>
       </div>
     );
@@ -4994,7 +4992,7 @@ export default function Page() {
 
   if (!supabaseUser) {
     return (
-      <div className="festplaner-login-page relative min-h-[100svh] overflow-hidden bg-slate-950 font-sans text-white antialiased">
+      <div className="festplaner-login-page relative min-h-[100svh] overflow-hidden bg-slate-900 font-sans text-white antialiased">
         <Image
           src="/login-festival.png"
           alt=""
@@ -5003,12 +5001,12 @@ export default function Page() {
           sizes="100vw"
           className="object-cover object-[42%_center] lg:object-center"
         />
-        <div className="absolute inset-0 bg-slate-950/60 lg:bg-slate-950/50" />
+        <div className="absolute inset-0 bg-slate-950/70" />
 
-        <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1440px] flex-col px-5 py-5 sm:px-8 sm:py-7 lg:px-12">
+        <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1440px] flex-col fp-screen py-4 md:py-8">
           <header className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-lg bg-white shadow-lg shadow-slate-950/20">
+            <div className="flex items-center gap-2">
+              <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-lg bg-white">
                 <Image
                   src="/app.png"
                   alt=""
@@ -5019,44 +5017,44 @@ export default function Page() {
                 />
               </div>
               <div>
-                <div className="text-xl font-bold leading-none tracking-normal">
+                <div className="text-headline font-semibold">
                   Fest<span className="text-cyan-300">Planer</span>
                 </div>
-                <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/65">
+                <p className="mt-2 text-caption font-semibold text-white">
                   Gemeinsam organisiert
                 </p>
               </div>
             </div>
 
-            <div className="hidden items-center gap-2 rounded-full border border-white/20 bg-slate-950/25 px-3 py-2 text-xs font-semibold text-white/85 sm:flex">
+            <div className="hidden items-center gap-2 rounded-full border border-white/20 bg-slate-900/25 px-4 py-2 text-caption font-semibold text-white sm:flex">
               <ShieldCheck className="h-4 w-4 text-cyan-300" />
               Geschützter Vereinszugang
             </div>
           </header>
 
-          <main className="flex flex-1 items-center py-4 sm:py-10">
-            <div className="grid w-full items-center gap-5 sm:gap-7 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-16 xl:gap-24">
+          <main className="flex flex-1 items-center py-4 sm:py-12">
+            <div className="grid w-full items-center gap-6 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-12">
               <section className="max-w-2xl">
-                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-200/35 bg-slate-950/25 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-cyan-100">
+                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-200/35 bg-slate-900/25 px-4 py-2 text-caption font-semibold text-cyan-100">
                   <Sparkles className="h-3.5 w-3.5" />
                   Für Vereine gemacht
                 </div>
-                <h1 className="max-w-xl text-3xl font-bold leading-tight tracking-normal text-white sm:text-4xl lg:text-5xl">
+                <h1 className="max-w-xl text-title font-semibold text-white">
                   Feste gemeinsam besser organisieren.
                 </h1>
-                <p className="mt-4 max-w-xl text-sm leading-6 text-white/80 sm:text-base sm:leading-7">
+                <p className="mt-4 max-w-xl text-body text-white">
                   Von der ersten Aufgabe bis zum letzten Gast: FestPlaner bringt Programm,
                   Helfer, Reservierungen und Finanzen in eine gemeinsame Arbeitsoberfläche.
                 </p>
 
-                <div className="mt-7 hidden grid-cols-3 gap-5 border-t border-white/20 pt-5 md:grid">
+                <div className="mt-8 hidden grid-cols-3 gap-6 border-t border-white/20 pt-6 md:grid">
                   {[
                     { icon: Calendar, label: "Programm & Aufgaben" },
                     { icon: Users, label: "Helfer & Schichten" },
                     { icon: Table2, label: "Gäste & Finanzen" },
                   ].map(({ icon: Icon, label }) => (
-                    <div key={label} className="flex items-center gap-3 text-sm font-semibold text-white/90">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-slate-950/25">
+                    <div key={label} className="flex items-center gap-2 text-body font-semibold text-white">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-slate-900/25">
                         <Icon className="h-4 w-4 text-cyan-300" />
                       </span>
                       <span>{label}</span>
@@ -5067,22 +5065,22 @@ export default function Page() {
 
               <section
                 aria-labelledby="login-title"
-                className="w-full rounded-lg border border-white/50 bg-white p-4 text-slate-900 shadow-2xl shadow-slate-950/35 sm:p-7"
+                className="w-full rounded-lg border border-white/50 bg-white p-4 text-slate-900 sm:p-8"
               >
                 <div className="mb-6">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-cyan-700">
+                  <p className="text-caption font-semibold text-cyan-700">
                     FestPlaner Admin
                   </p>
-                  <h2 id="login-title" className="mt-2 text-2xl font-bold text-slate-950">
+                  <h2 id="login-title" className="mt-2 text-title font-semibold text-slate-900">
                     Willkommen zurück
                   </h2>
-                  <p className="mt-2 text-sm leading-6 text-slate-500">
+                  <p className="mt-2 text-body text-slate-500">
                     Melde dich an, um deinen Vereinsbereich zu öffnen.
                   </p>
                 </div>
 
                 {!supabase ? (
-                  <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs font-medium leading-normal text-amber-800">
+                  <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-caption font-normal text-amber-800">
                     Supabase ist nicht konfiguriert. Bitte `.env.local` mit den Supabase-Werten
                     anlegen und den Dev-Server neu starten.
                   </div>
@@ -5094,12 +5092,12 @@ export default function Page() {
                     }}
                     className="space-y-4"
                   >
-                    <div className="space-y-1.5">
-                      <label htmlFor="login-email" className="text-xs font-bold text-slate-700">
+                    <div className="space-y-2">
+                      <label htmlFor="login-email" className="text-caption font-semibold text-slate-700">
                         E-Mail-Adresse
                       </label>
                       <div className="relative">
-                        <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                        <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                         <input
                           id="login-email"
                           type="email"
@@ -5109,17 +5107,17 @@ export default function Page() {
                           autoComplete="email"
                           autoFocus
                           required
-                          className="w-full rounded-lg border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15"
+                          className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-12 pr-4 text-body text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15"
                         />
                       </div>
                     </div>
 
-                    <div className="space-y-1.5">
-                      <label htmlFor="login-password" className="text-xs font-bold text-slate-700">
+                    <div className="space-y-2">
+                      <label htmlFor="login-password" className="text-caption font-semibold text-slate-700">
                         Passwort
                       </label>
                       <div className="relative">
-                        <ShieldCheck className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                        <ShieldCheck className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                         <input
                           id="login-password"
                           type="password"
@@ -5129,7 +5127,7 @@ export default function Page() {
                           autoComplete="current-password"
                           required
                           minLength={6}
-                          className="w-full rounded-lg border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15"
+                          className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-12 pr-4 text-body text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15"
                         />
                       </div>
                     </div>
@@ -5137,7 +5135,7 @@ export default function Page() {
                     <button
                       type="submit"
                       disabled={authLoading}
-                      className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 py-3.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
+                      className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 py-4 text-body font-semibold text-white transition-colors hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
                     >
                       <LogIn className="h-4 w-4" />
                       <span>{authLoading ? "Anmeldung läuft..." : "Jetzt anmelden"}</span>
@@ -5148,22 +5146,22 @@ export default function Page() {
                 {authMessage && (
                   <div
                     role="status"
-                    className="mt-4 flex items-start gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs leading-normal text-slate-600"
+                    className="mt-4 flex items-start gap-2 rounded-lg border border-slate-200 bg-slate-50 p-4 text-caption text-slate-600"
                   >
-                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" />
+                    <AlertCircle className="mt-2 h-4 w-4 shrink-0 text-slate-500" />
                     <p>{authMessage}</p>
                   </div>
                 )}
 
-                <div className="mt-6 flex items-start gap-2 border-t border-slate-200 pt-4 text-[11px] leading-5 text-slate-500">
-                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-cyan-700" />
+                <div className="mt-6 flex items-start gap-2 border-t border-slate-200 pt-4 text-caption text-slate-500">
+                  <ShieldCheck className="mt-2 h-4 w-4 shrink-0 text-cyan-700" />
                   <p>Jeder Verein arbeitet in seinem eigenen geschützten Datenbereich.</p>
                 </div>
               </section>
             </div>
           </main>
 
-          <footer className="hidden gap-1 text-[10px] font-medium text-white/60 sm:flex sm:flex-row sm:items-center sm:justify-between sm:text-[11px]">
+          <footer className="hidden gap-2 text-caption font-normal text-white sm:flex sm:flex-row sm:items-center sm:justify-between sm:text-caption">
             <span>FestPlaner für Vereine und ihre Feste</span>
             <span>Öffentliche Gäste- und Helferportale bleiben direkt erreichbar.</span>
           </footer>
@@ -5181,18 +5179,18 @@ export default function Page() {
   const festivalName = festInfo.name || "Vereinsfest";
   const brand = <div className="fp-brand"><span aria-hidden="true">F<b>P</b></span>Fest<b>Planer</b></div>;
   return (
-    <div className={`fp-planner min-h-screen antialiased ${plannerFont.className}`}>
-      <header className="fp-header sticky top-0 z-30 flex items-center gap-2 sm:gap-4 border-b border-slate-200 bg-white px-3 md:px-8">
+    <div className="fp-planner min-h-screen antialiased">
+      <header className="fp-header sticky top-0 z-30 flex items-center gap-2 sm:gap-4 border-b border-slate-200 bg-white fp-screen">
         <button aria-label="Menü öffnen" aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen(true)} className="lg:hidden p-2 rounded-lg border border-slate-200">
           <Menu size={21} />
         </button>
         <div className="min-w-0 flex-1">
-          <h1 className="truncate text-lg md:text-xl font-extrabold tracking-tight">
+          <h1 className="truncate text-title font-semibold">
             {activeTab === "dashboard" ? (profileName ? "Hallo, " + profileName.split(" ")[0] + "!" : "Dashboard") : ADMIN_PERMISSIONS.find(item => item.id === activeTab)?.label}
           </h1>
-          <p className="truncate text-xs text-slate-500">{[festivalName, festInfo.location].filter(Boolean).join(" · ")}</p>
+          <p className="truncate text-caption text-slate-500">{[festivalName, festInfo.location].filter(Boolean).join(" · ")}</p>
         </div>
-        {festInfo.date && <span className="hidden lg:flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2 text-xs font-bold text-slate-600"><Calendar size={16}/>{festInfo.date}</span>}
+        {festInfo.date && <span className="hidden lg:flex items-center gap-2 rounded-xl bg-slate-50 px-4 py-2 text-caption font-semibold text-slate-600"><Calendar size={16}/>{festInfo.date}</span>}
         {activeTab === "info" && <AddButton onClick={() => { resetProgramForm(); setShowProgForm(true); }}>Programmpunkt anlegen</AddButton>}
         {activeTab === "shifts" && (
           <AddButton onClick={() => {
@@ -5211,7 +5209,7 @@ export default function Page() {
 
       {/* Floating notifications for actions - Clean Minimalism */}
       {notification && (
-        <div className="fixed bottom-5 right-5 z-50 bg-slate-950 text-white py-3 px-5 rounded-lg shadow-lg flex items-center space-x-3 text-xs max-w-sm border border-slate-800">
+        <div className="fixed inset-x-4 bottom-4 ml-auto md:inset-x-8 z-50 bg-slate-900 text-white py-2 px-6 rounded-lg flex items-center space-x-2 text-caption max-w-sm border border-slate-800">
           <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
           <span className="font-semibold">{notification.message}</span>
         </div>
@@ -5223,7 +5221,7 @@ export default function Page() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[90] flex items-center justify-center overflow-y-auto bg-slate-950/55 px-3 py-5 sm:px-6"
+            className="fixed inset-0 z-[90] flex items-center justify-center overflow-y-auto bg-slate-900/55 px-4 py-6 sm:px-6"
             role="dialog"
             aria-modal="true"
             aria-labelledby="protocol-detail-title"
@@ -5236,15 +5234,15 @@ export default function Page() {
               initial={{ scale: 0.97, y: 10 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.97, y: 10 }}
-              className="max-h-[calc(100svh-2.5rem)] w-full max-w-4xl overflow-y-auto rounded-lg border border-slate-200 bg-white shadow-2xl"
+              className="max-h-[calc(100svh-2.5rem)] w-full max-w-4xl overflow-y-auto rounded-lg border border-slate-200 bg-white"
               onClick={(event) => event.stopPropagation()}
             >
               <header className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-200 bg-white px-4 py-4 sm:px-6">
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-blue-600">
+                  <p className="text-caption font-semibold text-blue-600">
                     Sitzungsprotokoll · {selectedProtocol.date}
                   </p>
-                  <h2 id="protocol-detail-title" className="mt-1 break-words text-xl font-bold text-slate-950 sm:text-2xl">
+                  <h2 id="protocol-detail-title" className="mt-2 break-words text-headline font-semibold text-slate-900 sm:text-title">
                     {selectedProtocol.title}
                   </h2>
                 </div>
@@ -5260,22 +5258,22 @@ export default function Page() {
                 </button>
               </header>
 
-              <div className="space-y-6 px-4 py-5 sm:px-6 sm:py-6">
+              <div className="space-y-6 px-4 py-6 sm:px-6 sm:py-6">
                 <section>
-                  <h3 className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Teilnehmende</h3>
-                  <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-slate-700">
+                  <h3 className="text-headline font-semibold text-slate-900">Teilnehmende</h3>
+                  <p className="mt-2 whitespace-pre-wrap text-body text-slate-700">
                     {selectedProtocol.attendees || "Keine Teilnehmenden eingetragen."}
                   </p>
                 </section>
-                <section className="border-t border-slate-100 pt-5">
-                  <h3 className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Besprochene Themen</h3>
-                  <p className="mt-2 whitespace-pre-wrap text-sm leading-7 text-slate-700">
+                <section className="border-t border-slate-100 pt-6">
+                  <h3 className="text-headline font-semibold text-slate-900">Besprochene Themen</h3>
+                  <p className="mt-2 whitespace-pre-wrap text-body text-slate-700">
                     {selectedProtocol.topics || "Keine Themen eingetragen."}
                   </p>
                 </section>
-                <section className="border-t border-slate-100 pt-5">
-                  <h3 className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Beschlüsse und Vereinbarungen</h3>
-                  <p className="mt-2 whitespace-pre-wrap text-sm leading-7 text-slate-800">
+                <section className="border-t border-slate-100 pt-6">
+                  <h3 className="text-headline font-semibold text-slate-900">Beschlüsse und Vereinbarungen</h3>
+                  <p className="mt-2 whitespace-pre-wrap text-body text-slate-800">
                     {selectedProtocol.decisions || "Keine Beschlüsse eingetragen."}
                   </p>
                 </section>
@@ -5284,7 +5282,7 @@ export default function Page() {
                   <a
                     href={selectedProtocol.attachmentData}
                     download={selectedProtocol.attachmentName}
-                    className="inline-flex max-w-full items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100"
+                    className="inline-flex max-w-full items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption font-semibold text-slate-700 hover:bg-slate-100"
                   >
                     <Paperclip className="h-4 w-4 shrink-0 text-blue-600" />
                     <span className="truncate">{selectedProtocol.attachmentName}</span>
@@ -5297,7 +5295,7 @@ export default function Page() {
                   <button
                     type="button"
                     onClick={() => handleStartEditProtocol(selectedProtocol)}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-caption font-semibold text-slate-700 hover:bg-slate-100"
                   >
                     <Pencil className="h-4 w-4" />
                     Bearbeiten
@@ -5305,7 +5303,7 @@ export default function Page() {
                   <button
                     type="button"
                     onClick={() => handleDeleteProtocol(selectedProtocol.id)}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-rose-700"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2 text-caption font-semibold text-white hover:bg-rose-700"
                   >
                     <Trash2 className="h-4 w-4" />
                     Löschen
@@ -5323,7 +5321,7 @@ export default function Page() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/30 px-4"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-900/30 px-4"
             role="dialog"
             aria-modal="true"
           >
@@ -5331,24 +5329,24 @@ export default function Page() {
               initial={{ scale: 0.97, y: 8 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.97, y: 8 }}
-              className="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-5 shadow-xl"
+              className="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-6"
             >
-              <h3 className="text-sm font-bold text-slate-900">Position auf bezahlt setzen?</h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-500">
+              <h3 className="text-body font-semibold text-slate-900">Position auf bezahlt setzen?</h3>
+              <p className="mt-2 text-caption text-slate-500">
                 Möchten Sie diese offene Finanzposition wirklich als bezahlt markieren?
               </p>
-              <div className="mt-5 grid grid-cols-2 gap-2">
+              <div className="mt-6 grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => handleUpdateFinanceStatus(financePaymentConfirmId, "Bezahlt")}
-                  className="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-emerald-700"
+                  className="rounded-lg bg-emerald-600 px-4 py-2 text-caption font-semibold text-white hover:bg-emerald-700"
                 >
                   Ja
                 </button>
                 <button
                   type="button"
                   onClick={() => setFinancePaymentConfirmId(null)}
-                  className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-700 hover:bg-slate-50"
+                  className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption font-semibold text-slate-700 hover:bg-slate-50"
                 >
                   Nein
                 </button>
@@ -5364,7 +5362,7 @@ export default function Page() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[90] flex items-center justify-center overflow-y-auto bg-slate-950/50 px-4 py-6"
+            className="fixed inset-0 z-[90] flex items-center justify-center overflow-y-auto bg-slate-900/50 px-4 py-6"
             role="dialog"
             aria-modal="true"
             aria-labelledby="qr-code-modal-title"
@@ -5377,16 +5375,16 @@ export default function Page() {
               initial={{ scale: 0.97, y: 8 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.97, y: 8 }}
-              className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-5 shadow-xl sm:p-6"
+              className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6"
               onClick={(event) => event.stopPropagation()}
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-blue-600">Öffentliches Portal</span>
-                  <h3 id="qr-code-modal-title" className="mt-1 text-lg font-bold text-slate-900">
+                  <span className="text-caption font-semibold text-blue-600">Öffentliches Portal</span>
+                  <h3 id="qr-code-modal-title" className="mt-2 text-headline font-semibold text-slate-900">
                     QR-Code für {qrCodeModal.label}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-500">
+                  <p className="mt-2 text-caption text-slate-500">
                     Der QR-Code führt direkt zum aktiven, vereinsgebundenen Link.
                   </p>
                 </div>
@@ -5402,21 +5400,21 @@ export default function Page() {
                 </button>
               </div>
 
-              <div className="mt-5 flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white p-4">
+              <div className="mt-6 flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white p-4">
                 {qrCodeLoading && (
                   <div className="text-center">
-                    <QrCode className="mx-auto h-10 w-10 animate-pulse text-slate-300" />
-                    <p className="mt-3 text-xs font-semibold text-slate-500">QR-Code wird erstellt...</p>
+                    <QrCode className="mx-auto h-10 w-10 animate-pulse text-slate-400" />
+                    <p className="mt-2 text-caption font-semibold text-slate-500">QR-Code wird erstellt...</p>
                   </div>
                 )}
                 {!qrCodeLoading && qrCodeError && (
                   <div className="px-4 text-center">
                     <AlertCircle className="mx-auto h-8 w-8 text-rose-500" />
-                    <p className="mt-3 text-xs font-semibold leading-relaxed text-rose-700">{qrCodeError}</p>
+                    <p className="mt-2 text-caption font-semibold text-rose-700">{qrCodeError}</p>
                     <button
                       type="button"
                       onClick={() => openQrCode(qrCodeModal.mode)}
-                      className="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-rose-700 hover:bg-rose-100"
+                      className="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-caption font-semibold text-rose-700 hover:bg-rose-100"
                     >
                       Erneut versuchen
                     </button>
@@ -5434,9 +5432,9 @@ export default function Page() {
                 )}
               </div>
 
-              <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5">
-                <p className="text-[9px] font-bold uppercase tracking-widest text-slate-400">Ziel-Link</p>
-                <p className="mt-1 break-all text-[11px] font-medium leading-relaxed text-slate-700">{qrCodeModal.url}</p>
+              <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-2">
+                <p className="text-caption font-semibold text-slate-400">Ziel-Link</p>
+                <p className="mt-2 break-all text-caption font-normal text-slate-700">{qrCodeModal.url}</p>
               </div>
 
               <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -5444,7 +5442,7 @@ export default function Page() {
                   type="button"
                   onClick={copyQrCode}
                   disabled={qrCodeLoading || !qrCodeModal.dataUrl}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-500"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-caption font-semibold text-white hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-500"
                 >
                   <Copy className="h-4 w-4" />
                   QR-Code kopieren
@@ -5453,7 +5451,7 @@ export default function Page() {
                   type="button"
                   onClick={downloadQrCode}
                   disabled={qrCodeLoading || !qrCodeModal.dataUrl}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:bg-slate-100 disabled:text-slate-400"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption font-semibold text-slate-700 hover:bg-slate-50 disabled:bg-slate-100 disabled:text-slate-400"
                 >
                   <FileDown className="h-4 w-4" />
                   PNG herunterladen
@@ -5471,22 +5469,22 @@ export default function Page() {
             {brand}
             <button aria-label="Menü schließen" className="lg:hidden p-2" onClick={() => setMobileMenuOpen(false)}><X size={20}/></button>
           </div>
-          <div className="mb-3 flex items-center gap-3 p-3 rounded-xl bg-slate-50">
+          <div className="mb-2 flex items-center gap-2 p-4 rounded-xl bg-slate-50">
             {brandLogoSrc !== "/logo.png" ? <BrandLogo src={brandLogoSrc} alt="Vereinslogo" width={40} height={40} className="size-10 object-contain"/> :
               <Sparkles className="shrink-0 rounded-lg bg-teal-100 text-teal-700 p-2 size-9"/>}
-            <div className="min-w-0 break-words text-sm font-bold">{festivalName}
-              <div className="text-xs font-medium text-slate-500">{festInfo.date}</div>
+            <div className="min-w-0 break-words text-body font-semibold">{festivalName}
+              <div className="text-caption font-normal text-slate-500">{festInfo.date}</div>
             </div>
           </div>
           {clubs.length > 0 && (
-            <div className="pb-3">
-              <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5 pl-3">
+            <div className="pb-4">
+              <label className="block text-caption font-semibold text-slate-400 mb-2 pl-4">
                 Verein
               </label>
               <select
                 value={activeClubId ?? ""}
                 onChange={(e) => handleClubChange(e.target.value)}
-                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs font-bold text-slate-700 focus:ring-1 focus:ring-blue-600 focus:outline-none"
+                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption font-semibold text-slate-700 focus:ring-1 focus:ring-blue-600 focus:outline-none"
               >
                 {clubs.map((club) => (
                   <option key={club.id} value={club.id}>{club.name}</option>
@@ -5496,7 +5494,7 @@ export default function Page() {
           )}
 
           {supabaseUser && clubs.length === 0 && (
-            <div className="mb-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-semibold leading-normal text-amber-800">
+            <div className="mb-2 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2 text-caption font-semibold text-amber-800">
               Kein Verein zugeordnet. Ein System-Admin muss diesen Benutzer einem Verein zuweisen.
             </div>
           )}
@@ -5522,23 +5520,23 @@ export default function Page() {
             })}
           </nav>
 
-          <div className="mt-4 pt-4 border-t border-slate-200 space-y-3">
-            <div className="flex items-center gap-3">
+          <div className="mt-4 pt-4 border-t border-slate-200 space-y-2">
+            <div className="flex items-center gap-2">
               <span className="fp-avatar" aria-hidden="true">{initials}</span>
-              <div className="text-xs text-slate-500 break-all">
+              <div className="text-caption text-slate-500 break-all">
                 <strong className="block text-slate-900">{profileName || supabaseUser.email}</strong>
                 {profileName && <span className="block">{supabaseUser.email}</span>}
                 {currentRoleName}
               </div>
             </div>
             {syncMessage && (
-              <p className="text-[10px] text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-lg px-2 py-1.5 font-bold uppercase tracking-wider">
+              <p className="text-caption text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-lg px-2 py-2 font-semibold">
                 {syncMessage}
               </p>
             )}
             <button
               onClick={handleSignOut}
-              className="w-full border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold py-2 rounded-lg transition-colors text-[10px] uppercase tracking-wider"
+              className="w-full border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold py-2 rounded-lg transition-colors text-caption"
             >
               Abmelden
             </button>
@@ -5554,7 +5552,7 @@ export default function Page() {
         )}
 
         {/* Main Workspace Frame */}
-        <main className="min-w-0 flex-1 p-4 md:p-8 overflow-y-auto space-y-6 [overflow-wrap:anywhere]">
+        <main className="min-w-0 flex-1 fp-screen py-4 md:py-8 overflow-y-auto space-y-6 [overflow-wrap:anywhere]">
 
           <AnimatePresence mode="wait">
             {activeTab === "dashboard" && (
@@ -5571,62 +5569,62 @@ export default function Page() {
                       <div key={id} className="fp-metric bg-white rounded-xl border border-slate-200">
                         <span data-tone={tone}><Icon size={22}/></span>
                         <div className="min-w-0 break-words">
-                          <strong className="block text-xl font-extrabold tracking-tight">{value}</strong>
-                          <p className="text-sm font-bold">{label}</p>
-                          <p className="text-xs text-slate-500">{hint}</p>
+                          <strong className="block text-headline font-semibold">{value}</strong>
+                          <p className="text-body font-semibold">{label}</p>
+                          <p className="text-caption text-slate-500">{hint}</p>
                         </div>
                       </div>
                     ))}
                   </div>
                 )}
-                <div className="fp-steps rounded-xl p-5">
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="fp-steps rounded-xl p-6">
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-blue-700">Nächste Schritte</span>
-                      <h3 className="mt-1 text-lg font-bold text-slate-900">Fest startklar machen</h3>
-                      <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-600">
+                      <span className="text-caption font-semibold text-blue-700">Nächste Schritte</span>
+                      <h3 className="mt-2 text-headline font-semibold text-slate-900">Fest startklar machen</h3>
+                      <p className="mt-2 max-w-2xl text-caption text-slate-600">
                         Hier siehst du, was für dein Fest noch fehlt.
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
                       {hasPermission("reservations") && (
-                        <button onClick={() => openTab("reservations")} className="inline-flex items-center gap-2 bg-blue-600 text-white font-bold text-sm px-4 py-2 rounded-lg">
+                        <button onClick={() => openTab("reservations")} className="inline-flex items-center gap-2 bg-blue-600 text-white font-semibold text-body px-4 py-2 rounded-lg">
                           Reservierungen prüfen <ChevronRight size={16}/>
                         </button>
                       )}
-                      <span className="rounded-full border border-blue-100 bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-blue-700">
+                      <span className="rounded-full border border-blue-100 bg-white px-4 py-2 text-caption font-semibold text-blue-700">
                         {workflowSteps.filter((step) => step.done).length}/{workflowSteps.length} erledigt
                       </span>
                       <button
                         type="button"
                         onClick={() => setNextStepsOpen((current) => !current)}
-                        className="rounded-lg border border-blue-100 bg-white px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-blue-700 hover:bg-blue-50"
+                        className="rounded-lg border border-blue-100 bg-white px-4 py-2 text-caption font-semibold text-blue-700 hover:bg-blue-50"
                       >
                         {nextStepsOpen ? "Einklappen" : "Anzeigen"}
                       </button>
                     </div>
                   </div>
                   {nextStepsOpen && (
-                    <div className="mt-4 grid grid-cols-1 gap-3 xl:grid-cols-5">
+                    <div className="mt-4 grid grid-cols-1 gap-2 xl:grid-cols-5">
                       {workflowSteps.map((step) => (
-                        <div key={step.label} className="flex flex-col justify-between gap-3 rounded-lg border border-slate-200 bg-white p-3">
+                        <div key={step.label} className="flex flex-col justify-between gap-2 rounded-lg border border-slate-200 bg-white p-4">
                           <div>
                             <div className="mb-2 flex items-center gap-2">
-                              <span className={`flex h-6 w-6 items-center justify-center rounded-full border text-xs font-bold ${
+                              <span className={`flex h-6 w-6 items-center justify-center rounded-full border text-caption font-semibold ${
                                 step.done
                                   ? "border-emerald-200 bg-emerald-50 text-emerald-700"
                                   : "border-amber-200 bg-amber-50 text-amber-700"
                               }`}>
                                 {step.done ? <Check className="h-3.5 w-3.5" /> : "!"}
                               </span>
-                              <p className="text-xs font-bold text-slate-900">{step.label}</p>
+                              <p className="text-caption font-semibold text-slate-900">{step.label}</p>
                             </div>
-                            <p className="text-[11px] leading-relaxed text-slate-500">{step.description}</p>
+                            <p className="text-caption text-slate-500">{step.description}</p>
                           </div>
                           <button
                             type="button"
                             onClick={() => openTab(step.tab)}
-                            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-700 hover:bg-slate-50"
+                            className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption font-semibold text-slate-700 hover:bg-slate-50"
                           >
                             {step.action}
                           </button>
@@ -5639,18 +5637,18 @@ export default function Page() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   {hasDashboardWidgetPermission("dashboard:reservations_by_day") && (
-                    <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-                      <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Reservierungen nach Tag</h3>
+                    <div className="bg-white rounded-xl border border-slate-200 p-6">
+                      <h3 className="text-headline font-semibold text-slate-900 mb-4">Reservierungen nach Tag</h3>
                       {reservationEnabledDays.length > 0 ? (
-                        <div className="space-y-3">
+                        <div className="space-y-2">
                           {reservationEnabledDays.map((day) => {
                             const count = reservations
                               .filter((reservation) => reservation.date === day.name && reservation.status !== "Storniert")
                               .flatMap(getReservationTableIds).length;
                             const pct = day.tableCount > 0 ? Math.round((count / day.tableCount) * 100) : 0;
                             return (
-                              <div key={day.id} className="space-y-1">
-                                <div className="flex items-center justify-between text-xs font-bold text-slate-700">
+                              <div key={day.id} className="space-y-2">
+                                <div className="flex items-center justify-between text-caption font-semibold text-slate-700">
                                   <span>{day.name}</span>
                                   <span>{count}/{day.tableCount}</span>
                                 </div>
@@ -5662,7 +5660,7 @@ export default function Page() {
                           })}
                         </div>
                       ) : (
-                        <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50 p-4 text-xs font-medium text-slate-500">
+                        <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50 p-4 text-caption font-normal text-slate-500">
                           Tischreservierungen sind aktuell für alle Festtage deaktiviert.
                         </div>
                       )}
@@ -5670,9 +5668,9 @@ export default function Page() {
                   )}
 
                   {hasDashboardWidgetPermission("dashboard:open_shifts_by_day") && (
-                    <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-                      <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Offene Schichtplätze nach Tag</h3>
-                      <div className="space-y-3">
+                    <div className="bg-white rounded-xl border border-slate-200 p-6">
+                      <h3 className="text-headline font-semibold text-slate-900 mb-4">Offene Schichtplätze nach Tag</h3>
+                      <div className="space-y-2">
                         {(festInfo.daysConfig || []).map((day) => {
                           const dayShifts = shifts.filter((shift) => shift.day === day.name);
                           const needed = dayShifts.reduce((sum, shift) => sum + shift.needed, 0);
@@ -5680,15 +5678,15 @@ export default function Page() {
                           const open = Math.max(0, needed - filled);
                           const pct = needed > 0 ? Math.round((filled / needed) * 100) : 0;
                           return (
-                            <div key={day.id} className="space-y-1">
-                              <div className="flex items-center justify-between text-xs font-bold text-slate-700">
+                            <div key={day.id} className="space-y-2">
+                              <div className="flex items-center justify-between text-caption font-semibold text-slate-700">
                                 <span>{day.name}</span>
                                 <span>{open} offen</span>
                               </div>
                               <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
                                 <div className="h-full fp-progress rounded-full" style={{ width: `${Math.min(100, pct)}%` }}></div>
                               </div>
-                              <p className="text-[10px] text-slate-400 font-medium">
+                              <p className="text-caption text-slate-400 font-normal">
                                 {filled}/{needed} Plätze besetzt · {dayShifts.length} Schicht(en)
                               </p>
                             </div>
@@ -5699,16 +5697,16 @@ export default function Page() {
                   )}
 
                   {hasDashboardWidgetPermission("dashboard:next_tasks") && (
-                    <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm lg:col-span-2">
-                      <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Nächste Aufgaben</h3>
+                    <div className="bg-white rounded-xl border border-slate-200 p-6 lg:col-span-2">
+                      <h3 className="text-headline font-semibold text-slate-900 mb-4">Nächste Aufgaben</h3>
                       {!checklist.some(item => !item.completed) && (
-                        <p className="text-sm text-slate-500">Keine offenen Aufgaben.</p>
+                        <p className="text-body text-slate-500">Keine offenen Aufgaben.</p>
                       )}
                       <div className="space-y-2">
                         {checklist.filter((item) => !item.completed).slice(0, 5).map((item) => (
-                          <div key={item.id} className="border border-slate-200 rounded-lg p-3 bg-slate-50/60">
-                            <p className="text-xs font-bold text-slate-800">{item.task}</p>
-                            <p className="text-[10px] text-slate-500 mt-1">
+                          <div key={item.id} className="border border-slate-200 rounded-lg p-4 bg-slate-50/60">
+                            <p className="text-caption font-semibold text-slate-800">{item.task}</p>
+                            <p className="text-caption text-slate-500 mt-2">
                               {getChecklistCategoryName(item.categoryId)} · {item.assignedTo || "Noch nicht zugewiesen"}{item.dueDate ? ` · ${new Date(item.dueDate).toLocaleDateString("de-DE")}` : ""}
                             </p>
                           </div>
@@ -5733,27 +5731,27 @@ export default function Page() {
                 <div className="bg-white rounded-xl border border-slate-200 p-6 relative">
                   <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4">
                     <div className="space-y-2">
-                      <div className="inline-flex items-center space-x-1.5 bg-blue-50 text-blue-700 py-1 px-2.5 rounded text-xs font-bold uppercase tracking-wider">
+                      <div className="inline-flex items-center space-x-2 bg-blue-50 text-blue-700 py-2 px-2 rounded text-caption font-semibold">
                         <Calendar className="w-3.5 h-3.5" />
                         <span>Hier Fest planen:</span>
                       </div>
                       
                       {isEditingFest && (
                         <FormDialog title="Festdetails bearbeiten" error={formError} onClose={() => { setIsEditingFest(false); setEditedFest(festInfo); }}>
-                          <div className="space-y-3">
+                          <div className="space-y-2">
                           <input
                             type="text"
-                            className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 w-full text-sm font-bold focus:ring-1 focus:ring-blue-600 focus:outline-none focus:bg-white"
+                            className="bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 w-full text-body font-semibold focus:ring-1 focus:ring-blue-600 focus:outline-none focus:bg-white"
                             value={editedFest.name}
                             onChange={(e) => setEditedFest({ ...editedFest, name: e.target.value })}
                             placeholder="Name des Fests"
                           />
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            <label className="space-y-1">
-                              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">Startdatum</span>
+                            <label className="space-y-2">
+                              <span className="block text-caption font-semibold text-slate-400">Startdatum</span>
                               <input
                                 type="date"
-                                className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 w-full text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none focus:bg-white"
+                                className="bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 w-full text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none focus:bg-white"
                                 value={editedFest.startDate || ""}
                                 onChange={(e) => setEditedFest({
                                   ...editedFest,
@@ -5762,11 +5760,11 @@ export default function Page() {
                                 })}
                               />
                             </label>
-                            <label className="space-y-1">
-                              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">Enddatum</span>
+                            <label className="space-y-2">
+                              <span className="block text-caption font-semibold text-slate-400">Enddatum</span>
                               <input
                                 type="date"
-                                className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 w-full text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none focus:bg-white"
+                                className="bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 w-full text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none focus:bg-white"
                                 min={editedFest.startDate || undefined}
                                 value={editedFest.endDate || ""}
                                 onChange={(e) => setEditedFest({ ...editedFest, endDate: e.target.value })}
@@ -5775,28 +5773,28 @@ export default function Page() {
                           </div>
                           <input
                             type="text"
-                            className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 w-full text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none focus:bg-white"
+                            className="bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 w-full text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none focus:bg-white"
                             value={editedFest.location}
                             onChange={(e) => setEditedFest({ ...editedFest, location: e.target.value })}
                             placeholder="Adresse"
                           />
                           <textarea
-                            className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 w-full text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none focus:bg-white"
+                            className="bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 w-full text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none focus:bg-white"
                             rows={3}
                             value={editedFest.description}
                             onChange={(e) => setEditedFest({ ...editedFest, description: e.target.value })}
                             placeholder="Beschreibung"
                           />
-                          <div className="flex space-x-2 pt-1">
+                          <div className="flex space-x-2 pt-2">
                             <button
                               onClick={handleUpdateFest}
-                              className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-lg text-xs transition-colors"
+                              className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-lg text-caption transition-colors"
                             >
                               Speichern
                             </button>
                             <button
                               onClick={() => { setIsEditingFest(false); setEditedFest(festInfo); }}
-                              className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-lg text-xs transition-all"
+                              className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-4 py-2 rounded-lg text-caption transition-all"
                             >
                               Abbrechen
                             </button>
@@ -5805,20 +5803,20 @@ export default function Page() {
                       </FormDialog>
                     )}
                         <div className="space-y-2">
-                          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+                          <h2 className="text-title font-semibold text-slate-900">
                             {festInfo.name || "Neues Vereinsfest"}
                           </h2>
-                          <p className="text-slate-500 text-xs sm:text-sm font-medium leading-relaxed max-w-2xl">
+                          <p className="text-slate-500 text-caption sm:text-body font-normal max-w-2xl">
                             {festInfo.description}
                           </p>
 
                           {/* Quick Info Strips */}
-                          <div className="flex flex-wrap gap-4 pt-3 text-slate-500 text-xs font-semibold">
-                            <div className="flex items-center space-x-1.5">
+                          <div className="flex flex-wrap gap-4 pt-4 text-slate-500 text-caption font-semibold">
+                            <div className="flex items-center space-x-2">
                               <Calendar className="w-4 h-4 text-slate-400" />
                               <span>Datum: {festInfo.date || "noch offen"}</span>
                             </div>
-                            <div className="flex items-center space-x-1.5">
+                            <div className="flex items-center space-x-2">
                               <MapPin className="w-4 h-4 text-slate-400" />
                               <span>Ort: {festInfo.location || "noch offen"}</span>
                             </div>
@@ -5828,7 +5826,7 @@ export default function Page() {
 
                       <button
                         onClick={() => setIsEditingFest(true)}
-                        className="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors shrink-0 self-start sm:self-center"
+                        className="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 px-4 py-2 rounded-lg text-caption font-normal transition-colors shrink-0 self-start sm:self-center"
                       >
                         Details bearbeiten
                       </button>
@@ -5839,39 +5837,39 @@ export default function Page() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                   
                   {/* Program Lineups */}
-                  <div className="min-w-0 lg:col-span-12 bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
-                    <h3 className="text-xs font-bold text-slate-400 tracking-wider uppercase flex items-center space-x-2">
+                  <div className="min-w-0 lg:col-span-12 bg-white rounded-xl border border-slate-200 p-6 space-y-4">
+                    <h3 className="text-headline font-semibold text-slate-900 flex items-center space-x-2">
                       <Clock className="w-4.5 h-4.5 text-blue-600" />
                       <span>Fest-Programm & Ablaufplan</span>
                     </h3>
 
                     <div className="space-y-4 pt-2">
                       {program.map((item) => (
-                        <div key={item.id} className="group flex justify-between items-start border-l-2 border-blue-500 pl-4 py-1.5 bg-slate-50/40 rounded-r-lg pr-3 transition-colors hover:bg-slate-50">
-                          <div className="space-y-1">
+                        <div key={item.id} className="group flex justify-between items-start border-l-2 border-blue-500 pl-4 py-2 bg-slate-50/40 rounded-r-lg pr-4 transition-colors hover:bg-slate-50">
+                          <div className="space-y-2">
                             <div className="flex items-center space-x-2">
-                              <span className="text-[10px] bg-blue-50 text-blue-800 font-bold px-2 py-0.5 rounded">
+                              <span className="text-caption bg-blue-50 text-blue-800 font-semibold px-2 py-2 rounded">
                                 {item.time}
                               </span>
-                              <span className="text-[11px] text-slate-450 font-medium">
+                              <span className="text-caption text-slate-500 font-normal">
                                 | {item.location}
                               </span>
                             </div>
-                            <h4 className="text-xs font-bold text-slate-900">{item.title}</h4>
-                            <p className="text-xs text-slate-500 leading-relaxed">{item.description}</p>
+                            <h4 className="text-caption font-semibold text-slate-900">{item.title}</h4>
+                            <p className="text-caption text-slate-500">{item.description}</p>
                           </div>
 
-                          <div className="flex items-center gap-1 shrink-0">
+                          <div className="flex items-center gap-2 shrink-0">
                             <button
                               onClick={() => handleEditProgram(item)}
-                              className="text-slate-405 hover:text-blue-600 p-1 rounded transition-colors"
+                              className="text-slate-400 hover:text-blue-600 p-2 rounded transition-colors"
                               title="Programmpunkt bearbeiten"
                             >
                               <Pencil className="w-4 h-4" />
                             </button>
                             <button
                               onClick={() => handleDeleteProgram(item.id)}
-                              className="text-slate-405 hover:text-red-500 p-1 rounded transition-colors"
+                              className="text-slate-400 hover:text-red-500 p-2 rounded transition-colors"
                               title="Programmpunkt löschen"
                             >
                               <Trash2 className="w-4 h-4" />
@@ -5884,14 +5882,14 @@ export default function Page() {
 
                   {showProgForm && (
                     <FormDialog title={editingProgramId ? "Programmpunkt bearbeiten" : "Programmpunkt anlegen"} error={formError} onClose={handleCancelProgramForm}>
-                        <form onSubmit={handleSaveProgram} className="space-y-3">
+                        <form onSubmit={handleSaveProgram} className="space-y-2">
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <div>
-                              <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                              <label className="block text-caption font-semibold text-slate-500 mb-2">
                                 Festtag *
                               </label>
                               <select
-                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-650 focus:outline-none focus:bg-white transition-all"
+                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-650 focus:outline-none focus:bg-white transition-all"
                                 value={newProgDay}
                                 onChange={(e) => setNewProgDay(e.target.value)}
                               >
@@ -5901,12 +5899,12 @@ export default function Page() {
                               </select>
                             </div>
                             <div>
-                              <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                              <label className="block text-caption font-semibold text-slate-500 mb-2">
                                 Uhrzeit *
                               </label>
                               <input
                                 type="time"
-                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-650 focus:outline-none focus:bg-white transition-all"
+                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-650 focus:outline-none focus:bg-white transition-all"
                                 value={newProgClock}
                                 onChange={(e) => setNewProgClock(e.target.value)}
                               />
@@ -5914,12 +5912,12 @@ export default function Page() {
                           </div>
 
                           <div>
-                            <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                            <label className="block text-caption font-semibold text-slate-500 mb-2">
                               Titel *
                             </label>
                             <input
                               type="text"
-                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-650 focus:outline-none focus:bg-white transition-all"
+                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-650 focus:outline-none focus:bg-white transition-all"
                               placeholder="z.B. Festgottesdienst"
                               value={newProgTitle}
                               onChange={(e) => setNewProgTitle(e.target.value)}
@@ -5927,12 +5925,12 @@ export default function Page() {
                           </div>
 
                           <div>
-                            <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                            <label className="block text-caption font-semibold text-slate-500 mb-2">
                               Austragungsort
                             </label>
                             <input
                               type="text"
-                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-650 focus:outline-none focus:bg-white transition-all"
+                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-650 focus:outline-none focus:bg-white transition-all"
                               placeholder="z.B. Festbar, Hauptstraße"
                               value={newProgLoc}
                               onChange={(e) => setNewProgLoc(e.target.value)}
@@ -5940,11 +5938,11 @@ export default function Page() {
                           </div>
 
                           <div>
-                            <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                            <label className="block text-caption font-semibold text-slate-500 mb-2">
                               Kurzbeschreibung
                             </label>
                             <textarea
-                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-650 focus:outline-none focus:bg-white transition-all"
+                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-650 focus:outline-none focus:bg-white transition-all"
                               rows={3}
                               placeholder="z.B. Liveband, Kaffee/Kuchen und Seniorenspiele"
                               value={newProgDesc}
@@ -5954,7 +5952,7 @@ export default function Page() {
 
                           <button
                             type="submit"
-                            className="w-full bg-blue-600 hover:bg-blue-750 text-white font-semibold py-2 px-4 rounded-lg shadow-sm transition-colors text-xs uppercase"
+                            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors text-caption"
                           >
                             {editingProgramId ? "Änderungen speichern" : "Speichern"}
                           </button>
@@ -5979,33 +5977,33 @@ export default function Page() {
                 {/* CHECKLISTS (LEFT OR CO-8) */}
                 <div className="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-6 space-y-4">
                   <div className="flex flex-wrap gap-2 justify-between items-center pb-2 border-b border-slate-200">
-                    <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center space-x-2">
+                    <h3 className="text-headline font-semibold text-slate-900 flex items-center space-x-2">
                       <ClipboardList className="w-4.5 h-4.5 text-blue-600" />
                       <span>Festausschuss-Checkliste ({checklistProgress}% gelöst)</span>
                     </h3>
                     <AddButton onClick={() => setShowCheckForm(true)}>Aufgabe anlegen</AddButton>
                   </div>
 
-                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-3">
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                  <div className="fp-glass rounded-lg border border-slate-200 bg-slate-50 p-4 space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-caption font-semibold text-slate-700">
                         <Filter className="w-4 h-4 text-blue-600" />
                         <span>Checkliste filtern</span>
                       </div>
-                      <span className="text-[10px] font-medium text-slate-500">
+                      <span className="text-caption font-normal text-slate-500">
                         {filteredChecklist.length} von {checklist.length}
                       </span>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       <div>
-                        <label htmlFor="checklist-status-filter" className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">
+                        <label htmlFor="checklist-status-filter" className="block text-caption font-semibold text-slate-500 mb-2">
                           Status
                         </label>
                         <select
                           id="checklist-status-filter"
                           value={checklistStatusFilter}
                           onChange={(event) => setChecklistStatusFilter(event.target.value as "all" | "open" | "completed")}
-                          className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-700 focus:ring-1 focus:ring-blue-600 focus:outline-none"
+                          className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-caption text-slate-700 focus:ring-1 focus:ring-blue-600 focus:outline-none"
                         >
                           <option value="all">Alle Aufgaben</option>
                           <option value="open">Offen</option>
@@ -6013,7 +6011,7 @@ export default function Page() {
                         </select>
                       </div>
                       <div>
-                        <label htmlFor="checklist-date-filter" className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">
+                        <label htmlFor="checklist-date-filter" className="block text-caption font-semibold text-slate-500 mb-2">
                           Fällig am
                         </label>
                         <input
@@ -6021,18 +6019,18 @@ export default function Page() {
                           type="date"
                           value={checklistDateFilter}
                           onChange={(event) => setChecklistDateFilter(event.target.value)}
-                          className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-700 focus:ring-1 focus:ring-blue-600 focus:outline-none"
+                          className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-caption text-slate-700 focus:ring-1 focus:ring-blue-600 focus:outline-none"
                         />
                       </div>
                       <div>
-                        <label htmlFor="checklist-assignee-filter" className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">
+                        <label htmlFor="checklist-assignee-filter" className="block text-caption font-semibold text-slate-500 mb-2">
                           Zuständig
                         </label>
                         <select
                           id="checklist-assignee-filter"
                           value={checklistAssigneeFilter}
                           onChange={(event) => setChecklistAssigneeFilter(event.target.value)}
-                          className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-700 focus:ring-1 focus:ring-blue-600 focus:outline-none"
+                          className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-caption text-slate-700 focus:ring-1 focus:ring-blue-600 focus:outline-none"
                         >
                           <option value="">Alle Personen</option>
                           {checklistAssignees.map((assignee) => (
@@ -6049,7 +6047,7 @@ export default function Page() {
                           setChecklistDateFilter("");
                           setChecklistAssigneeFilter("");
                         }}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-blue-600 transition-colors"
+                        className="inline-flex items-center gap-2 text-caption font-semibold text-slate-600 hover:text-blue-600 transition-colors"
                       >
                         <X className="w-3.5 h-3.5" />
                         Filter zurücksetzen
@@ -6058,29 +6056,29 @@ export default function Page() {
                   </div>
 
                   <details className="rounded-lg border border-slate-200 bg-white">
-                    <summary className="cursor-pointer list-none px-3 py-2.5 text-xs font-semibold text-slate-700 flex items-center justify-between gap-3">
+                    <summary className="cursor-pointer list-none px-4 py-2 text-caption font-semibold text-slate-700 flex items-center justify-between gap-2">
                       <span>Kategorien verwalten</span>
-                      <span className="text-[10px] font-medium text-slate-400">{checklistCategories.length} Kategorien</span>
+                      <span className="text-caption font-normal text-slate-400">{checklistCategories.length} Kategorien</span>
                     </summary>
-                    <div className="border-t border-slate-200 p-3 space-y-3">
+                    <div className="border-t border-slate-200 p-4 space-y-2">
                       <div className="flex justify-end">
                         <AddButton onClick={() => setExtraForm("category")}>Kategorie anlegen</AddButton>
                       </div>
                       {extraForm === "category" && (
                         <FormDialog title="Kategorie anlegen" error={formError} busy={userAdminLoading} onClose={() => { setExtraForm(null); }}>
-                          <form onSubmit={handleAddChecklistCategory} className="space-y-3">
-                            <label className="flex-1 space-y-1">
-                              <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Neue Kategorie</span>
+                          <form onSubmit={handleAddChecklistCategory} className="space-y-2">
+                            <label className="flex-1 space-y-2">
+                              <span className="block text-caption font-semibold text-slate-500">Neue Kategorie</span>
                               <input
                                 type="text"
                                 maxLength={80}
                                 value={newChecklistCategoryName}
                                 onChange={(event) => setNewChecklistCategoryName(event.target.value)}
                                 placeholder="z.B. Infrastruktur"
-                                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                               />
                             </label>
-                            <button type="submit" className="self-end rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800 sm:w-auto w-full">
+                            <button type="submit" className="self-end rounded-lg bg-slate-900 px-4 py-2 text-caption font-semibold text-white hover:bg-slate-800 sm:w-auto w-full">
                               Kategorie anlegen
                             </button>
                           </form>
@@ -6098,19 +6096,19 @@ export default function Page() {
                                     maxLength={80}
                                     value={editingChecklistCategoryName}
                                     onChange={(event) => setEditingChecklistCategoryName(event.target.value)}
-                                    className="min-w-0 flex-1 rounded-md border border-blue-200 bg-white px-2 py-1.5 text-xs text-slate-700 focus:outline-none focus:ring-1 focus:ring-blue-600"
+                                    className="min-w-0 flex-1 rounded-md border border-blue-200 bg-white px-2 py-2 text-caption text-slate-700 focus:outline-none focus:ring-1 focus:ring-blue-600"
                                     autoFocus
                                   />
-                                  <button type="submit" className="rounded-md bg-blue-600 px-2.5 py-1.5 text-xs font-semibold text-white">Speichern</button>
+                                  <button type="submit" className="rounded-md bg-blue-600 px-2 py-2 text-caption font-semibold text-white">Speichern</button>
                                 </form>
                               </FormDialog>
                             ) : (
                               <div className="min-w-0 flex-1">
-                                <p className="truncate text-xs font-semibold text-slate-800">{category.name}</p>
-                                <p className="text-[10px] text-slate-400">{checklist.filter((item) => item.categoryId === category.id).length} Aufgabe(n)</p>
+                                <p className="truncate text-caption font-semibold text-slate-800">{category.name}</p>
+                                <p className="text-caption text-slate-400">{checklist.filter((item) => item.categoryId === category.id).length} Aufgabe(n)</p>
                               </div>
                             )}
-                            <div className="flex items-center justify-end gap-1">
+                            <div className="flex items-center justify-end gap-2">
                               <button type="button" disabled={index === 0} onClick={() => handleMoveChecklistCategory(category.id, -1)} title="Nach oben" aria-label={`${category.name} nach oben verschieben`} className="rounded-md border border-slate-200 bg-white p-2 text-slate-500 hover:text-blue-600 disabled:opacity-30">
                                 <ArrowUp className="h-3.5 w-3.5" />
                               </button>
@@ -6127,14 +6125,14 @@ export default function Page() {
                           </div>
                         ))}
                         {checklistCategories.length === 0 && (
-                          <p className="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-3 py-4 text-center text-xs text-slate-500">Noch keine Kategorien angelegt.</p>
+                          <p className="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-4 py-4 text-center text-caption text-slate-500">Noch keine Kategorien angelegt.</p>
                         )}
                       </div>
                     </div>
                   </details>
 
                   {/* Checklist Table */}
-                  <div className="space-y-3 max-h-[520px] overflow-y-auto pr-1">
+                  <div className="space-y-2 max-h-[520px] overflow-y-auto pr-2">
                     {checklistGroups.map((group) => {
                       const completedCount = group.allItems.filter((item) => item.completed).length;
                       const openCount = group.allItems.length - completedCount;
@@ -6145,12 +6143,12 @@ export default function Page() {
                           <button
                             type="button"
                             onClick={() => toggleChecklistCategory(group.key)}
-                            className="flex w-full items-center justify-between gap-3 bg-slate-50 px-3 py-2.5 text-left hover:bg-slate-100"
+                            className="flex w-full items-center justify-between gap-2 bg-slate-50 px-4 py-2 text-left hover:bg-slate-100"
                             aria-expanded={!isCollapsed}
                           >
                             <div className="min-w-0">
-                              <h4 className="truncate text-xs font-bold text-slate-800">{group.name}</h4>
-                              <p className="mt-0.5 text-[10px] font-medium text-slate-500">{openCount} offen · {completedCount} erledigt · {progress}%</p>
+                              <h4 className="truncate text-caption font-semibold text-slate-800">{group.name}</h4>
+                              <p className="mt-2 text-caption font-normal text-slate-500">{openCount} offen · {completedCount} erledigt · {progress}%</p>
                             </div>
                             <ChevronRight className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${isCollapsed ? "" : "rotate-90"}`} />
                           </button>
@@ -6160,42 +6158,42 @@ export default function Page() {
                               {group.items.map((item) => (
                                 <div
                                   key={item.id}
-                                  className={`group rounded-lg border p-3 transition-all ${
+                                  className={`group rounded-lg border p-4 transition-all ${
                                     item.completed
                                       ? "border-slate-200 bg-slate-50 opacity-75"
                                       : "border-slate-200 bg-white hover:border-slate-300"
                                   }`}
                                 >
-                                  <div className="flex items-start gap-3">
+                                  <div className="flex items-start gap-2">
                                     <button
                                       type="button"
                                       onClick={() => toggleChecklist(item.id)}
-                                      className="mt-0.5 shrink-0 text-slate-400 transition-colors hover:text-blue-500"
+                                      className="mt-2 shrink-0 text-slate-400 transition-colors hover:text-blue-500"
                                       aria-label={item.completed ? "Aufgabe wieder öffnen" : "Aufgabe erledigen"}
                                     >
                                       {item.completed ? (
-                                        <div className="rounded bg-green-600 p-1 text-white"><Check className="h-3 w-3" /></div>
+                                        <div className="rounded bg-green-600 p-2 text-white"><Check className="h-3 w-3" /></div>
                                       ) : (
-                                        <div className="rounded border border-slate-300 bg-white p-1 hover:bg-slate-50"><span className="block h-3 w-3"></span></div>
+                                        <div className="rounded border border-slate-300 bg-white p-2 hover:bg-slate-50"><span className="block h-3 w-3"></span></div>
                                       )}
                                     </button>
 
                                     <div className="min-w-0 flex-1">
                                       {item.dueDate && (
-                                        <span className="mb-0.5 inline-block text-[9px] font-bold uppercase tracking-wider text-red-500">
+                                        <span className="mb-2 inline-block text-caption font-semibold text-red-500">
                                           Fällig bis: {new Date(item.dueDate).toLocaleDateString("de-DE")}
                                         </span>
                                       )}
-                                      <p className={`break-words text-xs font-medium leading-snug text-slate-800 ${item.completed ? "font-normal text-slate-400 line-through" : ""}`}>
+                                      <p className={`break-words text-caption font-normal text-slate-800 ${item.completed ? "font-normal text-slate-400 line-through" : ""}`}>
                                         {item.task}
                                       </p>
-                                      {item.assignedTo && <span className="text-[10px] font-medium text-slate-400">Zuständig: {item.assignedTo}</span>}
+                                      {item.assignedTo && <span className="text-caption font-normal text-slate-400">Zuständig: {item.assignedTo}</span>}
                                     </div>
 
                                     <button
                                       type="button"
                                       onClick={() => handleDeleteChecklist(item.id)}
-                                      className="shrink-0 rounded p-1 text-slate-400 transition-colors hover:text-red-500 sm:opacity-0 sm:group-hover:opacity-100"
+                                      className="shrink-0 rounded p-2 text-slate-400 transition-colors hover:text-red-500 sm:opacity-0 sm:group-hover:opacity-100"
                                       title="Aufgabe löschen"
                                       aria-label="Aufgabe löschen"
                                     >
@@ -6208,7 +6206,7 @@ export default function Page() {
                                     <select
                                       value={item.categoryId && checklistCategoryNameById.has(item.categoryId) ? item.categoryId : ""}
                                       onChange={(event) => handleUpdateChecklistCategory(item.id, event.target.value)}
-                                      className="w-full rounded-md border border-slate-200 bg-slate-50 px-2 py-1.5 text-[10px] font-semibold text-slate-600 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600 sm:max-w-[220px]"
+                                      className="w-full rounded-md border border-slate-200 bg-slate-50 px-2 py-2 text-caption font-semibold text-slate-600 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600 sm:max-w-[220px]"
                                     >
                                       <option value="">Ohne Kategorie</option>
                                       {orderedChecklistCategories.map((category) => (
@@ -6219,7 +6217,7 @@ export default function Page() {
                                 </div>
                               ))}
                               {group.items.length === 0 && (
-                                <p className="px-3 py-4 text-center text-xs font-medium text-slate-400">Keine Aufgaben in dieser Kategorie.</p>
+                                <p className="px-4 py-4 text-center text-caption font-normal text-slate-400">Keine Aufgaben in dieser Kategorie.</p>
                               )}
                             </div>
                           )}
@@ -6228,8 +6226,8 @@ export default function Page() {
                     })}
                     {filteredChecklist.length === 0 && checklistGroups.length === 0 && (
                       <div className="py-8 px-4 text-center rounded-lg border border-dashed border-slate-200 bg-slate-50">
-                        <ClipboardList className="w-6 h-6 text-slate-300 mx-auto mb-2" />
-                        <p className="text-xs font-semibold text-slate-600">
+                        <ClipboardList className="w-6 h-6 text-slate-400 mx-auto mb-2" />
+                        <p className="text-caption font-semibold text-slate-600">
                           {checklist.length === 0 ? "Noch keine Aufgaben vorhanden." : "Keine Aufgaben entsprechen den Filtern."}
                         </p>
                       </div>
@@ -6238,12 +6236,12 @@ export default function Page() {
 
                   {showCheckForm && (
                     <FormDialog title="Aufgabe anlegen" error={formError} onClose={() => setShowCheckForm(false)}>
-                      <form onSubmit={handleAddChecklist} className="space-y-3">
+                      <form onSubmit={handleAddChecklist} className="space-y-2">
                       <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
                         <div className="sm:col-span-8">
                           <input
                             type="text"
-                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-700 placeholder-slate-400 focus:ring-1 focus:ring-blue-600 focus:outline-none transition-all"
+                            className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-caption text-slate-700 placeholder-slate-400 focus:ring-1 focus:ring-blue-600 focus:outline-none transition-all"
                             placeholder="z.B. Sanitätsdienst einweisen"
                             value={newCheckTask}
                             onChange={(e) => setNewCheckTask(e.target.value)}
@@ -6252,21 +6250,21 @@ export default function Page() {
                         
                         <div className="sm:col-span-4 relative">
                           <div className="absolute inset-y-0 left-2 flex items-center pointer-events-none">
-                            {!newCheckDueDate && <span className="text-[10px] text-slate-400">Bis wann? *</span>}
+                            {!newCheckDueDate && <span className="text-caption text-slate-400">Bis wann? *</span>}
                           </div>
                           <input
                             type="date"
-                            className={`w-full bg-white border border-slate-200 rounded-lg px-2 py-2 text-xs text-slate-700 focus:ring-1 focus:ring-blue-600 focus:outline-none transition-all ${!newCheckDueDate ? 'text-transparent' : ''}`}
+                            className={`w-full bg-white border border-slate-200 rounded-lg px-2 py-2 text-caption text-slate-700 focus:ring-1 focus:ring-blue-600 focus:outline-none transition-all ${!newCheckDueDate ? 'text-transparent' : ''}`}
                             value={newCheckDueDate}
                             onChange={(e) => setNewCheckDueDate(e.target.value)}
                           />
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 gap-2 pt-1 sm:grid-cols-2">
+                      <div className="grid grid-cols-1 gap-2 pt-2 sm:grid-cols-2">
                         <input
                           type="text"
-                          className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-700 placeholder-slate-400 focus:ring-1 focus:ring-blue-600 focus:outline-none transition-all"
+                          className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-caption text-slate-700 placeholder-slate-400 focus:ring-1 focus:ring-blue-600 focus:outline-none transition-all"
                           placeholder="Zuständige Person"
                           value={newCheckUser}
                           onChange={(e) => setNewCheckUser(e.target.value)}
@@ -6274,7 +6272,7 @@ export default function Page() {
                         <select
                           value={newCheckCategoryId}
                           onChange={(event) => setNewCheckCategoryId(event.target.value)}
-                          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 focus:outline-none focus:ring-1 focus:ring-blue-600"
+                          className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption text-slate-700 focus:outline-none focus:ring-1 focus:ring-blue-600"
                         >
                           <option value="">Ohne Kategorie</option>
                           {orderedChecklistCategories.map((category) => (
@@ -6283,7 +6281,7 @@ export default function Page() {
                         </select>
                         <button
                           type="submit"
-                          className="bg-blue-600 hover:bg-blue-750 text-white font-semibold px-4 py-2 rounded-lg text-xs uppercase sm:col-span-2"
+                          className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-lg text-caption sm:col-span-2"
                         >
                           Hinzufügen
                         </button>
@@ -6297,16 +6295,16 @@ export default function Page() {
                 <div className="lg:col-span-5 space-y-6">
                   
                   {/* Meeting Minutes Cards */}
-                  <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
+                  <div className="bg-white rounded-xl border border-slate-200 p-6 space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center space-x-2">
+                      <h3 className="text-headline font-semibold text-slate-900 flex items-center space-x-2">
                         <FileText className="w-4.5 h-4.5 text-blue-600" />
                         <span>Sitzungsprotokolle</span>
                       </h3>
                       <AddButton onClick={() => { resetProtocolForm(); setShowProtoForm(true); }}>Protokoll anlegen</AddButton>
                     </div>
 
-                    <div className="space-y-3.5 max-h-[360px] overflow-y-auto pr-1">
+                    <div className="space-y-4 max-h-[360px] overflow-y-auto pr-2">
                       {protocols.map((p) => (
                         <article key={p.id} className="overflow-hidden rounded-lg border border-slate-200 bg-slate-50/50 transition hover:border-blue-200 hover:bg-blue-50/30">
                           <button
@@ -6315,33 +6313,33 @@ export default function Page() {
                             className="block w-full p-4 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-600"
                             aria-label={`Protokoll ${p.title} vollständig anzeigen`}
                           >
-                            <div className="flex items-start justify-between gap-3 text-[10px]">
-                              <span className="font-bold uppercase tracking-wider text-blue-600">{p.date}</span>
-                              <span className="shrink-0 font-bold text-slate-500">Ansehen</span>
+                            <div className="flex items-start justify-between gap-2 text-caption">
+                              <span className="font-semibold text-blue-600">{p.date}</span>
+                              <span className="shrink-0 font-semibold text-slate-500">Ansehen</span>
                             </div>
-                            <h4 className="mt-2 break-words text-sm font-bold text-slate-900">{p.title}</h4>
-                            <p className="mt-2 line-clamp-2 text-[11px] leading-5 text-slate-500">
+                            <h4 className="mt-2 break-words text-body font-semibold text-slate-900">{p.title}</h4>
+                            <p className="mt-2 line-clamp-2 text-caption text-slate-500">
                               <strong className="text-slate-700">Themen:</strong> {p.topics || "Keine Themen eingetragen"}
                             </p>
-                            <p className="mt-1 line-clamp-2 text-[11px] leading-5 text-slate-500">
+                            <p className="mt-2 line-clamp-2 text-caption text-slate-500">
                               <strong className="text-slate-700">Beschlüsse:</strong> {p.decisions || "Keine Beschlüsse eingetragen"}
                             </p>
                           </button>
 
                           {((p.attachmentData && p.attachmentName) || isClubAdmin) && (
-                            <div className="flex flex-wrap items-center gap-2 border-t border-slate-200 px-3 py-2">
+                            <div className="flex flex-wrap items-center gap-2 border-t border-slate-200 px-4 py-2">
                               {p.attachmentData && p.attachmentName && (
                                 <a
                                   href={p.attachmentData}
                                   download={p.attachmentName}
-                                  className="inline-flex min-w-0 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2 py-1.5 text-[10px] font-bold text-slate-600 hover:bg-slate-50"
+                                  className="inline-flex min-w-0 items-center gap-2 rounded-md border border-slate-200 bg-white px-2 py-2 text-caption font-semibold text-slate-600 hover:bg-slate-50"
                                 >
                                   <Paperclip className="h-3 w-3 shrink-0" />
                                   <span className="max-w-40 truncate">{p.attachmentName}</span>
                                 </a>
                               )}
                               {isClubAdmin && (
-                                <div className="ml-auto flex items-center gap-1">
+                                <div className="ml-auto flex items-center gap-2">
                                   <button
                                     type="button"
                                     onClick={() => handleStartEditProtocol(p)}
@@ -6367,7 +6365,7 @@ export default function Page() {
                         </article>
                       ))}
                       {protocols.length === 0 && (
-                        <p className="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center text-xs text-slate-500">
+                        <p className="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center text-caption text-slate-500">
                           Noch keine Sitzungsprotokolle angelegt.
                         </p>
                       )}
@@ -6376,18 +6374,18 @@ export default function Page() {
 
                   {showProtoForm && (
                     <FormDialog title={editingProtocolId ? "Protokoll bearbeiten" : "Protokoll anlegen"} error={formError} onClose={() => { resetProtocolForm(); setShowProtoForm(false); }}>
-                        <form onSubmit={handleSaveProtocol} className="space-y-2.5">
+                        <form onSubmit={handleSaveProtocol} className="space-y-2">
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <input
                               type="text"
-                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-705 placeholder-slate-400 focus:bg-white"
+                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white"
                               placeholder="Sitzung-Titel"
                               value={newProtoTitle}
                               onChange={(e) => setNewProtoTitle(e.target.value)}
                             />
                             <input
                               type="date"
-                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-705 focus:bg-white"
+                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-700 focus:bg-white"
                               value={newProtoDate}
                               onChange={(e) => setNewProtoDate(e.target.value)}
                             />
@@ -6395,7 +6393,7 @@ export default function Page() {
 
                           <input
                             type="text"
-                            className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-705 placeholder-slate-400 focus:bg-white"
+                            className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white"
                             placeholder="Teilnehmer (Komma-separiert)"
                             value={newProtoAttendees}
                             onChange={(e) => setNewProtoAttendees(e.target.value)}
@@ -6403,33 +6401,33 @@ export default function Page() {
 
                           <input
                             type="text"
-                            className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-705 placeholder-slate-400 focus:bg-white"
+                            className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white"
                             placeholder="Besprochene Themen"
                             value={newProtoTopics}
                             onChange={(e) => setNewProtoTopics(e.target.value)}
                           />
 
                           <textarea
-                            className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-705 placeholder-slate-400 focus:bg-white"
+                            className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white"
                             rows={2}
                             placeholder="Beschlossene Resultate / Vereinbarungen"
                             value={newProtoDecisions}
                             onChange={(e) => setNewProtoDecisions(e.target.value)}
                           />
 
-                          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-2">
-                            <label className="flex items-center space-x-2 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+                          <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 space-y-2">
+                            <label className="flex items-center space-x-2 text-caption font-semibold text-slate-500">
                               <Paperclip className="w-3.5 h-3.5 text-blue-600" />
                               <span>Dokument ans Protokoll anhängen</span>
                             </label>
                             <input
                               type="file"
                               accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,.jpg,.jpeg,.png"
-                              className="w-full text-xs text-slate-600 file:mr-3 file:rounded-md file:border-0 file:bg-white file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-slate-700 hover:file:bg-slate-100"
+                              className="w-full text-caption text-slate-600 file:mr-4 file:rounded-md file:border-0 file:bg-white file:px-4 file:py-2 file:text-caption file:font-semibold file:text-slate-700 hover:file:bg-slate-100"
                               onChange={handleProtocolAttachmentChange}
                             />
                             {newProtoAttachmentName && (
-                              <div className="flex items-center justify-between gap-2 rounded-md border border-blue-100 bg-blue-50 px-2 py-1.5 text-[10px] font-semibold text-blue-800">
+                              <div className="flex items-center justify-between gap-2 rounded-md border border-blue-100 bg-blue-50 px-2 py-2 text-caption font-semibold text-blue-800">
                                 <span className="truncate">{newProtoAttachmentName}</span>
                                 <button
                                   type="button"
@@ -6447,7 +6445,7 @@ export default function Page() {
 
                           <button
                             type="submit"
-                            className="w-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold py-2 rounded-lg transition-colors"
+                            className="w-full bg-slate-900 hover:bg-slate-800 text-white text-caption font-semibold py-2 rounded-lg transition-colors"
                           >
                             {editingProtocolId ? "Änderungen speichern" : "Sitzung speichern"}
                           </button>
@@ -6469,14 +6467,14 @@ export default function Page() {
                 exit={{ opacity: 0, y: -10 }}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-6"
               >
-                <div className="min-w-0 lg:col-span-12 rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
-                  <div className="flex flex-col gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
-                    <h3 className="flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                <div className="min-w-0 lg:col-span-12 rounded-xl border border-slate-200 bg-white p-6 space-y-4">
+                  <div className="flex flex-col gap-2 border-b border-slate-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
+                    <h3 className="flex items-center space-x-2 text-headline font-semibold text-slate-900">
                       <Mail className="h-4.5 w-4.5 text-blue-600" />
                       <span>Einladungsliste ({invitations.length})</span>
                     </h3>
                     <div className="flex flex-col gap-2 sm:flex-row">
-                      <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-700 hover:bg-slate-50">
+                      <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption font-semibold text-slate-700 hover:bg-slate-50">
                         <Upload className="h-3.5 w-3.5" />
                         <span>Excel Import</span>
                         <input
@@ -6490,7 +6488,7 @@ export default function Page() {
                         type="button"
                         onClick={exportInvitationsToXlsx}
                         disabled={invitations.length === 0}
-                        className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-700 hover:bg-slate-50 disabled:bg-slate-100 disabled:text-slate-400"
+                        className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption font-semibold text-slate-700 hover:bg-slate-50 disabled:bg-slate-100 disabled:text-slate-400"
                       >
                         <FileDown className="h-3.5 w-3.5" />
                         <span>Excel Export</span>
@@ -6503,20 +6501,20 @@ export default function Page() {
                     value={invitationSearch}
                     onChange={(e) => setInvitationSearch(e.target.value)}
                     placeholder="Suchen nach Name, E-Mail, Verein oder Anschrift"
-                    className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                    className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption text-slate-700 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                   />
 
                   <div className="overflow-x-auto">
-                    <table className="w-full min-w-[980px] text-left text-xs">
+                    <table className="w-full min-w-[980px] text-left text-caption">
                       <thead>
-                        <tr className="border-b border-slate-200 text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                          <th className="py-2 pr-3">E-Mail</th>
-                          <th className="py-2 pr-3">Vorname</th>
-                          <th className="py-2 pr-3">Name</th>
-                          <th className="py-2 pr-3">Verein</th>
-                          <th className="py-2 pr-3">Anschrift</th>
-                          <th className="py-2 pr-3">Status</th>
-                          <th className="py-2 pr-3">Verlauf</th>
+                        <tr className="border-b border-slate-200 text-caption font-semibold text-slate-400">
+                          <th className="py-2 pr-4">E-Mail</th>
+                          <th className="py-2 pr-4">Vorname</th>
+                          <th className="py-2 pr-4">Name</th>
+                          <th className="py-2 pr-4">Verein</th>
+                          <th className="py-2 pr-4">Anschrift</th>
+                          <th className="py-2 pr-4">Status</th>
+                          <th className="py-2 pr-4">Verlauf</th>
                           <th className="py-2 text-right">Aktion</th>
                         </tr>
                       </thead>
@@ -6525,30 +6523,30 @@ export default function Page() {
                           const normalized = normalizeInvitationContact(contact);
                           return (
                             <tr key={contact.id} className="group align-top hover:bg-slate-50/70">
-                              <td className="max-w-[180px] truncate py-3 pr-3 font-semibold text-slate-800">{contact.email}</td>
-                              <td className="py-3 pr-3 text-slate-600">{contact.firstName || "-"}</td>
-                              <td className="py-3 pr-3 text-slate-600">{contact.lastName || "-"}</td>
-                              <td className="max-w-[150px] truncate py-3 pr-3 text-slate-600">{contact.clubName || "-"}</td>
-                              <td className="max-w-[180px] truncate py-3 pr-3 text-slate-600" title={contact.responseNote || contact.address}>
+                              <td className="max-w-[180px] truncate py-2 pr-4 font-semibold text-slate-800">{contact.email}</td>
+                              <td className="py-2 pr-4 text-slate-600">{contact.firstName || "-"}</td>
+                              <td className="py-2 pr-4 text-slate-600">{contact.lastName || "-"}</td>
+                              <td className="max-w-[150px] truncate py-2 pr-4 text-slate-600">{contact.clubName || "-"}</td>
+                              <td className="max-w-[180px] truncate py-2 pr-4 text-slate-600" title={contact.responseNote || contact.address}>
                                 {contact.address || "-"}
-                                {normalized.responseNote ? <span className="ml-1 text-blue-600">Notiz</span> : null}
+                                {normalized.responseNote ? <span className="ml-2 text-blue-600">Notiz</span> : null}
                               </td>
-                              <td className="py-3 pr-3">
-                                <span className={`inline-flex rounded-full border px-2 py-1 text-[10px] font-bold uppercase tracking-wider ${getInvitationStatusClasses(normalized.status)}`}>
+                              <td className="py-2 pr-4">
+                                <span className={`inline-flex rounded-full border px-2 py-2 text-caption font-semibold ${getInvitationStatusClasses(normalized.status)}`}>
                                   {normalized.status}
                                 </span>
                               </td>
-                              <td className="py-3 pr-3 text-[10px] font-medium leading-relaxed text-slate-500">
+                              <td className="py-2 pr-4 text-caption font-normal text-slate-500">
                                 <div>{normalized.sentAt ? `Versendet: ${formatOptionalDate(normalized.sentAt)}` : "Noch nicht versendet"}</div>
                                 <div>{normalized.respondedAt ? `Rückmeldung: ${formatOptionalDate(normalized.respondedAt)}` : "Keine Rückmeldung datiert"}</div>
                                 {normalized.guestCount ? <div>{normalized.guestCount} Personen</div> : null}
                               </td>
-                              <td className="py-3 text-right">
-                                <div className="inline-flex items-center gap-1">
+                              <td className="py-2 text-right">
+                                <div className="inline-flex items-center gap-2">
                                   <button
                                     type="button"
                                     onClick={() => handleEditInvitation(contact)}
-                                    className="rounded-md p-1 text-slate-400 hover:bg-white hover:text-blue-600"
+                                    className="rounded-md p-2 text-slate-400 hover:bg-white hover:text-blue-600"
                                     title="Kontakt und Status bearbeiten"
                                   >
                                     <Pencil className="h-3.5 w-3.5" />
@@ -6556,7 +6554,7 @@ export default function Page() {
                                   <button
                                     type="button"
                                     onClick={() => handleDeleteInvitation(contact.id)}
-                                    className="rounded-md p-1 text-slate-400 hover:bg-white hover:text-red-500"
+                                    className="rounded-md p-2 text-slate-400 hover:bg-white hover:text-red-500"
                                     title="Kontakt löschen"
                                   >
                                     <Trash2 className="h-3.5 w-3.5" />
@@ -6571,7 +6569,7 @@ export default function Page() {
                   </div>
 
                   {filteredInvitations.length === 0 && (
-                    <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center text-xs font-semibold text-slate-500">
+                    <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center text-caption font-semibold text-slate-500">
                       {invitations.length === 0 ? "Noch keine Einladungskontakte vorhanden." : "Keine Kontakte zur Suche gefunden."}
                     </div>
                   )}
@@ -6579,63 +6577,63 @@ export default function Page() {
 
                 {showInvitationForm && (
                   <FormDialog title={editingInvitationId ? "Kontakt bearbeiten" : "Kontakt anlegen"} error={formError} busy={userAdminLoading} onClose={handleCancelInvitationForm}>
-                      <form onSubmit={handleSaveInvitation} className="space-y-3">
-                        <label className="block space-y-1">
-                          <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">E-Mail *</span>
+                      <form onSubmit={handleSaveInvitation} className="space-y-2">
+                        <label className="block space-y-2">
+                          <span className="text-caption font-semibold text-slate-500">E-Mail *</span>
                           <input
                             type="email"
                             value={newInvitationEmail}
                             onChange={(e) => setNewInvitationEmail(e.target.value)}
-                            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                             placeholder="kontakt@verein.at"
                           />
                         </label>
                         <div className="grid grid-cols-2 gap-2">
-                          <label className="block space-y-1">
-                            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Vorname</span>
+                          <label className="block space-y-2">
+                            <span className="text-caption font-semibold text-slate-500">Vorname</span>
                             <input
                               type="text"
                               value={newInvitationFirstName}
                               onChange={(e) => setNewInvitationFirstName(e.target.value)}
-                              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                             />
                           </label>
-                          <label className="block space-y-1">
-                            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Name</span>
+                          <label className="block space-y-2">
+                            <span className="text-caption font-semibold text-slate-500">Name</span>
                             <input
                               type="text"
                               value={newInvitationLastName}
                               onChange={(e) => setNewInvitationLastName(e.target.value)}
-                              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                             />
                           </label>
                         </div>
-                        <label className="block space-y-1">
-                          <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Verein</span>
+                        <label className="block space-y-2">
+                          <span className="text-caption font-semibold text-slate-500">Verein</span>
                           <input
                             type="text"
                             value={newInvitationClubName}
                             onChange={(e) => setNewInvitationClubName(e.target.value)}
-                            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                             placeholder="Vereinsname"
                           />
                         </label>
-                        <label className="block space-y-1">
-                          <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Anschrift</span>
+                        <label className="block space-y-2">
+                          <span className="text-caption font-semibold text-slate-500">Anschrift</span>
                           <textarea
                             value={newInvitationAddress}
                             onChange={(e) => setNewInvitationAddress(e.target.value)}
                             rows={3}
-                            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                             placeholder="Straße, PLZ Ort"
                           />
                         </label>
-                        <label className="block space-y-1">
-                          <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Status</span>
+                        <label className="block space-y-2">
+                          <span className="text-caption font-semibold text-slate-500">Status</span>
                           <select
                             value={newInvitationStatus}
                             onChange={(e) => setNewInvitationStatus(e.target.value as InvitationStatus)}
-                            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                           >
                             {INVITATION_STATUSES.map((status) => (
                               <option key={status} value={status}>{status}</option>
@@ -6643,49 +6641,49 @@ export default function Page() {
                           </select>
                         </label>
                         <div className="grid grid-cols-2 gap-2">
-                          <label className="block space-y-1">
-                            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Versendet am</span>
+                          <label className="block space-y-2">
+                            <span className="text-caption font-semibold text-slate-500">Versendet am</span>
                             <input
                               type="date"
                               value={newInvitationSentAt}
                               onChange={(e) => setNewInvitationSentAt(e.target.value)}
-                              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                             />
                           </label>
-                          <label className="block space-y-1">
-                            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Rückmeldung am</span>
+                          <label className="block space-y-2">
+                            <span className="text-caption font-semibold text-slate-500">Rückmeldung am</span>
                             <input
                               type="date"
                               value={newInvitationRespondedAt}
                               onChange={(e) => setNewInvitationRespondedAt(e.target.value)}
-                              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                             />
                           </label>
                         </div>
-                        <label className="block space-y-1">
-                          <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Personenzahl</span>
+                        <label className="block space-y-2">
+                          <span className="text-caption font-semibold text-slate-500">Personenzahl</span>
                           <input
                             type="number"
                             min={1}
                             value={newInvitationGuestCount}
                             onChange={(e) => setNewInvitationGuestCount(e.target.value)}
-                            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                             placeholder="Optional"
                           />
                         </label>
-                        <label className="block space-y-1">
-                          <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Notiz zur Rückmeldung</span>
+                        <label className="block space-y-2">
+                          <span className="text-caption font-semibold text-slate-500">Notiz zur Rückmeldung</span>
                           <textarea
                             value={newInvitationResponseNote}
                             onChange={(e) => setNewInvitationResponseNote(e.target.value)}
                             rows={3}
-                            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                             placeholder="z.B. Telefonnotiz, offene Frage, Ansprechpartner"
                           />
                         </label>
                         <button
                           type="submit"
-                          className="w-full rounded-lg bg-slate-900 px-4 py-2.5 text-xs font-semibold uppercase text-white transition-colors hover:bg-slate-800"
+                          className="w-full rounded-lg bg-slate-900 px-4 py-2 text-caption font-semibold text-white transition-colors hover:bg-slate-800"
                         >
                           {editingInvitationId ? "Kontakt speichern" : "Kontakt anlegen"}
                         </button>
@@ -6704,14 +6702,14 @@ export default function Page() {
                 exit={{ opacity: 0, y: -10 }}
                 className="grid grid-cols-1 gap-6 lg:grid-cols-12"
               >
-                <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm min-w-0 lg:col-span-12">
-                  <div className="flex flex-col gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 min-w-0 lg:col-span-12">
+                  <div className="flex flex-col gap-2 border-b border-slate-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                      <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+                      <h3 className="flex items-center gap-2 text-caption font-semibold text-slate-500">
                         <Phone className="h-4 w-4 text-blue-600" />
                         <span>Kontakte ({contacts.length})</span>
                       </h3>
-                      <p className="mt-1 text-xs text-slate-500">Ansprechpartner, die der Verein für die Festplanung benötigt.</p>
+                      <p className="mt-2 text-caption text-slate-500">Ansprechpartner, die der Verein für die Festplanung benötigt.</p>
                     </div>
                   </div>
 
@@ -6721,39 +6719,39 @@ export default function Page() {
                     onChange={(event) => setContactSearch(event.target.value)}
                     placeholder="Kontakte durchsuchen"
                     aria-label="Kontakte durchsuchen"
-                    className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                    className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption text-slate-700 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                   />
 
                   <div className="overflow-x-auto">
-                    <table className="w-full min-w-[760px] text-left text-xs">
+                    <table className="w-full min-w-[760px] text-left text-caption">
                       <thead>
-                        <tr className="border-b border-slate-200 text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                          <th className="py-2 pr-3">Funktion</th>
-                          <th className="py-2 pr-3">Name</th>
-                          <th className="py-2 pr-3">Vorname</th>
-                          <th className="py-2 pr-3">Telefonnummer</th>
-                          <th className="py-2 pr-3">E-Mail-Adresse</th>
+                        <tr className="border-b border-slate-200 text-caption font-semibold text-slate-400">
+                          <th className="py-2 pr-4">Funktion</th>
+                          <th className="py-2 pr-4">Name</th>
+                          <th className="py-2 pr-4">Vorname</th>
+                          <th className="py-2 pr-4">Telefonnummer</th>
+                          <th className="py-2 pr-4">E-Mail-Adresse</th>
                           <th className="py-2 text-right">Aktion</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100">
                         {filteredContacts.map((contact) => (
                           <tr key={contact.id} className="group hover:bg-slate-50/70">
-                            <td className="max-w-[180px] py-3 pr-3 font-semibold text-slate-800">{contact.functionTitle || "–"}</td>
-                            <td className="py-3 pr-3 font-semibold text-slate-700">{contact.lastName}</td>
-                            <td className="py-3 pr-3 text-slate-600">{contact.firstName || "–"}</td>
-                            <td className="py-3 pr-3 text-slate-600">
+                            <td className="max-w-[180px] py-2 pr-4 font-semibold text-slate-800">{contact.functionTitle || "–"}</td>
+                            <td className="py-2 pr-4 font-semibold text-slate-700">{contact.lastName}</td>
+                            <td className="py-2 pr-4 text-slate-600">{contact.firstName || "–"}</td>
+                            <td className="py-2 pr-4 text-slate-600">
                               {contact.phone ? <a href={`tel:${contact.phone}`} className="hover:text-blue-700 hover:underline">{contact.phone}</a> : "–"}
                             </td>
-                            <td className="max-w-[210px] truncate py-3 pr-3 text-slate-600">
+                            <td className="max-w-[210px] truncate py-2 pr-4 text-slate-600">
                               {contact.email ? <a href={`mailto:${contact.email}`} className="hover:text-blue-700 hover:underline">{contact.email}</a> : "–"}
                             </td>
-                            <td className="py-3 text-right">
-                              <div className="inline-flex items-center gap-1">
+                            <td className="py-2 text-right">
+                              <div className="inline-flex items-center gap-2">
                                 <button
                                   type="button"
                                   onClick={() => handleEditContact(contact)}
-                                  className="rounded-md p-1 text-slate-400 hover:bg-white hover:text-blue-600"
+                                  className="rounded-md p-2 text-slate-400 hover:bg-white hover:text-blue-600"
                                   title="Kontakt bearbeiten"
                                   aria-label={`${contact.firstName} ${contact.lastName} bearbeiten`}
                                 >
@@ -6762,7 +6760,7 @@ export default function Page() {
                                 <button
                                   type="button"
                                   onClick={() => handleDeleteContact(contact)}
-                                  className="rounded-md p-1 text-slate-400 hover:bg-white hover:text-red-500"
+                                  className="rounded-md p-2 text-slate-400 hover:bg-white hover:text-red-500"
                                   title="Kontakt löschen"
                                   aria-label={`${contact.firstName} ${contact.lastName} löschen`}
                                 >
@@ -6777,7 +6775,7 @@ export default function Page() {
                   </div>
 
                   {(contactsLoading || filteredContacts.length === 0) && (
-                    <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center text-xs font-semibold text-slate-500">
+                    <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center text-caption font-semibold text-slate-500">
                       {contactsLoading
                         ? "Kontakte werden geladen ..."
                         : contacts.length === 0
@@ -6789,21 +6787,21 @@ export default function Page() {
 
                 {showContactForm && (
                   <FormDialog title={editingContactId ? "Kontakt bearbeiten" : "Kontakt anlegen"} error={formError} busy={contactSaving} onClose={handleCancelContactForm}>
-                      <form onSubmit={handleSaveContact} className="space-y-3">
-                        <label className="block space-y-1">
-                          <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Funktion</span>
+                      <form onSubmit={handleSaveContact} className="space-y-2">
+                        <label className="block space-y-2">
+                          <span className="text-caption font-semibold text-slate-500">Funktion</span>
                           <input
                             type="text"
                             value={newContactFunction}
                             onChange={(event) => setNewContactFunction(event.target.value)}
                             maxLength={120}
                             placeholder="z. B. Feuerwehrkommandant"
-                            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                           />
                         </label>
                         <div className="grid grid-cols-2 gap-2">
-                          <label className="block space-y-1">
-                            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Name *</span>
+                          <label className="block space-y-2">
+                            <span className="text-caption font-semibold text-slate-500">Name *</span>
                             <input
                               type="text"
                               value={newContactLastName}
@@ -6811,23 +6809,23 @@ export default function Page() {
                               maxLength={120}
                               required
                               autoComplete="family-name"
-                              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                             />
                           </label>
-                          <label className="block space-y-1">
-                            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Vorname</span>
+                          <label className="block space-y-2">
+                            <span className="text-caption font-semibold text-slate-500">Vorname</span>
                             <input
                               type="text"
                               value={newContactFirstName}
                               onChange={(event) => setNewContactFirstName(event.target.value)}
                               maxLength={120}
                               autoComplete="given-name"
-                              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                             />
                           </label>
                         </div>
-                        <label className="block space-y-1">
-                          <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Telefonnummer</span>
+                        <label className="block space-y-2">
+                          <span className="text-caption font-semibold text-slate-500">Telefonnummer</span>
                           <input
                             type="tel"
                             value={newContactPhone}
@@ -6835,11 +6833,11 @@ export default function Page() {
                             maxLength={80}
                             autoComplete="tel"
                             placeholder="+49 123 456789"
-                            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                           />
                         </label>
-                        <label className="block space-y-1">
-                          <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">E-Mail-Adresse</span>
+                        <label className="block space-y-2">
+                          <span className="text-caption font-semibold text-slate-500">E-Mail-Adresse</span>
                           <input
                             type="email"
                             value={newContactEmail}
@@ -6847,13 +6845,13 @@ export default function Page() {
                             maxLength={320}
                             autoComplete="email"
                             placeholder="kontakt@beispiel.de"
-                            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                           />
                         </label>
                         <button
                           type="submit"
                           disabled={contactSaving || !newContactLastName.trim()}
-                          className="w-full rounded-lg bg-slate-900 px-4 py-2.5 text-xs font-semibold uppercase text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-300"
+                          className="w-full rounded-lg bg-slate-900 px-4 py-2 text-caption font-semibold text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-600"
                         >
                           {contactSaving ? "Wird gespeichert ..." : editingContactId ? "Kontakt speichern" : "Kontakt anlegen"}
                         </button>
@@ -6873,22 +6871,22 @@ export default function Page() {
                 className="space-y-6"
               >
                 {/* Helferlink Generator */}
-                <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col sm:flex-row justify-between items-center gap-4">
-                  <div className="space-y-1 text-center sm:text-left">
-                    <h3 className="text-sm font-bold text-slate-900 flex items-center justify-center sm:justify-start space-x-1.5">
+                <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-6 flex flex-col lg:flex-row justify-between items-center gap-4">
+                  <div className="space-y-2 text-center sm:text-left">
+                    <h3 className="text-body font-semibold text-slate-900 flex items-center justify-center sm:justify-start space-x-2">
                       <Share2 className="w-4 h-4 text-blue-600" />
                       <span>Schichtplan für Mitglieder & Helfer freigeben</span>
                     </h3>
-                    <p className="text-xs text-slate-500 max-w-xl font-medium leading-relaxed">
+                    <p className="text-caption text-slate-500 max-w-xl font-normal">
                       Kopiere diesen speziellen Link und versende ihn über WhatsApp or E-Mail an Ihre Mitglieder. 
                       Helfer können sich dort direkt eintragen! Es ist Keine Anmeldung nötig. Helfer können sich nur in von dir angelegte Schichten eintragen 
                     </p>
                   </div>
                   
-                  <div className="flex shrink-0 flex-wrap gap-2">
+                  <div className="grid w-full grid-cols-[1fr_auto] gap-2 sm:flex sm:w-auto sm:shrink-0 [&>button]:justify-center [&>button:first-child]:col-span-2">
                     <button
                       onClick={() => copyLink("helfer")}
-                      className="bg-blue-600 hover:bg-blue-750 text-white font-bold text-xs px-4 py-2 rounded-lg transition-colors flex items-center space-x-1.5"
+                      className="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-caption px-4 py-2 rounded-lg transition-colors flex items-center space-x-2"
                     >
                       <Copy className="w-3.5 h-3.5" />
                       <span>Link Kopieren</span>
@@ -6898,7 +6896,7 @@ export default function Page() {
                       type="button"
                       disabled={!hasActivePublicLink("helfer")}
                       onClick={() => openQrCode("helfer")}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3.5 py-2 text-xs font-bold text-blue-700 transition-colors hover:bg-blue-100 disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
+                      className="inline-flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-4 py-2 text-caption font-semibold text-blue-700 transition-colors hover:bg-blue-100 disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
                       title={hasActivePublicLink("helfer") ? "QR-Code für den Helferlink anzeigen" : "Zuerst einen aktiven Helferlink generieren"}
                     >
                       <QrCode className="h-4 w-4" />
@@ -6907,7 +6905,7 @@ export default function Page() {
                     
                     <button
                       onClick={() => window.open(getShareableLink("helfer"), "_blank")}
-                      className="bg-white border border-slate-200 hover:bg-slate-50 text-slate-650 font-bold text-xs px-3.5 py-2 rounded-lg transition-colors flex items-center"
+                      className="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-caption px-4 py-2 rounded-lg transition-colors flex items-center"
                       title="Link in neuem Tab öffnen"
                     >
                       <ExternalLink className="w-4 h-4" />
@@ -6919,9 +6917,9 @@ export default function Page() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                   
                   {/* Shifts status and list */}
-                  <div className="min-w-0 lg:col-span-12 bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-100 flex-wrap">
-                      <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center space-x-2">
+                  <div className="min-w-0 lg:col-span-12 bg-white rounded-xl border border-slate-200 p-6 space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-100 flex-wrap">
+                      <h3 className="text-headline font-semibold text-slate-900 flex items-center space-x-2">
                         <Users className="w-4.5 h-4.5 text-blue-600" />
                         <span>Ausgeschriebene Schichten & Besetzung</span>
                       </h3>
@@ -6929,7 +6927,7 @@ export default function Page() {
                       <button
                         onClick={exportShiftsToPDF}
                         type="button"
-                        className="inline-flex items-center space-x-1.5 border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 font-bold text-[11px] px-3 py-1.5 rounded-lg shadow-xs transition-all"
+                        className="inline-flex items-center space-x-2 border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 font-semibold text-caption px-4 py-2 rounded-lg transition-all"
                         title="Schichtplanung als druckbereite PDF herunterladen"
                       >
                         <FileDown className="w-3.5 h-3.5 text-slate-500" />
@@ -6941,10 +6939,10 @@ export default function Page() {
                       <div className="flex flex-wrap gap-2">
                         <button
                           onClick={() => setShiftDayFilter("Alle")}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                          className={`px-4 py-2 rounded-lg text-caption font-semibold transition-colors ${
                             shiftDayFilter === "Alle" 
                               ? "bg-blue-600 text-white" 
-                              : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                              : "fp-glass border border-slate-200 text-slate-600 hover:bg-slate-200"
                           }`}
                         >
                           Alle Tage
@@ -6953,10 +6951,10 @@ export default function Page() {
                           <button
                             key={dayName}
                             onClick={() => setShiftDayFilter(dayName)}
-                            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                            className={`px-4 py-2 rounded-lg text-caption font-semibold transition-colors ${
                               shiftDayFilter === dayName 
                                 ? "bg-slate-800 text-white" 
-                                : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                                : "fp-glass border border-slate-200 text-slate-600 hover:bg-slate-200"
                             }`}
                           >
                             {dayName}
@@ -6973,8 +6971,8 @@ export default function Page() {
                             return acc;
                           }, {} as Record<string, Shift[]>)
                       ).map(([day, dayShifts]) => (
-                        <div key={day} className="space-y-3">
-                          <h4 className="font-bold text-slate-800 text-sm border-b border-slate-200 pb-1.5 flex items-center space-x-2">
+                        <div key={day} className="space-y-2">
+                          <h4 className="font-semibold text-slate-800 text-body border-b border-slate-200 pb-2 flex items-center space-x-2">
                             <Calendar className="w-5 h-5 text-slate-400" />
                             <span>{day}</span>
                           </h4>
@@ -6985,13 +6983,13 @@ export default function Page() {
                               const progressPercent = Math.min(100, Math.round((filled / s.needed) * 100));
 
                               return (
-                                <div key={s.id} className="p-4 bg-slate-50/50 border border-slate-200 rounded-lg space-y-3">
-                                  <div className="flex justify-between items-start gap-3 text-[10px] text-slate-400 font-bold uppercase tracking-wider">
-                                    <span className="text-blue-600 flex items-center space-x-1">
+                                <div key={s.id} className="p-4 bg-slate-50/50 border border-slate-200 rounded-lg space-y-2">
+                                  <div className="flex justify-between items-start gap-2 text-caption text-slate-400 font-semibold">
+                                    <span className="text-blue-600 flex items-center space-x-2">
                                       <Clock className="w-3 h-3" />
                                       <span>{getShiftDisplayTime(s)}</span>
                                     </span>
-                                    <div className="flex shrink-0 items-center gap-1">
+                                    <div className="flex shrink-0 items-center gap-2">
                                       <button
                                         type="button"
                                         onClick={() => handleEditShift(s)}
@@ -7014,21 +7012,21 @@ export default function Page() {
                                   </div>
 
                                   {!getShiftTimes(s) && (
-                                    <p className="text-[10px] font-bold text-amber-700">Zeit nachpflegen</p>
+                                    <p className="text-caption font-semibold text-amber-700">Zeit nachpflegen</p>
                                   )}
 
                                   <div>
-                                    <strong className="text-slate-800 text-xs font-bold block leading-tight">{s.role}</strong>
-                                    {s.notes && <p className="text-[11px] text-slate-500 mt-0.5">{s.notes}</p>}
+                                    <strong className="text-slate-800 text-caption font-semibold block">{s.role}</strong>
+                                    {s.notes && <p className="text-caption text-slate-500 mt-2">{s.notes}</p>}
                                   </div>
 
                                   {/* Progress bar */}
-                                  <div className="space-y-1">
-                                    <div className="flex justify-between text-[10px] font-bold text-slate-500">
+                                  <div className="space-y-2">
+                                    <div className="flex justify-between text-caption font-semibold text-slate-500">
                                       <span>Besetzung ({filled} / {s.needed})</span>
                                       <span>{progressPercent}%</span>
                                     </div>
-                                    <div className="w-full bg-slate-250 h-1.5 rounded overflow-hidden">
+                                    <div className="w-full bg-slate-300 h-1.5 rounded overflow-hidden">
                                       <div 
                                         className={`h-full transition-all ${
                                           progressPercent === 100 
@@ -7044,15 +7042,15 @@ export default function Page() {
 
                                   {/* Helpers assignation */}
                                   <div className="space-y-2 pt-2 border-t border-slate-200">
-                                    <span className="text-[10px] uppercase font-bold text-slate-400">Schichtkräfte:</span>
+                                    <span className="text-caption font-semibold text-slate-400">Schichtkräfte:</span>
                                     
-                                    <div className="flex flex-wrap gap-1">
+                                    <div className="flex flex-wrap gap-2">
                                       {s.helpers.map((name) => (
-                                        <span key={name} className="inline-flex items-center space-x-0.5 bg-white border border-slate-200 pl-2 pr-1 py-0.5 rounded text-xs font-semibold text-slate-705">
+                                        <span key={name} className="inline-flex items-center space-x-2 bg-white border border-slate-200 pl-2 pr-2 py-2 rounded text-caption font-semibold text-slate-700">
                                           <span>{name}</span>
                                           <button 
                                             onClick={() => handleRemoveHelper(s.id, name)}
-                                            className="text-slate-400 hover:text-red-500 p-0.5"
+                                            className="text-slate-400 hover:text-red-500 p-2"
                                           >
                                             <X className="w-3 h-3" />
                                           </button>
@@ -7060,7 +7058,7 @@ export default function Page() {
                                       ))}
 
                                       {spotsLeft > 0 && (
-                                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-700 border border-dashed border-amber-200 animate-pulse">
+                                        <span className="inline-flex items-center px-2 py-2 rounded text-caption font-semibold bg-amber-50 text-amber-700 border border-dashed border-amber-200">
                                           {spotsLeft} Platz frei
                                         </span>
                                       )}
@@ -7075,11 +7073,11 @@ export default function Page() {
                                               event.preventDefault();
                                               handleManualAddHelper(s.id, String(new FormData(event.currentTarget).get("helper") ?? ""));
                                             }}>
-                                              <p className="text-sm font-bold">{s.role} · {s.day} · {s.time}</p>
-                                              <label className="block text-sm">Name
-                                                <input name="helper" required pattern=".*\S.*" className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2" />
+                                              <p className="text-body font-semibold">{s.role} · {s.day} · {s.time}</p>
+                                              <label className="block text-body">Name
+                                                <input name="helper" required pattern=".*\S.*" className="mt-2 block w-full rounded-lg border border-slate-200 px-4 py-2" />
                                               </label>
-                                              <button type="submit" className="w-full rounded-lg bg-blue-600 py-2 text-sm font-bold text-white">Eintragen</button>
+                                              <button type="submit" className="w-full rounded-lg bg-blue-600 py-2 text-body font-semibold text-white">Eintragen</button>
                                             </form>
                                           </FormDialog>
                                         )}
@@ -7098,23 +7096,23 @@ export default function Page() {
                   {showShiftForm && (
                     <FormDialog title={editingShiftId ? "Schicht bearbeiten" : "Schicht anlegen"} error={formError} onClose={handleCancelShiftForm}>
                       {!festInfo.daysConfig.length ? (
-                        <div className="space-y-4 text-sm">
+                        <div className="space-y-4 text-body">
                           <p>Für eine Schicht wird zuerst ein Festtag benötigt.</p>
                           {hasPermission("info") && (
-                            <button type="button" className="rounded-lg bg-blue-600 px-4 py-2 font-bold text-white"
+                            <button type="button" className="rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white"
                               onClick={() => { handleCancelShiftForm(); openTab("info"); }}>
                               Zum Festprogramm
                             </button>
                           )}
                         </div>
                       ) : (
-                        <form onSubmit={handleSaveShift} className="space-y-3">
+                        <form onSubmit={handleSaveShift} className="space-y-2">
                           <div>
-                            <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                            <label className="block text-caption font-semibold text-slate-500 mb-2">
                               Wochentag / Datum *
                             </label>
                             <select
-                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-705 focus:bg-white transition-all"
+                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-700 focus:bg-white transition-all"
                               value={newShiftDay}
                               onChange={(e) => setNewShiftDay(e.target.value)}
                             >
@@ -7124,43 +7122,43 @@ export default function Page() {
                             </select>
                           </div>
 
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <div>
-                              <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                              <label className="block text-caption font-semibold text-slate-500 mb-2">
                                 Beginn *
                               </label>
                               <input
                                 type="time"
                                 required
-                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-700 focus:bg-white transition-all"
+                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-700 focus:bg-white transition-all"
                                 value={newShiftStartTime}
                                 onChange={(e) => setNewShiftStartTime(e.target.value)}
                               />
                             </div>
                             <div>
-                              <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                              <label className="block text-caption font-semibold text-slate-500 mb-2">
                                 Ende *
                               </label>
                               <input
                                 type="time"
                                 required
-                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-700 focus:bg-white transition-all"
+                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-700 focus:bg-white transition-all"
                                 value={newShiftEndTime}
                                 onChange={(e) => setNewShiftEndTime(e.target.value)}
                               />
                             </div>
-                            <p className="sm:col-span-2 text-[10px] font-medium text-slate-400">
+                            <p className="sm:col-span-2 text-caption font-normal text-slate-400">
                               Liegt das Ende vor dem Beginn, endet die Schicht am Folgetag.
                             </p>
                           </div>
 
                           <div>
-                            <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                            <label className="block text-caption font-semibold text-slate-500 mb-2">
                               Rolle / Station *
                             </label>
                             <input
                               type="text"
-                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white transition-all"
+                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white transition-all"
                               placeholder="z.B. Bierzelt-Bar"
                               value={newShiftRole}
                               onChange={(e) => setNewShiftRole(e.target.value)}
@@ -7169,28 +7167,28 @@ export default function Page() {
 
                           <div className="grid grid-cols-2 gap-2">
                             <div>
-                              <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                              <label className="block text-caption font-semibold text-slate-500 mb-2">
                                 Personen *
                               </label>
                               <input
                                 type="number"
                                 min={1}
-                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-700 focus:bg-white transition-all"
+                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-700 focus:bg-white transition-all"
                                 value={newShiftNeeded}
                                 onChange={(e) => setNewShiftNeeded(Number(e.target.value))}
                               />
                             </div>
                             <div className="flex items-end">
-                              <span className="text-[10px] text-slate-400 leading-normal pb-1 font-medium">Standard sind meist 3 bis 4 Kräfte.</span>
+                              <span className="text-caption text-slate-400 pb-2 font-normal">Standard sind meist 3 bis 4 Kräfte.</span>
                             </div>
                           </div>
 
                           <div>
-                            <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                            <label className="block text-caption font-semibold text-slate-500 mb-2">
                               Schichtnotizen
                             </label>
                             <textarea
-                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white transition-all"
+                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white transition-all"
                               rows={2}
                               placeholder="z.B. Spezielle Schürzen tragen"
                               value={newShiftNotes}
@@ -7200,7 +7198,7 @@ export default function Page() {
 
                           <button
                             type="submit"
-                            className="w-full bg-blue-600 hover:bg-blue-750 text-white font-semibold py-2 px-4 rounded-lg shadow-sm transition-colors text-xs uppercase"
+                            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors text-caption"
                           >
                             {editingShiftId ? "Änderungen speichern" : "Schicht anlegen"}
                           </button>
@@ -7223,23 +7221,23 @@ export default function Page() {
                 className="space-y-6"
               >
                 {/* Gäste Generator Link */}
-                <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col sm:flex-row justify-between items-center gap-4">
-                  <div className="space-y-1 text-center sm:text-left">
-                    <h3 className="text-sm font-bold text-slate-900 flex items-center justify-center sm:justify-start space-x-1.5">
+                <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-6 flex flex-col lg:flex-row justify-between items-center gap-4">
+                  <div className="space-y-2 text-center sm:text-left">
+                    <h3 className="text-body font-semibold text-slate-900 flex items-center justify-center sm:justify-start space-x-2">
                       <Share2 className="w-4 h-4 text-emerald-600" />
                       <span>Tischreservierungslink für Fest-Gäste</span>
                     </h3>
-                    <p className="text-xs text-slate-500 max-w-xl font-medium leading-relaxed">
+                    <p className="text-caption text-slate-500 max-w-xl font-normal">
                       Veröffentliche diesen Link auf deiner Website oder teile ihn mit deinen Partnervereinen und Gästen. 
                       Reservierungsanfragen können hierüber digital vorreserviert werden und fließen direkt hier in deine Prüfungsliste! Privatpersonen können maximal einen Tisch anfragen, Vereine können mehrere Tische gleichzeitig reservieren.
 					  
                     </p>
                   </div>
                   
-                  <div className="flex shrink-0 flex-wrap gap-2">
+                  <div className="grid w-full grid-cols-[1fr_auto] gap-2 sm:flex sm:w-auto sm:shrink-0 [&>button]:justify-center [&>button:first-child]:col-span-2">
                     <button
                       onClick={() => copyLink("reservierung")}
-                      className="bg-emerald-600 hover:bg-emerald-750 text-white font-bold text-xs px-4 py-2 rounded-lg transition-colors flex items-center space-x-1.5"
+                      className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-caption px-4 py-2 rounded-lg transition-colors flex items-center space-x-2"
                     >
                       <Copy className="w-3.5 h-3.5" />
                       <span>Link Kopieren</span>
@@ -7249,7 +7247,7 @@ export default function Page() {
                       type="button"
                       disabled={!hasActivePublicLink("reservierung")}
                       onClick={() => openQrCode("reservierung")}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-700 transition-colors hover:bg-emerald-100 disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
+                      className="inline-flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-caption font-semibold text-emerald-700 transition-colors hover:bg-emerald-100 disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
                       title={hasActivePublicLink("reservierung") ? "QR-Code für den Reservierungslink anzeigen" : "Zuerst einen aktiven Reservierungslink generieren"}
                     >
                       <QrCode className="h-4 w-4" />
@@ -7258,7 +7256,7 @@ export default function Page() {
                     
                     <button
                       onClick={() => window.open(getShareableLink("reservierung"), "_blank")}
-                      className="bg-white border border-slate-200 hover:bg-slate-50 text-slate-650 font-bold text-xs px-3.5 py-2 rounded-lg transition-colors flex items-center"
+                      className="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-caption px-4 py-2 rounded-lg transition-colors flex items-center"
                       title="Link in neuem Tab öffnen"
                     >
                       <ExternalLink className="w-4 h-4" />
@@ -7266,50 +7264,50 @@ export default function Page() {
                   </div>
                 </div>
 
-                <details className="group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-5 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 sm:p-6">
+                <details className="group overflow-hidden rounded-xl border border-slate-200 bg-white">
+                  <summary className="flex cursor-pointer list-none flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 sm:p-6">
                     <div className="min-w-0">
-                      <h3 className="text-sm font-bold text-slate-900">Angaben für Vereinsreservierungen</h3>
-                      <p className="mt-1 text-xs font-medium text-slate-500">
+                      <h3 className="text-body font-semibold text-slate-900">Angaben für Vereinsreservierungen</h3>
+                      <p className="mt-2 text-caption font-normal text-slate-500">
                         Lege fest, welche zusätzlichen Angaben Vereine bei einer Reservierung machen sollen.
                       </p>
                     </div>
-                    <div className="flex shrink-0 flex-col items-end gap-2 sm:flex-row sm:items-center">
-                      <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold text-slate-600">
+                    <div className="flex shrink-0 flex-wrap justify-between gap-2 items-center">
+                      <span className="rounded-full bg-slate-100 px-2 py-2 text-caption font-semibold text-slate-600">
                         {reservationFields.length}/20 Felder
                       </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-[10px] font-bold text-blue-700 transition-colors group-hover:bg-blue-100">
+                      <span className="inline-flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-2 py-2 text-caption font-semibold text-blue-700 transition-colors group-hover:bg-blue-100">
                         <span className="group-open:hidden">Ausklappen</span>
                         <span className="hidden group-open:inline">Einklappen</span>
                         <ChevronRight className="h-3.5 w-3.5 transition-transform group-open:rotate-90" />
                       </span>
                     </div>
                   </summary>
-                  <div className="border-t border-slate-100 p-5 sm:p-6 space-y-5">
+                  <div className="border-t border-slate-100 p-6 space-y-6">
                     <div className="flex justify-end">
                       <AddButton onClick={() => setExtraForm("field")}>Feld anlegen</AddButton>
                     </div>
                     {extraForm === "field" && (
                       <FormDialog title={editingReservationFieldId ? "Feld bearbeiten" : "Feld anlegen"} error={formError} busy={userAdminLoading} onClose={() => { resetReservationFieldForm(); setExtraForm(null); }}>
-                        <form onSubmit={handleSaveReservationField} className="rounded-lg border border-slate-200 bg-slate-50 p-4 space-y-3">
-                          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                            <label className="space-y-1">
-                              <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Bezeichnung *</span>
+                        <form onSubmit={handleSaveReservationField} className="rounded-lg border border-slate-200 bg-slate-50 p-4 space-y-2">
+                          <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
+                            <label className="space-y-2">
+                              <span className="block text-caption font-semibold text-slate-500">Bezeichnung *</span>
                               <input
                                 type="text"
                                 maxLength={100}
                                 value={newReservationFieldLabel}
                                 onChange={(event) => setNewReservationFieldLabel(event.target.value)}
                                 placeholder="z.B. Anzahl Weißwürste"
-                                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                                className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption text-slate-700 focus:outline-none focus:ring-1 focus:ring-emerald-600"
                               />
                             </label>
-                            <label className="space-y-1">
-                              <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Feldart *</span>
+                            <label className="space-y-2">
+                              <span className="block text-caption font-semibold text-slate-500">Feldart *</span>
                               <select
                                 value={newReservationFieldType}
                                 onChange={(event) => setNewReservationFieldType(event.target.value as ReservationFieldType)}
-                                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                                className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption text-slate-700 focus:outline-none focus:ring-1 focus:ring-emerald-600"
                               >
                                 <option value="number">Anzahl</option>
                                 <option value="boolean">Ja / Nein</option>
@@ -7317,19 +7315,19 @@ export default function Page() {
                               </select>
                             </label>
                           </div>
-                          <label className="space-y-1 block">
-                            <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Hilfetext</span>
+                          <label className="space-y-2 block">
+                            <span className="block text-caption font-semibold text-slate-500">Hilfetext</span>
                             <input
                               type="text"
                               maxLength={200}
                               value={newReservationFieldHelpText}
                               onChange={(event) => setNewReservationFieldHelpText(event.target.value)}
                               placeholder="Optionale Erklärung oder Beispielangabe"
-                              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                              className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption text-slate-700 focus:outline-none focus:ring-1 focus:ring-emerald-600"
                             />
                           </label>
-                          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                            <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700">
+                          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                            <label className="inline-flex items-center gap-2 text-caption font-semibold text-slate-700">
                               <input
                                 type="checkbox"
                                 checked={newReservationFieldRequired}
@@ -7340,7 +7338,7 @@ export default function Page() {
                             </label>
                             <button
                               type="submit"
-                              className="w-full rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 sm:w-auto"
+                              className="w-full rounded-lg bg-emerald-600 px-4 py-2 text-caption font-semibold text-white hover:bg-emerald-700 sm:w-auto"
                             >
                               {editingReservationFieldId ? "Änderungen speichern" : "Feld anlegen"}
                             </button>
@@ -7351,18 +7349,18 @@ export default function Page() {
 
                     <div className="space-y-2">
                       {reservationFields.map((field, index) => (
-                        <div key={field.id} className="flex flex-col gap-3 rounded-lg border border-slate-200 p-3 sm:flex-row sm:items-center sm:justify-between">
+                        <div key={field.id} className="flex flex-col gap-2 rounded-lg border border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between">
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="text-xs font-bold text-slate-800">{field.label}</span>
-                              <span className="rounded bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">
+                              <span className="text-caption font-semibold text-slate-800">{field.label}</span>
+                              <span className="rounded bg-slate-100 px-2 py-2 text-caption font-semibold text-slate-600">
                                 {field.fieldType === "number" ? "Anzahl" : field.fieldType === "boolean" ? "Ja / Nein" : "Freitext"}
                               </span>
-                              {field.required && <span className="text-[10px] font-bold text-rose-600">Pflichtfeld</span>}
+                              {field.required && <span className="text-caption font-semibold text-rose-600">Pflichtfeld</span>}
                             </div>
-                            {field.helpText && <p className="mt-1 text-[11px] text-slate-500">{field.helpText}</p>}
+                            {field.helpText && <p className="mt-2 text-caption text-slate-500">{field.helpText}</p>}
                           </div>
-                          <div className="flex items-center gap-1 sm:shrink-0">
+                          <div className="flex items-center gap-2 sm:shrink-0">
                             <button type="button" disabled={index === 0} onClick={() => moveReservationField(field.id, -1)} title="Nach oben" className="rounded p-2 text-slate-500 hover:bg-slate-100 disabled:opacity-30">
                               <ArrowUp className="h-4 w-4" />
                             </button>
@@ -7379,7 +7377,7 @@ export default function Page() {
                         </div>
                       ))}
                       {reservationFields.length === 0 && (
-                        <div className="rounded-lg border border-dashed border-slate-200 p-6 text-center text-xs font-medium text-slate-500">
+                        <div className="rounded-lg border border-dashed border-slate-200 p-6 text-center text-caption font-normal text-slate-500">
                           Noch keine individuellen Angaben konfiguriert.
                         </div>
                       )}
@@ -7394,15 +7392,15 @@ export default function Page() {
                   <div className="min-w-0 lg:col-span-12 space-y-4">
 
                     {/* Active reservations list */}
-                    <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
-                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-100 flex-wrap">
-                        <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Digital eingegangene Reservierungen</h3>
+                    <div className="bg-white rounded-xl border border-slate-200 p-6 space-y-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-100 flex-wrap">
+                        <h3 className="text-headline font-semibold text-slate-900">Digital eingegangene Reservierungen</h3>
                         
                         <div className="flex flex-wrap gap-2">
                           <button
                             onClick={exportReservationsToXlsx}
                             type="button"
-                            className="inline-flex items-center space-x-1.5 border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 font-bold text-[11px] px-3 py-1.5 rounded-lg shadow-xs transition-colors"
+                            className="inline-flex items-center space-x-2 border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 font-semibold text-caption px-4 py-2 rounded-lg transition-colors"
                             title="Reservierungstabelle als Excel-Datei herunterladen"
                           >
                             <FileDown className="w-3.5 h-3.5 text-slate-500" />
@@ -7411,7 +7409,7 @@ export default function Page() {
                           <button
                             onClick={exportReservationsToPDF}
                             type="button"
-                            className="inline-flex items-center space-x-1.5 border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 font-bold text-[11px] px-3 py-1.5 rounded-lg shadow-xs transition-colors"
+                            className="inline-flex items-center space-x-2 border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 font-semibold text-caption px-4 py-2 rounded-lg transition-colors"
                             title="Gesamte Reservierungstabelle als druckbereite PDF herunterladen"
                           >
                             <FileDown className="w-3.5 h-3.5 text-slate-500" />
@@ -7420,56 +7418,56 @@ export default function Page() {
                         </div>
                       </div>
                       
-                      <div className="space-y-3">
+                      <div className="space-y-2">
                         {reservations.map((r) => (
                           <div key={r.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-4 border border-slate-200 rounded-lg bg-slate-50/50 gap-4 relative group">
                             
                             <button
                               onClick={() => handleDeleteReservation(r.id)}
-                              className="absolute top-2 right-2 text-slate-400 hover:text-red-500 opacity-0 group-hover:opacity-100 p-0.5"
+                              className="absolute top-2 right-2 text-slate-400 hover:text-red-500 opacity-0 group-hover:opacity-100 p-2"
                             >
                               <X className="w-4 h-4" />
                             </button>
 
-                            <div className="space-y-1">
-                              <div className="flex items-center space-x-2 flex-wrap gap-y-1">
-                                <span className="text-xs bg-slate-50 text-slate-700 font-bold px-2 py-0.5 rounded border border-slate-200">
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2 flex-wrap gap-y-2">
+                                <span className="text-caption bg-slate-50 text-slate-700 font-semibold px-2 py-2 rounded border border-slate-200">
                                   {getReservationTableLabel(r)}
                                 </span>
-                                <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
+                                <span className={`text-caption font-semibold px-2 py-2 rounded ${
                                   r.status === "Bestätigt"
                                     ? "bg-emerald-50 text-emerald-800"
                                     : r.status === "Ausstehend"
-                                    ? "bg-amber-50 text-amber-800 animate-pulse"
+                                    ? "bg-amber-50 text-amber-800"
                                     : "bg-red-50 text-red-800"
                                 }`}>
                                   {r.status}
                                 </span>
-                                <span className="text-xs text-slate-400">
+                                <span className="text-caption text-slate-400">
                                   · {r.date} um {r.time}
                                 </span>
                               </div>
 
-                              <strong className="text-slate-800 text-xs font-bold block">{getReservationDisplayName(r)}</strong>
+                              <strong className="text-slate-800 text-caption font-semibold block">{getReservationDisplayName(r)}</strong>
                               {r.guestType === "club" && (
-                                <span className="text-xs text-slate-500 font-medium block">
+                                <span className="text-caption text-slate-500 font-normal block">
                                   Ansprechpartner: {[r.firstName, r.lastName].filter(Boolean).join(" ").trim() || r.name || "-"}
                                 </span>
                               )}
-                              <span className="text-xs text-slate-500 font-medium block">
+                              <span className="text-caption text-slate-500 font-normal block">
                                 E-Mail: {r.email || "-"} · Tel.: {r.phone || "-"} · {Math.max(1, r.tableCount ?? getReservationTableIds(r).length)} Tisch(e)
                               </span>
                               {(r.clubReservationAnswers ?? []).length > 0 && (
-                                <div className="flex flex-wrap gap-1.5 pt-1">
+                                <div className="flex flex-wrap gap-2 pt-2">
                                   {(r.clubReservationAnswers ?? []).map((answer) => (
-                                    <span key={`${answer.fieldId}-${answer.label}`} className="rounded-lg border border-blue-100 bg-blue-50 px-2 py-1 text-xs font-medium text-blue-800">
+                                    <span key={`${answer.fieldId}-${answer.label}`} className="rounded-lg border border-blue-100 bg-blue-50 px-2 py-2 text-caption font-normal text-blue-800">
                                       <strong>{answer.label}:</strong> {formatReservationAnswerValue(answer)}
                                     </span>
                                   ))}
                                 </div>
                               )}
                               {r.clubReservationNotes && (
-                                <span className="text-xs text-slate-600 font-medium block rounded-lg border border-emerald-100 bg-emerald-50 px-2 py-1">
+                                <span className="text-caption text-slate-600 font-normal block rounded-lg border border-emerald-100 bg-emerald-50 px-2 py-2">
                                   Weitere Bemerkungen: {r.clubReservationNotes}
                                 </span>
                               )}
@@ -7477,16 +7475,16 @@ export default function Page() {
 
                             {/* Actions */}
                             {r.status === "Ausstehend" && (
-                              <div className="flex items-center space-x-1.5 shrink-0">
+                              <div className="flex items-center space-x-2 shrink-0">
                                 <button
                                   onClick={() => handleUpdateReservationStatus(r.id, "Bestätigt")}
-                                  className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-1.5 px-3 rounded-lg text-xs transition-colors"
+                                  className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 px-4 rounded-lg text-caption transition-colors"
                                 >
                                   Akzeptieren
                                 </button>
                                 <button
                                   onClick={() => handleUpdateReservationStatus(r.id, "Storniert")}
-                                  className="bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold py-1.5 px-3 rounded-lg text-xs transition-colors"
+                                  className="bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold py-2 px-4 rounded-lg text-caption transition-colors"
                                 >
                                   Ablehnen
                                 </button>
@@ -7496,7 +7494,7 @@ export default function Page() {
                             {r.status === "Bestätigt" && (
                               <div className="flex flex-col items-stretch gap-2 shrink-0 sm:items-end">
                                 {sentReservationMailIds.includes(r.id) && (
-                                  <span className="rounded-full border border-emerald-100 bg-emerald-50 px-2 py-0.5 text-center text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+                                  <span className="rounded-full border border-emerald-100 bg-emerald-50 px-2 py-2 text-center text-caption font-semibold text-emerald-700">
                                     Mail gesendet
                                   </span>
                                 )}
@@ -7505,7 +7503,7 @@ export default function Page() {
                                   disabled={!mailSettingsConfigured || sendingReservationMailId === r.id}
                                   onClick={() => handleSendReservationConfirmation(r)}
                                   title={mailSettingsConfigured ? "Reservierungsbestätigung per E-Mail senden" : "Mailsettings zuerst in den Einstellungen einrichten"}
-                                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-white px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-emerald-700 transition-colors hover:bg-emerald-50 disabled:bg-slate-100 disabled:text-slate-400"
+                                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-emerald-200 bg-white px-4 py-2 text-caption font-semibold text-emerald-700 transition-colors hover:bg-emerald-50 disabled:bg-slate-100 disabled:text-slate-400"
                                 >
                                   <Send className="h-3.5 w-3.5" />
                                   {sendingReservationMailId === r.id ? "Sende..." : "Bestätigung senden"}
@@ -7519,9 +7517,9 @@ export default function Page() {
                     </div>
                     
                     {/* Visual Floor Plan */}
-                    <div className="min-w-0 bg-white rounded-xl border border-slate-200 p-4 sm:p-6 shadow-sm">
+                    <div className="min-w-0 bg-white rounded-xl border border-slate-200 p-4 sm:p-6">
                       <div className="space-y-4 mb-4">
-                        <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center space-x-1.5">
+                        <h4 className="text-caption font-semibold text-slate-400 flex items-center space-x-2">
                           <Armchair className="w-4.5 h-4.5 text-emerald-600" />
                           <span>Einstellungen für Reservierung und Tischplan im Festzelt</span>
                         </h4>
@@ -7536,9 +7534,9 @@ export default function Page() {
                                 setAdminResDayId(day.id);
                                 setAdminResTime(getReservationOptionsForDay(day.name)[0] || "");
                               }}
-                              className={`min-h-10 shrink-0 whitespace-nowrap px-3 py-2 text-xs font-bold rounded-md transition-colors ${
+                              className={`min-h-10 max-w-[calc(100cqw-1rem)] shrink-0 text-balance px-2 py-2 text-caption font-semibold rounded-lg transition-colors ${
                                 adminResDayId === day.id 
-                                  ? "bg-white text-emerald-700 shadow-sm border border-slate-200" 
+                                  ? "bg-white text-emerald-700 border border-slate-200"
                                   : "text-slate-500 hover:text-slate-700"
                               }`}
                             >
@@ -7564,9 +7562,9 @@ export default function Page() {
                         return (
                           <div className="space-y-4">
                             {/* Admin Controls for the Day */}
-                            <div className="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs space-y-3">
-                              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-                                <label className="flex items-center space-x-2 font-medium text-slate-700">
+                            <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 text-caption space-y-2">
+                              <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                                <label className="flex items-center space-x-2 font-normal text-slate-700">
                                   <input
                                     type="checkbox"
                                     className="rounded text-emerald-600 focus:ring-emerald-500"
@@ -7579,10 +7577,10 @@ export default function Page() {
                                 </label>
 
                                 <div className="flex items-center space-x-2">
-                                  <span className="font-medium text-slate-500">Tische gesamt:</span>
+                                  <span className="font-normal text-slate-500">Tische gesamt:</span>
                                   <input
                                     type="number"
-                                    className="w-16 px-2 py-1 bg-white border border-slate-300 rounded focus:outline-none focus:border-emerald-500"
+                                    className="w-16 px-2 py-2 bg-white border border-slate-300 rounded focus:outline-none focus:border-emerald-500"
                                     value={currentDay.tableCount}
                                     onChange={(e) => {
                                       const val = parseInt(e.target.value) || 16;
@@ -7592,9 +7590,9 @@ export default function Page() {
                                 </div>
 
                                 <div className="flex items-center space-x-2">
-                                  <span className="font-medium text-slate-500">Reihen (Spalten):</span>
+                                  <span className="font-normal text-slate-500">Reihen (Spalten):</span>
                                   <select
-                                    className="px-2 py-1 bg-white border border-slate-300 rounded focus:outline-none focus:border-emerald-500"
+                                    className="px-2 py-2 bg-white border border-slate-300 rounded focus:outline-none focus:border-emerald-500"
                                     value={currentDay.gridCols}
                                     onChange={(e) => {
                                       updateFestDay(adminResDayId, { gridCols: parseInt(e.target.value) || 4 });
@@ -7609,11 +7607,11 @@ export default function Page() {
                                 </div>
                               </div>
 
-                              <div className="border-t border-slate-200 pt-3">
+                              <div className="border-t border-slate-200 pt-4">
                                 {selectedProgram ? (
-                                  <div className="flex flex-wrap items-center justify-between gap-3">
-                                    <div className="space-y-1">
-                                      <label className="flex items-center space-x-2 font-medium text-slate-700">
+                                  <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <div className="space-y-2">
+                                      <label className="flex items-center space-x-2 font-normal text-slate-700">
                                         <input
                                           type="checkbox"
                                           className="rounded text-emerald-600 focus:ring-emerald-500"
@@ -7622,18 +7620,18 @@ export default function Page() {
                                         />
                                         <span>Zeltplan nutzen</span>
                                       </label>
-                                      <p className="pl-5 text-[10px] font-medium text-slate-500">
+                                      <p className="pl-6 text-caption font-normal text-slate-500">
                                         Für: {selectedProgram.title} ({selectedProgram.time.split(" - ")[1] || selectedProgram.time})
                                       </p>
                                     </div>
                                     {selectedProgram.reservationUsesTentPlan !== true && (
                                       <label className="flex items-center space-x-2">
-                                        <span className="font-medium text-slate-500">Max. Tische für Programmpunkt:</span>
+                                        <span className="font-normal text-slate-500">Max. Tische für Programmpunkt:</span>
                                         <input
                                           type="number"
                                           min={1}
                                           max={500}
-                                          className="w-20 rounded border border-slate-300 bg-white px-2 py-1 text-xs font-semibold text-slate-800 focus:border-emerald-500 focus:outline-none"
+                                          className="w-20 rounded border border-slate-300 bg-white px-2 py-2 text-caption font-semibold text-slate-800 focus:border-emerald-500 focus:outline-none"
                                           value={selectedProgram.reservationTableLimit ?? currentDay.tableCount}
                                           onChange={(e) => updateProgramReservationSettings(selectedProgram.id, { reservationTableLimit: Math.max(1, Number(e.target.value) || 1) })}
                                         />
@@ -7641,19 +7639,19 @@ export default function Page() {
                                     )}
                                   </div>
                                 ) : (
-                                  <p className="text-[10px] font-medium text-slate-500">
+                                  <p className="text-caption font-normal text-slate-500">
                                     Zeltplan nutzen kann aktiviert werden, sobald für diesen Tag ein Programmpunkt angelegt ist.
                                   </p>
                                 )}
                               </div>
                             </div>
 
-                            <div className="bg-white border border-slate-200 rounded-lg p-3 text-xs space-y-2">
-                              <label className="block font-bold text-slate-500 uppercase tracking-widest">
+                            <div className="bg-white border border-slate-200 rounded-lg p-4 text-caption space-y-2">
+                              <label className="block font-semibold text-slate-500">
                                 Belegung anzeigen für Programmpunkt
                               </label>
                               <select
-                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:outline-none focus:ring-1 focus:ring-emerald-600"
                                 value={selectedAdminTime}
                                 onChange={(e) => setAdminResTime(e.target.value)}
                               >
@@ -7661,49 +7659,49 @@ export default function Page() {
                                   <option key={time} value={time}>{time}</option>
                                 ))}
                               </select>
-                              <p className="text-[10px] text-slate-400 leading-normal">
+                              <p className="text-caption text-slate-400">
                                 {selectedProgramUsesTentPlan
                                   ? "Der interaktive Zeltplan ist für diesen Programmpunkt aktiv."
                                   : `${selectedProgramReservedTables}/${selectedProgramTableLimit} Tisch(en) sind für diesen Programmpunkt reserviert.`}
                               </p>
                             </div>
 
-                            <div className="bg-blue-50/70 border border-blue-100 rounded-lg p-3 text-xs">
+                            <div className="bg-blue-50/70 border border-blue-100 rounded-lg p-4 text-caption">
                               <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                                <h5 className="font-bold text-blue-800 uppercase tracking-widest text-[10px]">Programm für {currentDay.name}</h5>
-                                <span className="text-[10px] font-bold text-blue-600">{dayProgram.length} Programmpunkt(e)</span>
+                                <h5 className="font-semibold text-blue-800 text-caption">Programm für {currentDay.name}</h5>
+                                <span className="text-caption font-semibold text-blue-600">{dayProgram.length} Programmpunkt(e)</span>
                               </div>
                               {dayProgram.length > 0 ? (
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                   {dayProgram.map((item) => (
-                                    <div key={item.id} className="bg-white/80 border border-blue-100 rounded-md px-3 py-2 space-y-2">
-                                      <div className="flex items-center justify-between gap-3">
-                                        <span className="font-bold text-slate-800 truncate">{item.title}</span>
-                                        <span className="text-blue-700 font-bold shrink-0">{item.time.split(" - ")[1]}</span>
+                                    <div key={item.id} className="bg-white/80 border border-blue-100 rounded-md px-4 py-2 space-y-2">
+                                      <div className="flex items-center justify-between gap-2">
+                                        <span className="font-semibold text-slate-800 truncate">{item.title}</span>
+                                        <span className="text-blue-700 font-semibold shrink-0">{item.time.split(" - ")[1]}</span>
                                       </div>
-                                      {item.location && <p className="text-[10px] text-slate-500 mt-1 truncate">{item.location}</p>}
+                                      {item.location && <p className="text-caption text-slate-500 mt-2 truncate">{item.location}</p>}
                                     </div>
                                   ))}
                                 </div>
                               ) : (
-                                <p className="text-slate-500 leading-normal">Noch kein Programmpunkt für diesen Festtag angelegt.</p>
+                                <p className="text-slate-500">Noch kein Programmpunkt für diesen Festtag angelegt.</p>
                               )}
                             </div>
 
-                            <div className="bg-white border border-slate-200 rounded-lg p-3 text-xs space-y-2">
-                              <label className="block font-bold text-slate-500 uppercase tracking-widest">
+                            <div className="bg-white border border-slate-200 rounded-lg p-4 text-caption space-y-2">
+                              <label className="block font-semibold text-slate-500">
                                 Reservierungszeiten für {currentDay.name}
                               </label>
-                              <p className="text-[10px] text-slate-500 leading-normal">
+                              <p className="text-caption text-slate-500">
                                 Gäste können zu den Startzeiten der Programmpunkte reservieren. Neue Zeiten legst du im Festprogramm über Programmpunkte an. Reservierungen schließen automatisch 2 Stunden vor Start.
                               </p>
                             </div>
 
                             {selectedProgramUsesTentPlan ? (
                               <div className="min-w-0">
-                                <div className="overflow-x-auto pb-3 sm:pb-0 overscroll-x-contain">
+                                <div className="overflow-x-auto pb-4 sm:pb-0 overscroll-x-contain">
                                   <div
-                                    className="grid gap-2 bg-slate-50/50 p-3 rounded-lg border border-slate-200 text-center text-[10px] font-bold"
+                                    className="grid gap-2 bg-slate-50/50 p-4 rounded-lg border border-slate-200 text-center text-caption font-semibold"
                                     style={{
                                       gridTemplateColumns: `repeat(${currentDay.gridCols}, minmax(4.5rem, 1fr))`,
                                       minWidth: `${currentDay.gridCols * 5.1}rem`,
@@ -7724,11 +7722,11 @@ export default function Page() {
                                       return (
                                         <div
                                           key={tableNo}
-                                          className={`p-1.5 rounded border flex flex-col justify-between h-14 transition-all ${tileStyle}`}
+                                          className={`p-2 rounded border flex flex-col justify-between h-14 transition-all ${tileStyle}`}
                                           title={nameLabel ? `Reserviert für: ${nameLabel}` : "Tisch ist frei"}
                                         >
                                           <span>T {tableNo}</span>
-                                          <span className={`text-[8px] truncate leading-none block ${isConfirmed ? 'font-normal text-slate-400' : 'text-slate-400'}`}>
+                                          <span className={`text-caption truncate block ${isConfirmed ? 'font-normal text-slate-400' : 'text-slate-400'}`}>
                                             {isConfirmed ? 'Ja' : isPending ? 'Offen' : 'Frei'}
                                           </span>
                                         </div>
@@ -7736,18 +7734,18 @@ export default function Page() {
                                     })}
                                   </div>
                                 </div>
-                                <div className="mt-2 flex items-center justify-between gap-3 px-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 sm:hidden">
+                                <div className="mt-2 flex items-center justify-between gap-2 px-4 text-caption font-semibold text-slate-400 sm:hidden">
                                   <span>{currentDay.gridCols} Spalten im Zeltplan</span>
-                                  <span className="inline-flex items-center gap-1">
+                                  <span className="inline-flex items-center gap-2">
                                     <span>Nach rechts wischen</span>
                                     <ChevronRight className="h-3.5 w-3.5" />
                                   </span>
                                 </div>
                               </div>
                             ) : (
-                              <div className="rounded-lg border border-emerald-100 bg-emerald-50/70 p-5 text-center">
-                                <p className="text-sm font-bold text-emerald-900">Kontingentbuchung ohne Zeltplan</p>
-                                <p className="text-xs text-emerald-700 mt-1">
+                              <div className="rounded-lg border border-emerald-100 bg-emerald-50/70 p-6 text-center">
+                                <p className="text-body font-semibold text-emerald-900">Kontingentbuchung ohne Zeltplan</p>
+                                <p className="text-caption text-emerald-700 mt-2">
                                   {Math.max(0, selectedProgramTableLimit - selectedProgramReservedTables)} von {selectedProgramTableLimit} Tisch(en) sind noch frei.
                                 </p>
                               </div>
@@ -7761,13 +7759,13 @@ export default function Page() {
 
                   {showResForm && (
                     <FormDialog title="Reservierung anlegen" error={formError} onClose={() => setShowResForm(false)}>
-                        <form onSubmit={handleAddReservation} className="space-y-3">
+                        <form onSubmit={handleAddReservation} className="space-y-2">
                           <div>
-                            <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                            <label className="block text-caption font-semibold text-slate-500 mb-2">
                               Datum *
                             </label>
                             <select
-                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-705 focus:bg-white transition-all"
+                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 focus:bg-white transition-all"
                               value={newResDate}
                               onChange={(e) => {
                                 setNewResDate(e.target.value);
@@ -7783,11 +7781,11 @@ export default function Page() {
                           </div>
                           
                           <div>
-                            <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                            <label className="block text-caption font-semibold text-slate-500 mb-2">
                               Reservierung als *
                             </label>
                             <select
-                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-705 focus:bg-white transition-all"
+                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 focus:bg-white transition-all"
                               value={newResGuestType}
                               onChange={(e) => {
                                 const value = e.target.value as 'private' | 'club';
@@ -7802,11 +7800,11 @@ export default function Page() {
 
                           {getReservationUsesTentPlan(newResDate, newResTime) && newResGuestType === "private" ? (
                             <div>
-                              <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                              <label className="block text-caption font-semibold text-slate-500 mb-2">
                                 Tisch-Nummer *
                               </label>
                               <select
-                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-705 focus:bg-white transition-all"
+                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 focus:bg-white transition-all"
                                 value={newResTableId}
                                 onChange={(e) => setNewResTableId(Number(e.target.value))}
                               >
@@ -7817,14 +7815,14 @@ export default function Page() {
                             </div>
                           ) : (
                             <div>
-                              <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                              <label className="block text-caption font-semibold text-slate-500 mb-2">
                                 Anzahl Tische *
                               </label>
                               <input
                                 type="number"
                                 min={1}
                                 max={Math.max(1, getReservationTableLimit(newResDate, newResTime) - getReservedTableCountForSlot(newResDate, newResTime))}
-                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 focus:bg-white transition-all"
+                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 focus:bg-white transition-all"
                                 value={newResTableCount}
                                 onChange={(e) => {
                                   const freeForSlot = Math.max(1, getReservationTableLimit(newResDate, newResTime) - getReservedTableCountForSlot(newResDate, newResTime));
@@ -7839,12 +7837,12 @@ export default function Page() {
                           {newResGuestType === "club" && (
                             <>
                               <div>
-                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                                <label className="block text-caption font-semibold text-slate-500 mb-2">
                                   Vereinsname *
                                 </label>
                                 <input
                                   type="text"
-                                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white transition-all"
+                                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white transition-all"
                                   value={newResClubName}
                                   onChange={(e) => setNewResClubName(e.target.value)}
                                 />
@@ -7852,7 +7850,7 @@ export default function Page() {
 
                               {reservationFields.map((field) => (
                                 <div key={field.id}>
-                                  <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                                  <label className="block text-caption font-semibold text-slate-500 mb-2">
                                     {field.label}{field.required ? " *" : ""}
                                   </label>
                                   {field.fieldType === "text" && (
@@ -7860,7 +7858,7 @@ export default function Page() {
                                       type="text"
                                       maxLength={500}
                                       required={field.required}
-                                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white transition-all"
+                                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white transition-all"
                                       placeholder={field.helpText}
                                       value={String(newResFieldAnswers[field.id] ?? "")}
                                       onChange={(event) => setNewResFieldAnswers((current) => ({ ...current, [field.id]: event.target.value }))}
@@ -7872,7 +7870,7 @@ export default function Page() {
                                       min={0}
                                       step={1}
                                       required={field.required}
-                                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white transition-all"
+                                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white transition-all"
                                       placeholder={field.helpText}
                                       value={String(newResFieldAnswers[field.id] ?? "")}
                                       onChange={(event) => setNewResFieldAnswers((current) => ({ ...current, [field.id]: event.target.value }))}
@@ -7881,7 +7879,7 @@ export default function Page() {
                                   {field.fieldType === "boolean" && (
                                     <select
                                       required={field.required}
-                                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 focus:bg-white transition-all"
+                                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 focus:bg-white transition-all"
                                       value={newResFieldAnswers[field.id] === undefined ? "" : newResFieldAnswers[field.id] === true ? "true" : "false"}
                                       onChange={(event) => setNewResFieldAnswers((current) => {
                                         const next = { ...current };
@@ -7896,19 +7894,19 @@ export default function Page() {
                                     </select>
                                   )}
                                   {field.helpText && field.fieldType === "boolean" && (
-                                    <p className="mt-1 text-[10px] text-slate-400">{field.helpText}</p>
+                                    <p className="mt-2 text-caption text-slate-400">{field.helpText}</p>
                                   )}
                                 </div>
                               ))}
 
                               <div>
-                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                                <label className="block text-caption font-semibold text-slate-500 mb-2">
                                   Weitere Bemerkungen
                                 </label>
                                 <textarea
                                   rows={3}
                                   maxLength={2000}
-                                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white transition-all"
+                                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white transition-all"
                                   placeholder="Optionale zusätzliche Hinweise"
                                   value={newResClubNotes}
                                   onChange={(event) => setNewResClubNotes(event.target.value)}
@@ -7919,23 +7917,23 @@ export default function Page() {
 
                           <div className="grid grid-cols-2 gap-2">
                             <div>
-                              <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                              <label className="block text-caption font-semibold text-slate-500 mb-2">
                                 Vorname *
                               </label>
                               <input
                                 type="text"
-                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white transition-all"
+                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white transition-all"
                                 value={newResFirstName}
                                 onChange={(e) => setNewResFirstName(e.target.value)}
                               />
                             </div>
                             <div>
-                              <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                              <label className="block text-caption font-semibold text-slate-500 mb-2">
                                 Name *
                               </label>
                               <input
                                 type="text"
-                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white transition-all"
+                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white transition-all"
                                 value={newResLastName}
                                 onChange={(e) => setNewResLastName(e.target.value)}
                               />
@@ -7943,12 +7941,12 @@ export default function Page() {
                           </div>
 
                           <div className="hidden">
-                            <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                            <label className="block text-caption font-semibold text-slate-500 mb-2">
                               Gruppenname / Reservierer *
                             </label>
                             <input
                               type="text"
-                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white transition-all"
+                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white transition-all"
                               placeholder="z.B. Vereinsname"
                               value={newResName}
                               onChange={(e) => setNewResName(e.target.value)}
@@ -7956,12 +7954,12 @@ export default function Page() {
                           </div>
 
                           <div>
-                            <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                            <label className="block text-caption font-semibold text-slate-500 mb-2">
                               E-Mail *
                             </label>
                             <input
                               type="email"
-                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white transition-all"
+                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white transition-all"
                               placeholder="mail@adresse.de"
                               value={newResEmail}
                               onChange={(e) => setNewResEmail(e.target.value)}
@@ -7969,12 +7967,12 @@ export default function Page() {
                           </div>
 
                           <div>
-                            <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                            <label className="block text-caption font-semibold text-slate-500 mb-2">
                               Telefonnummer *
                             </label>
                             <input
                               type="tel"
-                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white transition-all"
+                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white transition-all"
                               value={newResPhone}
                               onChange={(e) => setNewResPhone(e.target.value)}
                             />
@@ -7982,19 +7980,19 @@ export default function Page() {
 
                           <div className="grid grid-cols-2 gap-2">
                             <div>
-                              <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                              <label className="block text-caption font-semibold text-slate-500 mb-2">
                                 Umfang
                               </label>
-                              <div className="w-full bg-emerald-50 border border-emerald-100 text-emerald-800 rounded-lg px-3 py-2 text-xs font-bold leading-normal select-none">
+                              <div className="w-full bg-emerald-50 border border-emerald-100 text-emerald-800 rounded-lg px-4 py-2 text-caption font-semibold select-none">
                                 {newResGuestType === "club" ? `${newResTableCount} Tisch(e)` : "1 Tisch"}
                               </div>
                             </div>
                             <div>
-                              <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                              <label className="block text-caption font-semibold text-slate-500 mb-2">
                                 Uhrzeit
                               </label>
                               <select
-                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 focus:bg-white transition-all"
+                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-emerald-600 focus:outline-none text-slate-700 focus:bg-white transition-all"
                                 value={newResTime}
                                 onChange={(e) => setNewResTime(e.target.value)}
                                 disabled={getReservationOptionsForDay(newResDate).length === 0}
@@ -8008,7 +8006,7 @@ export default function Page() {
 
                           <button
                             type="submit"
-                            className="w-full bg-emerald-600 hover:bg-emerald-750 text-white font-semibold py-2 px-4 rounded-lg shadow-sm transition-colors text-xs uppercase"
+                            className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors text-caption"
                           >
                             Eintragen
                           </button>
@@ -8028,35 +8026,35 @@ export default function Page() {
                 exit={{ opacity: 0, y: -10 }}
                 className="space-y-6"
               >
-                <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-                  <div className="flex items-start space-x-3">
-                    <ShieldCheck className="w-5 h-5 text-blue-600 mt-0.5" />
+                <div className="bg-white rounded-xl border border-slate-200 p-6">
+                  <div className="flex items-start space-x-2">
+                    <ShieldCheck className="w-5 h-5 text-blue-600 mt-2" />
                     <div>
-                      <h2 className="text-lg font-bold text-slate-900">Einstellungen</h2>
-                      <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                      <h2 className="text-headline font-semibold text-slate-900">Einstellungen</h2>
+                      <p className="text-caption text-slate-500 mt-2">
                         Verwalte öffentliche Portale, Mailversand, Benutzer und Rollen für diesen Verein.
                       </p>
                     </div>
                   </div>
                 </div>
 
-                <details className="group rounded-xl border border-blue-100 bg-blue-50/40 shadow-sm">
-                  <summary className="flex cursor-pointer list-none flex-col gap-3 p-5 sm:flex-row sm:items-start sm:justify-between [&::-webkit-details-marker]:hidden">
-                    <div className="flex min-w-0 items-start gap-3">
-                      <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-blue-600 transition-transform group-open:rotate-90" />
+                <details className="group rounded-xl border border-blue-100 bg-blue-50/40">
+                  <summary className="flex cursor-pointer list-none flex-col gap-2 p-6 sm:flex-row sm:items-start sm:justify-between [&::-webkit-details-marker]:hidden">
+                    <div className="flex min-w-0 items-start gap-2">
+                      <ChevronRight className="mt-2 h-4 w-4 shrink-0 text-blue-600 transition-transform group-open:rotate-90" />
                       <div>
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-blue-700">Öffentliche Portale</span>
-                        <h3 className="mt-1 text-lg font-bold text-slate-900">Helfer- und Gästezugänge</h3>
-                        <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-600">
+                        <span className="text-caption font-semibold text-blue-700">Öffentliche Portale</span>
+                        <h3 className="mt-2 text-headline font-semibold text-slate-900">Helfer- und Gästezugänge</h3>
+                        <p className="mt-2 max-w-2xl text-caption text-slate-600">
                           Diese Links sind vereinsgebunden. Wenn ein Link neu generiert wird, werden alte aktive Links für dieses Portal ungültig.
                         </p>
                       </div>
                     </div>
-                    <span className="ml-7 w-fit rounded-full border border-blue-100 bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-blue-700 sm:ml-0">
+                    <span className="ml-8 w-fit rounded-full border border-blue-100 bg-white px-4 py-2 text-caption font-semibold text-blue-700 sm:ml-0">
                       {publicLinks.filter((link) => link.enabled).length} aktiv
                     </span>
                   </summary>
-                  <div className="grid grid-cols-1 gap-4 border-t border-blue-100 px-5 pb-5 pt-4 md:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-4 border-t border-blue-100 px-6 pb-6 pt-4 md:grid-cols-2">
                     {[
                       { type: "helper_signup" as const, mode: "helfer" as const, label: "Helfer-Anmeldung", hint: "Für Helfer, die sich selbst in freie Schichten eintragen." },
                       { type: "guest_reservation" as const, mode: "reservierung" as const, label: "Gäste-Reservierung", hint: "Für Gäste und Vereine, die Tischreservierungen anfragen." },
@@ -8064,20 +8062,20 @@ export default function Page() {
                       const link = publicLinks.find((entry) => entry.type === item.type && entry.enabled);
                       const url = getShareableLink(item.mode);
                       return (
-                        <div key={item.type} className={`rounded-lg border p-4 shadow-sm ${link ? "border-emerald-100 bg-white" : "border-slate-200 bg-white"}`}>
-                          <div className="flex flex-col gap-3">
-                            <div className="flex items-start justify-between gap-3">
+                        <div key={item.type} className={`rounded-lg border p-4 ${link ? "border-emerald-100 bg-white" : "border-slate-200 bg-white"}`}>
+                          <div className="flex flex-col gap-2">
+                            <div className="flex items-start justify-between gap-2">
                               <div>
-                                <p className="text-sm font-bold text-slate-900">{item.label}</p>
-                                <p className="mt-1 text-xs leading-relaxed text-slate-500">{item.hint}</p>
+                                <p className="text-body font-semibold text-slate-900">{item.label}</p>
+                                <p className="mt-2 text-caption text-slate-500">{item.hint}</p>
                               </div>
-                              <span className={`shrink-0 rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider ${link ? "bg-emerald-50 text-emerald-700 border border-emerald-100" : "bg-slate-100 text-slate-500 border border-slate-200"}`}>
+                              <span className={`shrink-0 rounded-full px-2 py-2 text-caption font-semibold ${link ? "bg-emerald-50 text-emerald-700 border border-emerald-100" : "bg-slate-100 text-slate-500 border border-slate-200"}`}>
                                 {link ? "Aktiv" : "Inaktiv"}
                               </span>
                             </div>
-                            <div className={`rounded-lg border px-3 py-2 ${link ? "border-emerald-100 bg-emerald-50/60" : "border-slate-200 bg-slate-50"}`}>
-                              <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Link</p>
-                              <p className="mt-1 break-all text-[11px] font-medium text-slate-700">
+                            <div className={`rounded-lg border px-4 py-2 ${link ? "border-emerald-100 bg-emerald-50/60" : "border-slate-200 bg-slate-50"}`}>
+                              <p className="text-caption font-semibold text-slate-400">Link</p>
+                              <p className="mt-2 break-all text-caption font-normal text-slate-700">
                                 {link ? url : "Noch kein aktiver Link vorhanden. Generiere den Link, bevor du ihn teilst."}
                               </p>
                             </div>
@@ -8086,7 +8084,7 @@ export default function Page() {
                                 type="button"
                                 disabled={!link}
                                 onClick={() => copyLink(item.mode)}
-                                className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-700 hover:bg-slate-50 disabled:bg-slate-100 disabled:text-slate-400"
+                                className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption font-semibold text-slate-700 hover:bg-slate-50 disabled:bg-slate-100 disabled:text-slate-400"
                               >
                                 Kopieren
                               </button>
@@ -8094,7 +8092,7 @@ export default function Page() {
                                 type="button"
                                 disabled={!link}
                                 onClick={() => openQrCode(item.mode)}
-                                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-blue-700 hover:bg-blue-100 disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
+                                className="inline-flex items-center justify-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-4 py-2 text-caption font-semibold text-blue-700 hover:bg-blue-100 disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
                               >
                                 <QrCode className="h-3.5 w-3.5" />
                                 QR-Code
@@ -8103,7 +8101,7 @@ export default function Page() {
                                 type="button"
                                 disabled={!link}
                                 onClick={() => window.open(url, "_blank")}
-                                className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-700 hover:bg-slate-50 disabled:bg-slate-100 disabled:text-slate-400"
+                                className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption font-semibold text-slate-700 hover:bg-slate-50 disabled:bg-slate-100 disabled:text-slate-400"
                               >
                                 Öffnen
                               </button>
@@ -8111,7 +8109,7 @@ export default function Page() {
                                 <button
                                   type="button"
                                   onClick={() => setPublicLinkEnabled(link, false)}
-                                  className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-rose-700 hover:bg-rose-100"
+                                  className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-caption font-semibold text-rose-700 hover:bg-rose-100"
                                 >
                                   Deaktivieren
                                 </button>
@@ -8120,7 +8118,7 @@ export default function Page() {
                                 type="button"
                                 disabled={userAdminLoading || !activeFestivalId}
                                 onClick={() => regeneratePublicLink(item.type)}
-                                className={`${link ? "bg-slate-900 hover:bg-slate-800" : "bg-blue-600 hover:bg-blue-700"} rounded-lg px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-white disabled:bg-slate-200 disabled:text-slate-500`}
+                                className={`${link ? "bg-slate-900 hover:bg-slate-800" : "bg-blue-600 hover:bg-blue-700"} rounded-lg px-4 py-2 text-caption font-semibold text-white disabled:bg-slate-200 disabled:text-slate-500`}
                               >
                                 {link ? "Neu generieren" : "Link generieren"}
                               </button>
@@ -8133,25 +8131,25 @@ export default function Page() {
                 </details>
 
                 {currentRoleName.toLowerCase() === "admin" && (
-                  <details className="group rounded-xl border border-slate-200 bg-white shadow-sm">
-                    <summary className="flex cursor-pointer list-none flex-col gap-3 p-6 sm:flex-row sm:items-start sm:justify-between [&::-webkit-details-marker]:hidden">
-                      <div className="flex items-start gap-3">
-                        <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-blue-600 transition-transform group-open:rotate-90" />
-                        <Bell className="mt-0.5 h-5 w-5 text-blue-600" />
+                  <details className="group rounded-xl border border-slate-200 bg-white">
+                    <summary className="flex cursor-pointer list-none flex-col gap-2 p-6 sm:flex-row sm:items-start sm:justify-between [&::-webkit-details-marker]:hidden">
+                      <div className="flex items-start gap-2">
+                        <ChevronRight className="mt-2 h-4 w-4 shrink-0 text-blue-600 transition-transform group-open:rotate-90" />
+                        <Bell className="mt-2 h-5 w-5 text-blue-600" />
                         <div>
-                          <h3 className="text-lg font-bold text-slate-900">Benachrichtigungen</h3>
-                          <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-500">
+                          <h3 className="text-headline font-semibold text-slate-900">Benachrichtigungen</h3>
+                          <p className="mt-2 max-w-2xl text-caption text-slate-500">
                             Wähle, bei welchen neuen Einträgen über die öffentlichen Vereinsportale du sofort per E-Mail informiert wirst.
                           </p>
                         </div>
                       </div>
-                      <span className="ml-7 w-fit rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-600 sm:ml-0">
+                      <span className="ml-8 w-fit rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-caption font-semibold text-slate-600 sm:ml-0">
                         {[notificationPreferences.reservationRequestsEnabled, notificationPreferences.helperSignupsEnabled].filter(Boolean).length} aktiv
                       </span>
                     </summary>
-                    <div className="space-y-3 border-t border-slate-200 px-6 pb-6 pt-5">
+                    <div className="space-y-2 border-t border-slate-200 px-6 pb-6 pt-6">
                       {!mailSettingsConfigured && (
-                        <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-800">
+                        <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-2 text-caption text-amber-800">
                           Richte zuerst den Mailversand des Vereins vollständig ein. Deine Auswahl wird gespeichert, E-Mails können aber erst danach versendet werden.
                         </div>
                       )}
@@ -8167,13 +8165,13 @@ export default function Page() {
                           description: "Informiert dich, sobald sich jemand über den öffentlichen Helferlink in eine Schicht einträgt.",
                         },
                       ].map((item) => (
-                        <label key={item.key} className="flex cursor-pointer flex-col gap-3 rounded-lg border border-slate-200 bg-slate-50/60 p-4 sm:flex-row sm:items-center sm:justify-between">
+                        <label key={item.key} className="flex cursor-pointer flex-col gap-2 rounded-lg border border-slate-200 bg-slate-50/60 p-4 sm:flex-row sm:items-center sm:justify-between">
                           <span className="min-w-0">
-                            <span className="block text-sm font-bold text-slate-900">{item.title}</span>
-                            <span className="mt-1 block text-xs leading-relaxed text-slate-500">{item.description}</span>
+                            <span className="block text-body font-semibold text-slate-900">{item.title}</span>
+                            <span className="mt-2 block text-caption text-slate-500">{item.description}</span>
                           </span>
-                          <span className="flex shrink-0 items-center gap-3">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                          <span className="flex shrink-0 items-center gap-2">
+                            <span className="text-caption font-semibold text-slate-500">
                               {notificationPreferences[item.key] ? "Aktiv" : "Inaktiv"}
                             </span>
                             <input
@@ -8186,7 +8184,7 @@ export default function Page() {
                           </span>
                         </label>
                       ))}
-                      <p className="text-[10px] font-medium text-slate-500">
+                      <p className="text-caption font-normal text-slate-500">
                         {notificationPreferencesLoading
                           ? "Benachrichtigungseinstellungen werden geladen..."
                           : `Die Benachrichtigungen werden an ${supabaseUser?.email ?? "deine hinterlegte E-Mail-Adresse"} gesendet.`}
@@ -8195,19 +8193,19 @@ export default function Page() {
                   </details>
                 )}
 
-                <details className="group rounded-xl border border-slate-200 bg-white shadow-sm">
-                  <summary className="flex cursor-pointer list-none flex-col gap-3 p-6 sm:flex-row sm:items-start sm:justify-between [&::-webkit-details-marker]:hidden">
-                    <div className="flex items-start gap-3">
-                      <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-blue-600 transition-transform group-open:rotate-90" />
-                      <Mail className="mt-0.5 h-5 w-5 text-blue-600" />
+                <details className="group rounded-xl border border-slate-200 bg-white">
+                  <summary className="flex cursor-pointer list-none flex-col gap-2 p-6 sm:flex-row sm:items-start sm:justify-between [&::-webkit-details-marker]:hidden">
+                    <div className="flex items-start gap-2">
+                      <ChevronRight className="mt-2 h-4 w-4 shrink-0 text-blue-600 transition-transform group-open:rotate-90" />
+                      <Mail className="mt-2 h-5 w-5 text-blue-600" />
                       <div>
-                        <h3 className="text-lg font-bold text-slate-900">Mailversand & Templates</h3>
-                        <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-500">
+                        <h3 className="text-headline font-semibold text-slate-900">Mailversand & Templates</h3>
+                        <p className="mt-2 max-w-2xl text-caption text-slate-500">
                           Diese SMTP-Daten gelten nur für den aktuellen Verein. Das Passwort wird verschlüsselt gespeichert und hier nicht wieder angezeigt.
                         </p>
                       </div>
                     </div>
-                    <span className={`ml-7 w-fit shrink-0 rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-wider sm:ml-0 ${
+                    <span className={`ml-8 w-fit shrink-0 rounded-full border px-4 py-2 text-caption font-semibold sm:ml-0 ${
                       mailSettingsConfigured
                         ? "border-emerald-100 bg-emerald-50 text-emerald-700"
                         : "border-amber-100 bg-amber-50 text-amber-700"
@@ -8216,72 +8214,72 @@ export default function Page() {
                     </span>
                   </summary>
 
-                  <form onSubmit={handleSaveMailSettings} className="space-y-4 border-t border-slate-200 px-6 pb-6 pt-5">
-                    <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                      <label className="block space-y-1">
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Absendername</span>
+                  <form onSubmit={handleSaveMailSettings} className="space-y-4 border-t border-slate-200 px-6 pb-6 pt-6">
+                    <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
+                      <label className="block space-y-2">
+                        <span className="text-caption font-semibold text-slate-500">Absendername</span>
                         <input
                           type="text"
                           value={mailSettings.senderName}
                           onChange={(e) => setMailSettings((current) => ({ ...current, senderName: e.target.value }))}
-                          className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                          className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                           placeholder="z.B. Festausschuss"
                         />
                       </label>
-                      <label className="block space-y-1">
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Absender-E-Mail *</span>
+                      <label className="block space-y-2">
+                        <span className="text-caption font-semibold text-slate-500">Absender-E-Mail *</span>
                         <input
                           type="email"
                           value={mailSettings.senderEmail}
                           onChange={(e) => setMailSettings((current) => ({ ...current, senderEmail: e.target.value }))}
-                          className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                          className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                           placeholder="reservierung@verein.at"
                         />
                       </label>
-                      <label className="block space-y-1">
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Antwort-an-E-Mail</span>
+                      <label className="block space-y-2">
+                        <span className="text-caption font-semibold text-slate-500">Antwort-an-E-Mail</span>
                         <input
                           type="email"
                           value={mailSettings.replyToEmail}
                           onChange={(e) => setMailSettings((current) => ({ ...current, replyToEmail: e.target.value }))}
-                          className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                          className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                           placeholder="Optional"
                         />
                       </label>
-                      <label className="block space-y-1">
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">SMTP Benutzername *</span>
+                      <label className="block space-y-2">
+                        <span className="text-caption font-semibold text-slate-500">SMTP Benutzername *</span>
                         <input
                           type="text"
                           value={mailSettings.smtpUsername}
                           onChange={(e) => setMailSettings((current) => ({ ...current, smtpUsername: e.target.value }))}
-                          className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                          className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                           placeholder="SMTP Login"
                         />
                       </label>
-                      <label className="block space-y-1">
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">SMTP Host *</span>
+                      <label className="block space-y-2">
+                        <span className="text-caption font-semibold text-slate-500">SMTP Host *</span>
                         <input
                           type="text"
                           value={mailSettings.smtpHost}
                           onChange={(e) => setMailSettings((current) => ({ ...current, smtpHost: e.target.value }))}
-                          className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                          className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                           placeholder="smtp.example.at"
                         />
                       </label>
                       <div className="grid grid-cols-2 gap-2">
-                        <label className="block space-y-1">
-                          <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">SMTP Port *</span>
+                        <label className="block space-y-2">
+                          <span className="text-caption font-semibold text-slate-500">SMTP Port *</span>
                           <input
                             type="number"
                             min={1}
                             max={65535}
                             value={mailSettings.smtpPort}
                             onChange={(e) => setMailSettings((current) => ({ ...current, smtpPort: Number(e.target.value) || 587 }))}
-                            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                            className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                           />
                         </label>
                         <label className="flex items-end">
-                          <span className="flex h-[34px] w-full items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-600">
+                          <span className="flex h-[34px] w-full items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-4 text-caption font-semibold text-slate-600">
                             <input
                               type="checkbox"
                               checked={mailSettings.smtpSecure}
@@ -8291,44 +8289,44 @@ export default function Page() {
                           </span>
                         </label>
                       </div>
-                      <label className="block space-y-1 md:col-span-2">
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">SMTP Passwort {mailSettings.hasPassword ? "(gespeichert)" : "*"}</span>
+                      <label className="block space-y-2 md:col-span-2">
+                        <span className="text-caption font-semibold text-slate-500">SMTP Passwort {mailSettings.hasPassword ? "(gespeichert)" : "*"}</span>
                         <input
                           type="password"
                           value={mailSettings.smtpPassword}
                           onChange={(e) => setMailSettings((current) => ({ ...current, smtpPassword: e.target.value }))}
-                          className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                          className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                           placeholder={mailSettings.hasPassword ? "Leer lassen, um das gespeicherte Passwort zu behalten" : "SMTP Passwort eingeben"}
                         />
                       </label>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-3">
-                      <label className="block space-y-1">
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Betreff-Template *</span>
+                    <div className="grid grid-cols-1 gap-2">
+                      <label className="block space-y-2">
+                        <span className="text-caption font-semibold text-slate-500">Betreff-Template *</span>
                         <input
                           type="text"
                           value={mailSettings.subjectTemplate}
                           onChange={(e) => setMailSettings((current) => ({ ...current, subjectTemplate: e.target.value }))}
-                          className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                          className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                         />
                       </label>
-                      <label className="block space-y-1">
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Text-Template *</span>
+                      <label className="block space-y-2">
+                        <span className="text-caption font-semibold text-slate-500">Text-Template *</span>
                         <textarea
                           value={mailSettings.bodyTemplate}
                           onChange={(e) => setMailSettings((current) => ({ ...current, bodyTemplate: e.target.value }))}
                           rows={8}
-                          className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs leading-relaxed focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                          className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                         />
                       </label>
-                      <p className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[10px] font-medium leading-relaxed text-slate-500">
+                      <p className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption font-normal text-slate-500">
                         Platzhalter: {"{{gast_name}}"}, {"{{reservierungsname}}"}, {"{{verein_name}}"}, {"{{fest_name}}"}, {"{{veranstaltungsort}}"}, {"{{datum}}"}, {"{{uhrzeit}}"}, {"{{tische}}"}, {"{{anzahl_tische}}"}, {"{{telefon}}"}, {"{{email}}"}, {"{{notizen}}"}
                       </p>
                     </div>
 
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                      <p className="text-[10px] font-medium text-slate-500">
+                      <p className="text-caption font-normal text-slate-500">
                         {mailSettingsLoading ? "Mailsettings werden geladen..." : mailSettings.hasPassword ? "Ein SMTP-Passwort ist gespeichert." : "Noch kein SMTP-Passwort gespeichert."}
                       </p>
                       <div className="flex flex-col gap-2 sm:flex-row">
@@ -8336,14 +8334,14 @@ export default function Page() {
                           type="button"
                           onClick={handleTestMailSettings}
                           disabled={mailSettingsTesting || mailSettingsSaving || !mailSettings.hasPassword}
-                          className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-700 hover:bg-slate-50 disabled:bg-slate-100 disabled:text-slate-400"
+                          className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption font-semibold text-slate-700 hover:bg-slate-50 disabled:bg-slate-100 disabled:text-slate-400"
                         >
                           {mailSettingsTesting ? "Sende..." : "Testmail senden"}
                         </button>
                         <button
                           type="submit"
                           disabled={mailSettingsSaving}
-                          className="rounded-lg bg-blue-600 px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-white hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-500"
+                          className="rounded-lg bg-blue-600 px-4 py-2 text-caption font-semibold text-white hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-500"
                         >
                           {mailSettingsSaving ? "Speichere..." : "Mailsettings speichern"}
                         </button>
@@ -8352,63 +8350,63 @@ export default function Page() {
                   </form>
                 </details>
 
-                <details className="group rounded-xl border border-slate-200 bg-white shadow-sm">
-                  <summary className="flex cursor-pointer list-none flex-col gap-3 p-6 sm:flex-row sm:items-start sm:justify-between [&::-webkit-details-marker]:hidden">
-                    <div className="flex items-start gap-3">
-                      <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-blue-600 transition-transform group-open:rotate-90" />
+                <details className="group rounded-xl border border-slate-200 bg-white">
+                  <summary className="flex cursor-pointer list-none flex-col gap-2 p-6 sm:flex-row sm:items-start sm:justify-between [&::-webkit-details-marker]:hidden">
+                    <div className="flex items-start gap-2">
+                      <ChevronRight className="mt-2 h-4 w-4 shrink-0 text-blue-600 transition-transform group-open:rotate-90" />
                       <div>
-                        <h3 className="text-lg font-bold text-slate-900">Benutzerverwaltung</h3>
-                        <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-500">Bestehende Benutzer, Rollen und Zugänge für diesen Verein.</p>
+                        <h3 className="text-headline font-semibold text-slate-900">Benutzerverwaltung</h3>
+                        <p className="mt-2 max-w-2xl text-caption text-slate-500">Bestehende Benutzer, Rollen und Zugänge für diesen Verein.</p>
                       </div>
                     </div>
-                    <span className="ml-7 w-fit rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 sm:ml-0">
+                    <span className="ml-8 w-fit rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-caption font-semibold text-slate-500 sm:ml-0">
                       {appUsers.length} Benutzer
                     </span>
                   </summary>
-                  <div className="space-y-5 border-t border-slate-200 px-6 pb-6 pt-5">
+                  <div className="space-y-6 border-t border-slate-200 px-6 pb-6 pt-6">
                     <div className="flex justify-end">
                       <AddButton onClick={() => setExtraForm("user")}>Benutzer anlegen</AddButton>
                     </div>
                     {extraForm === "user" && (
                       <FormDialog title="Benutzer anlegen" error={formError} busy={userAdminLoading} onClose={() => { setNewUserPassword(""); setExtraForm(null); }}>
-                        <form onSubmit={handleCreateUser} className="space-y-3">
-                          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                            <label className="block space-y-1">
-                              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Vollständiger Name</span>
+                        <form onSubmit={handleCreateUser} className="space-y-2">
+                          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                            <label className="block space-y-2">
+                              <span className="text-caption font-semibold text-slate-500">Vollständiger Name</span>
                               <input
                                 type="text"
                                 placeholder="Name des Benutzers"
                                 value={newUserFullName}
                                 onChange={(e) => setNewUserFullName(e.target.value)}
-                                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none"
+                                className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none"
                               />
                             </label>
-                            <label className="block space-y-1">
-                              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">E-Mail *</span>
+                            <label className="block space-y-2">
+                              <span className="text-caption font-semibold text-slate-500">E-Mail *</span>
                               <input
                                 type="email"
                                 placeholder="name@example.at"
                                 value={newUserEmail}
                                 onChange={(e) => setNewUserEmail(e.target.value)}
-                                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none"
+                                className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none"
                               />
                             </label>
-                            <label className="block space-y-1">
-                              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Initiales Passwort *</span>
+                            <label className="block space-y-2">
+                              <span className="text-caption font-semibold text-slate-500">Initiales Passwort *</span>
                               <input
                                 type="password"
                                 placeholder="Mindestens 6 Zeichen"
                                 value={newUserPassword}
                                 onChange={(e) => setNewUserPassword(e.target.value)}
-                                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none"
+                                className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none"
                               />
                             </label>
-                            <label className="block space-y-1">
-                              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Rolle *</span>
+                            <label className="block space-y-2">
+                              <span className="text-caption font-semibold text-slate-500">Rolle *</span>
                               <select
                                 value={newUserRoleId}
                                 onChange={(e) => setNewUserRoleId(e.target.value)}
-                                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none"
+                                className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none"
                               >
                                 <option value="">Rolle auswählen</option>
                                 {appRoles.map((role) => (
@@ -8420,7 +8418,7 @@ export default function Page() {
                           <button
                             type="submit"
                             disabled={userAdminLoading || !newUserEmail || !newUserPassword || !newUserRoleId}
-                            className="w-full bg-slate-900 hover:bg-slate-800 disabled:bg-slate-200 disabled:text-slate-500 text-white font-bold py-2.5 rounded-lg transition-colors text-xs uppercase tracking-wider sm:w-auto sm:px-5"
+                            className="w-full bg-slate-900 hover:bg-slate-800 disabled:bg-slate-200 disabled:text-slate-500 text-white font-semibold py-2 rounded-lg transition-colors text-caption sm:w-auto sm:px-6"
                           >
                             Benutzer anlegen
                           </button>
@@ -8430,16 +8428,16 @@ export default function Page() {
 
                     <div className="space-y-2">
                     {appUsers.map((user) => (
-                      <div key={user.user_id} className="grid grid-cols-1 gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3 sm:grid-cols-[minmax(0,1fr)_220px_auto] sm:items-center">
+                      <div key={user.user_id} className="grid grid-cols-1 gap-2 rounded-lg border border-slate-200 bg-slate-50 p-4 sm:grid-cols-[minmax(0,1fr)_220px_auto] sm:items-center">
                         <div className="min-w-0">
-                          <p className="text-xs font-bold text-slate-800">{user.full_name || user.email}</p>
-                          <p className="truncate text-[11px] text-slate-500">{user.email}</p>
+                          <p className="text-caption font-semibold text-slate-800">{user.full_name || user.email}</p>
+                          <p className="truncate text-caption text-slate-500">{user.email}</p>
                         </div>
                         <select
                           value={user.role_id ?? ""}
                           onChange={(e) => handleUpdateUserRole(user.user_id, e.target.value)}
                           disabled={userAdminLoading}
-                          className="bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs disabled:bg-slate-100 disabled:text-slate-400"
+                          className="bg-white border border-slate-200 rounded-lg px-4 py-2 text-caption disabled:bg-slate-100 disabled:text-slate-400"
                         >
                           <option value="">Keine Rolle</option>
                           {appRoles.map((role) => (
@@ -8450,7 +8448,7 @@ export default function Page() {
                           type="button"
                           disabled={userAdminLoading || user.user_id === supabaseUser?.id}
                           onClick={() => handleDeleteUser(user)}
-                          className="inline-flex w-full items-center justify-center gap-1 rounded-lg border border-rose-200 bg-white px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-rose-700 hover:bg-rose-50 disabled:bg-slate-100 disabled:text-slate-400 sm:w-auto"
+                          className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-rose-200 bg-white px-4 py-2 text-caption font-semibold text-rose-700 hover:bg-rose-50 disabled:bg-slate-100 disabled:text-slate-400 sm:w-auto"
                           title={user.user_id === supabaseUser?.id ? "Eigener Benutzer kann nicht gelöscht werden" : "Benutzer löschen"}
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -8459,57 +8457,57 @@ export default function Page() {
                       </div>
                     ))}
                     {appUsers.length === 0 && (
-                      <p className="text-xs text-slate-500">Noch keine Benutzerprofile vorhanden.</p>
+                      <p className="text-caption text-slate-500">Noch keine Benutzerprofile vorhanden.</p>
                     )}
                     </div>
                   </div>
                 </details>
 
-                <details className="group rounded-xl border border-slate-200 bg-white shadow-sm">
-                  <summary className="flex cursor-pointer list-none flex-col gap-3 p-6 sm:flex-row sm:items-start sm:justify-between [&::-webkit-details-marker]:hidden">
-                    <div className="flex items-start gap-3">
-                      <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-blue-600 transition-transform group-open:rotate-90" />
+                <details className="group rounded-xl border border-slate-200 bg-white">
+                  <summary className="flex cursor-pointer list-none flex-col gap-2 p-6 sm:flex-row sm:items-start sm:justify-between [&::-webkit-details-marker]:hidden">
+                    <div className="flex items-start gap-2">
+                      <ChevronRight className="mt-2 h-4 w-4 shrink-0 text-blue-600 transition-transform group-open:rotate-90" />
                       <div>
-                        <h3 className="text-lg font-bold text-slate-900">Rollenverwaltung</h3>
-                        <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-500">Berechtigungen kompakt prüfen und Rollen bearbeiten.</p>
+                        <h3 className="text-headline font-semibold text-slate-900">Rollenverwaltung</h3>
+                        <p className="mt-2 max-w-2xl text-caption text-slate-500">Berechtigungen kompakt prüfen und Rollen bearbeiten.</p>
                       </div>
                     </div>
-                    <span className="ml-7 w-fit rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 sm:ml-0">
+                    <span className="ml-8 w-fit rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-caption font-semibold text-slate-500 sm:ml-0">
                       {appRoles.length} Rollen
                     </span>
                   </summary>
-                  <div className="space-y-5 border-t border-slate-200 px-6 pb-6 pt-5">
+                  <div className="space-y-6 border-t border-slate-200 px-6 pb-6 pt-6">
                     <div className="flex justify-end">
                       <AddButton onClick={() => setExtraForm("role")}>Rolle anlegen</AddButton>
                     </div>
                     {extraForm === "role" && (
                       <FormDialog title="Rolle anlegen" error={formError} busy={userAdminLoading} onClose={() => { setExtraForm(null); }}>
-                        <form onSubmit={handleCreateRole} className="space-y-3">
-                          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                            <label className="block space-y-1">
-                              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Rollenname *</span>
+                        <form onSubmit={handleCreateRole} className="space-y-2">
+                          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                            <label className="block space-y-2">
+                              <span className="text-caption font-semibold text-slate-500">Rollenname *</span>
                               <input
                                 type="text"
                                 placeholder="z.B. Kassier, Schichtleitung"
                                 value={newRoleName}
                                 onChange={(e) => setNewRoleName(e.target.value)}
-                                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none"
+                                className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none"
                               />
                             </label>
-                            <label className="block space-y-1">
-                              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Beschreibung</span>
+                            <label className="block space-y-2">
+                              <span className="text-caption font-semibold text-slate-500">Beschreibung</span>
                               <input
                                 type="text"
                                 placeholder="Kurze interne Beschreibung"
                                 value={newRoleDescription}
                                 onChange={(e) => setNewRoleDescription(e.target.value)}
-                                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none"
+                                className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none"
                               />
                             </label>
                           </div>
                           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                             {ADMIN_PERMISSIONS.map((permission) => (
-                              <label key={permission.id} className="flex items-center space-x-2 text-xs text-slate-600 bg-white border border-slate-200 rounded-lg px-3 py-2">
+                              <label key={permission.id} className="flex items-center space-x-2 text-caption text-slate-600 bg-white border border-slate-200 rounded-lg px-4 py-2">
                                 <input
                                   type="checkbox"
                                   checked={newRolePermissions.includes(permission.id)}
@@ -8522,16 +8520,16 @@ export default function Page() {
                             ))}
                           </div>
                           {newRolePermissions.includes("dashboard") && (
-                            <div className="rounded-lg border border-blue-100 bg-blue-50/50 p-3 space-y-2">
+                            <div className="rounded-lg border border-blue-100 bg-blue-50/50 p-4 space-y-2">
                               <div>
-                                <p className="text-[10px] font-bold uppercase tracking-widest text-blue-700">Sichtbare Dashboard-Kacheln</p>
-                                <p className="text-[10px] text-blue-700/80 mt-0.5 leading-normal">
+                                <p className="text-caption font-semibold text-blue-700">Sichtbare Dashboard-Kacheln</p>
+                                <p className="text-caption text-blue-700 mt-2">
                                   Diese Auswahl gilt nur, wenn die Rolle Zugriff auf das Dashboard hat.
                                 </p>
                               </div>
                               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                                 {DASHBOARD_WIDGET_PERMISSIONS.map((permission) => (
-                                  <label key={permission.id} className="flex items-center space-x-2 text-xs text-slate-600 bg-white border border-blue-100 rounded-lg px-3 py-2">
+                                  <label key={permission.id} className="flex items-center space-x-2 text-caption text-slate-600 bg-white border border-blue-100 rounded-lg px-4 py-2">
                                     <input
                                       type="checkbox"
                                       checked={newRolePermissions.includes(permission.id)}
@@ -8548,7 +8546,7 @@ export default function Page() {
                           <button
                             type="submit"
                             disabled={userAdminLoading || !newRoleName.trim() || newRolePermissions.length === 0}
-                            className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-500 text-white font-bold py-2.5 rounded-lg transition-colors text-xs uppercase tracking-wider sm:w-auto sm:px-5"
+                            className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-500 text-white font-semibold py-2 rounded-lg transition-colors text-caption sm:w-auto sm:px-6"
                           >
                             Rolle anlegen
                           </button>
@@ -8556,33 +8554,33 @@ export default function Page() {
                       </FormDialog>
                     )}
 
-                    <div className="space-y-3">
+                    <div className="space-y-2">
                     {appRoles.map((role) => {
                       const isEditing = editingRoleId === role.id;
 
                       return (
-                        <div key={role.id} className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                        <div key={role.id} className="rounded-lg border border-slate-200 bg-slate-50 p-4">
                           {isEditing ? (
                             <FormDialog title="Rolle bearbeiten" error={formError} busy={userAdminLoading} onClose={() => setEditingRoleId(null)}>
-                            <form onSubmit={handleUpdateRole} className="space-y-3">
+                            <form onSubmit={handleUpdateRole} className="space-y-2">
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                 <input
                                   type="text"
                                   value={editingRoleName}
                                   onChange={(e) => setEditingRoleName(e.target.value)}
-                                  className="bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none"
+                                  className="bg-white border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none"
                                 />
                                 <input
                                   type="text"
                                   value={editingRoleDescription}
                                   onChange={(e) => setEditingRoleDescription(e.target.value)}
                                   placeholder="Beschreibung"
-                                  className="bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none"
+                                  className="bg-white border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none"
                                 />
                               </div>
                               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                                 {ADMIN_PERMISSIONS.map((permission) => (
-                                  <label key={permission.id} className="flex items-center space-x-2 text-xs text-slate-600 bg-white border border-slate-200 rounded-lg px-3 py-2">
+                                  <label key={permission.id} className="flex items-center space-x-2 text-caption text-slate-600 bg-white border border-slate-200 rounded-lg px-4 py-2">
                                     <input
                                       type="checkbox"
                                       checked={editingRolePermissions.includes(permission.id)}
@@ -8595,16 +8593,16 @@ export default function Page() {
                                 ))}
                               </div>
                               {editingRolePermissions.includes("dashboard") && (
-                                <div className="rounded-lg border border-blue-100 bg-blue-50/50 p-3 space-y-2">
+                                <div className="rounded-lg border border-blue-100 bg-blue-50/50 p-4 space-y-2">
                                   <div>
-                                    <p className="text-[10px] font-bold uppercase tracking-widest text-blue-700">Sichtbare Dashboard-Kacheln</p>
-                                    <p className="text-[10px] text-blue-700/80 mt-0.5 leading-normal">
+                                    <p className="text-caption font-semibold text-blue-700">Sichtbare Dashboard-Kacheln</p>
+                                    <p className="text-caption text-blue-700 mt-2">
                                       Entfernte Kacheln werden für Benutzer dieser Rolle im Dashboard ausgeblendet.
                                     </p>
                                   </div>
                                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                                     {DASHBOARD_WIDGET_PERMISSIONS.map((permission) => (
-                                      <label key={permission.id} className="flex items-center space-x-2 text-xs text-slate-600 bg-white border border-blue-100 rounded-lg px-3 py-2">
+                                      <label key={permission.id} className="flex items-center space-x-2 text-caption text-slate-600 bg-white border border-blue-100 rounded-lg px-4 py-2">
                                         <input
                                           type="checkbox"
                                           checked={editingRolePermissions.includes(permission.id)}
@@ -8622,14 +8620,14 @@ export default function Page() {
                                 <button
                                   type="submit"
                                   disabled={userAdminLoading || !editingRoleName.trim() || editingRolePermissions.length === 0}
-                                  className="bg-blue-600 hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-500 text-white font-bold px-4 py-2 rounded-lg text-xs uppercase tracking-wider"
+                                  className="bg-blue-600 hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-500 text-white font-semibold px-4 py-2 rounded-lg text-caption"
                                 >
                                   Speichern
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => setEditingRoleId(null)}
-                                  className="border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold px-4 py-2 rounded-lg text-xs uppercase tracking-wider"
+                                  className="border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold px-4 py-2 rounded-lg text-caption"
                                 >
                                   Abbrechen
                                 </button>
@@ -8637,35 +8635,35 @@ export default function Page() {
                             </form>
                             </FormDialog>
                           ) : (
-                            <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-3">
+                            <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-2">
                               <div className="space-y-2">
                                 <div>
-                                  <p className="text-xs font-bold text-slate-900">{role.name}</p>
-                                  {role.description && <p className="text-[11px] text-slate-500 mt-0.5">{role.description}</p>}
+                                  <p className="text-caption font-semibold text-slate-900">{role.name}</p>
+                                  {role.description && <p className="text-caption text-slate-500 mt-2">{role.description}</p>}
                                 </div>
-                                <div className="flex flex-wrap gap-1.5">
+                                <div className="flex flex-wrap gap-2">
                                   {role.permissions.filter((permissionId) => !permissionId.startsWith("dashboard:")).map((permissionId) => {
                                     const permission = ADMIN_PERMISSIONS.find((item) => item.id === permissionId);
                                     return (
-                                      <span key={permissionId} className="rounded bg-white border border-slate-200 px-2 py-0.5 text-[10px] font-bold text-slate-600">
+                                      <span key={permissionId} className="rounded bg-white border border-slate-200 px-2 py-2 text-caption font-semibold text-slate-600">
                                         {permission?.label ?? permissionId}
                                       </span>
                                     );
                                   })}
                                 </div>
                                 {role.permissions.includes("dashboard") && (
-                                  <div className="space-y-1">
-                                    <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Dashboard-Kacheln</p>
-                                    <div className="flex flex-wrap gap-1.5">
+                                  <div className="space-y-2">
+                                    <p className="text-caption font-semibold text-slate-400">Dashboard-Kacheln</p>
+                                    <div className="flex flex-wrap gap-2">
                                       {DASHBOARD_WIDGET_PERMISSIONS
                                         .filter((permission) => role.permissions.includes(permission.id))
                                         .map((permission) => (
-                                          <span key={permission.id} className="rounded bg-blue-50 border border-blue-100 px-2 py-0.5 text-[10px] font-bold text-blue-700">
+                                          <span key={permission.id} className="rounded bg-blue-50 border border-blue-100 px-2 py-2 text-caption font-semibold text-blue-700">
                                             {permission.label}
                                           </span>
                                         ))}
                                       {role.permissions.filter((permissionId) => permissionId.startsWith("dashboard:")).length === 0 && (
-                                        <span className="rounded bg-white border border-slate-200 px-2 py-0.5 text-[10px] font-bold text-slate-500">
+                                        <span className="rounded bg-white border border-slate-200 px-2 py-2 text-caption font-semibold text-slate-500">
                                           Alle Kacheln
                                         </span>
                                       )}
@@ -8678,7 +8676,7 @@ export default function Page() {
                                   type="button"
                                   disabled={userAdminLoading}
                                   onClick={() => startEditingRole(role)}
-                                  className="w-full self-start rounded-lg border border-slate-200 bg-white px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-700 hover:bg-slate-50 disabled:bg-slate-100 disabled:text-slate-400 sm:w-auto"
+                                  className="w-full self-start rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption font-semibold text-slate-700 hover:bg-slate-50 disabled:bg-slate-100 disabled:text-slate-400 sm:w-auto"
                                 >
                                   Bearbeiten
                                 </button>
@@ -8686,7 +8684,7 @@ export default function Page() {
                                   type="button"
                                   disabled={userAdminLoading}
                                   onClick={() => handleDeleteRole(role)}
-                                  className="inline-flex w-full items-center justify-center gap-1 self-start rounded-lg border border-rose-200 bg-white px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-rose-700 hover:bg-rose-50 disabled:bg-slate-100 disabled:text-slate-400 sm:w-auto"
+                                  className="inline-flex w-full items-center justify-center gap-2 self-start rounded-lg border border-rose-200 bg-white px-4 py-2 text-caption font-semibold text-rose-700 hover:bg-rose-50 disabled:bg-slate-100 disabled:text-slate-400 sm:w-auto"
                                 >
                                   <Trash2 className="h-3.5 w-3.5" />
                                   Löschen
@@ -8698,7 +8696,7 @@ export default function Page() {
                       );
                     })}
                     {appRoles.length === 0 && (
-                      <p className="text-xs text-slate-500">Noch keine Rollen vorhanden.</p>
+                      <p className="text-caption text-slate-500">Noch keine Rollen vorhanden.</p>
                     )}
                     </div>
                   </div>
@@ -8742,52 +8740,52 @@ export default function Page() {
                 {/* Financial Overview Metrics Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                   
-                  <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 shadow-sm flex items-center justify-between">
+                  <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 flex items-center justify-between">
                     <div>
-                      <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest block">Erwartete Einnahmen</span>
-                      <strong className="text-xl font-bold text-emerald-600 block mt-1">{formatCurrency(totalRevenues)}</strong>
+                      <span className="text-caption text-slate-400 font-semibold block">Erwartete Einnahmen</span>
+                      <strong className="text-headline font-semibold text-emerald-600 block mt-2">{formatCurrency(totalRevenues)}</strong>
                     </div>
-                    <div className="p-3 bg-white border border-slate-200 text-emerald-605 rounded-lg">
+                    <div className="p-4 bg-white border border-slate-200 text-emerald-600 rounded-lg">
                       <TrendingUp className="w-5 h-5" />
                     </div>
                   </div>
 
-                  <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 shadow-sm flex items-center justify-between">
+                  <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 flex items-center justify-between">
                     <div>
-                      <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest block">Erwartete Ausgaben</span>
-                      <strong className="text-xl font-bold text-rose-600 block mt-1">{formatCurrency(totalExpenses)}</strong>
+                      <span className="text-caption text-slate-400 font-semibold block">Erwartete Ausgaben</span>
+                      <strong className="text-headline font-semibold text-rose-600 block mt-2">{formatCurrency(totalExpenses)}</strong>
                     </div>
-                    <div className="p-3 bg-white border border-slate-200 text-rose-605 rounded-lg">
+                    <div className="p-4 bg-white border border-slate-200 text-rose-600 rounded-lg">
                       <TrendingDown className="w-5 h-5" />
                     </div>
                   </div>
 
-                  <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 shadow-sm flex items-center justify-between">
+                  <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 flex items-center justify-between">
                     <div>
-                      <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest block">Vorläufiger Gewinn</span>
-                      <strong className={`text-xl font-bold block mt-1 ${netBalance >= 0 ? "text-blue-600" : "text-rose-600"}`}>
+                      <span className="text-caption text-slate-400 font-semibold block">Vorläufiger Gewinn</span>
+                      <strong className={`text-headline font-semibold block mt-2 ${netBalance >= 0 ? "text-blue-600" : "text-rose-600"}`}>
                         {formatCurrency(netBalance)}
                       </strong>
                     </div>
-                    <div className={`p-3 rounded-lg bg-white border border-slate-200 ${netBalance >= 0 ? "text-blue-600" : "text-rose-600"}`}>
+                    <div className={`p-4 rounded-lg bg-white border border-slate-200 ${netBalance >= 0 ? "text-blue-600" : "text-rose-600"}`}>
                       <Euro className="w-5 h-5" />
                     </div>
                   </div>
 
                 </div>
 
-                <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-6">
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                     <div>
-                      <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Monetäre Entwicklung</h3>
-                      <p className="mt-1 text-xs text-slate-500">Kumulierte Einnahmen, Ausgaben und Saldo nach Buchungsdatum.</p>
+                      <h3 className="text-caption font-semibold text-slate-500">Monetäre Entwicklung</h3>
+                      <p className="mt-2 text-caption text-slate-500">Kumulierte Einnahmen, Ausgaben und Saldo nach Buchungsdatum.</p>
                     </div>
-                    <label className="block w-full space-y-1 sm:w-56">
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Darstellung</span>
+                    <label className="block w-full space-y-2 sm:w-56">
+                      <span className="text-caption font-semibold text-slate-500">Darstellung</span>
                       <select
                         value={financeChartAccountId}
                         onChange={(event) => setFinanceChartAccountId(event.target.value)}
-                        className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
+                        className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption font-semibold text-slate-700 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-600"
                       >
                         <option value="all">Gesamtes Fest</option>
                         {financeAccounts.map((account) => (
@@ -8797,10 +8795,10 @@ export default function Page() {
                     </label>
                   </div>
 
-                  <div className="flex flex-wrap gap-x-5 gap-y-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                    <span className="inline-flex items-center gap-1.5"><span className="h-0.5 w-5 bg-emerald-600" />Einnahmen</span>
-                    <span className="inline-flex items-center gap-1.5"><span className="h-0.5 w-5 bg-rose-600" />Ausgaben</span>
-                    <span className="inline-flex items-center gap-1.5"><span className="h-0.5 w-5 bg-blue-600" />Saldo</span>
+                  <div className="flex flex-wrap gap-x-6 gap-y-2 text-caption font-semibold text-slate-500">
+                    <span className="inline-flex items-center gap-2"><span className="h-0.5 w-5 bg-emerald-600" />Einnahmen</span>
+                    <span className="inline-flex items-center gap-2"><span className="h-0.5 w-5 bg-rose-600" />Ausgaben</span>
+                    <span className="inline-flex items-center gap-2"><span className="h-0.5 w-5 bg-blue-600" />Saldo</span>
                   </div>
 
                   {financeTimeline.length > 0 ? (
@@ -8825,7 +8823,7 @@ export default function Page() {
                               x={financeChartPadding.left - 10}
                               y={getFinanceChartY(tick) + 4}
                               textAnchor="end"
-                              className="fill-slate-400 text-[10px]"
+                              className="fill-slate-400 text-caption"
                             >
                               {new Intl.NumberFormat("de-DE", { maximumFractionDigits: 0 }).format(tick)} €
                             </text>
@@ -8845,7 +8843,7 @@ export default function Page() {
                             x={getFinanceChartX(index)}
                             y={financeChartHeight - 12}
                             textAnchor="middle"
-                            className="fill-slate-400 text-[10px]"
+                            className="fill-slate-400 text-caption"
                           >
                             {formatOptionalDate(financeTimeline[index].date)}
                           </text>
@@ -8877,20 +8875,20 @@ export default function Page() {
                       </svg>
                     </div>
                   ) : (
-                    <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-4 py-10 text-center">
-                      <BarChart3 className="mx-auto h-6 w-6 text-slate-300" />
-                      <p className="mt-2 text-xs font-semibold text-slate-600">Für diese Darstellung liegen noch keine Buchungen vor.</p>
+                    <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-4 py-12 text-center">
+                      <BarChart3 className="mx-auto h-6 w-6 text-slate-400" />
+                      <p className="mt-2 text-caption font-semibold text-slate-600">Für diese Darstellung liegen noch keine Buchungen vor.</p>
                     </div>
                   )}
                 </section>
 
-                <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                     <div>
-                      <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Konten</h3>
-                      <p className="mt-1 text-xs text-slate-500">Lege Bankkonten oder Kassen an und ordne Buchungen gezielt zu.</p>
+                      <h3 className="text-headline font-semibold text-slate-900">Konten</h3>
+                      <p className="mt-2 text-caption text-slate-500">Lege Bankkonten oder Kassen an und ordne Buchungen gezielt zu.</p>
                     </div>
-                    <span className="w-fit rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                    <span className="w-fit rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-caption font-semibold text-slate-500">
                       {activeFinanceAccounts.length} aktiv
                     </span>
                   </div>
@@ -8900,51 +8898,51 @@ export default function Page() {
                   </div>
                   {extraForm === "account" && (
                     <FormDialog title={editingFinanceAccountId ? "Konto bearbeiten" : "Konto anlegen"} error={formError} busy={userAdminLoading} onClose={() => { resetFinanceAccountForm(); setExtraForm(null); }}>
-                      <form onSubmit={handleSaveFinanceAccount} className="space-y-3">
-                        <label className="block space-y-1">
-                          <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Kontoname *</span>
+                      <form onSubmit={handleSaveFinanceAccount} className="space-y-2">
+                        <label className="block space-y-2">
+                          <span className="text-caption font-semibold text-slate-500">Kontoname *</span>
                           <input
                             type="text"
                             value={newFinanceAccountName}
                             onChange={(e) => setNewFinanceAccountName(e.target.value)}
                             placeholder="z.B. Hauptkonto, Barkasse"
-                            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-600"
+                            className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption focus:outline-none focus:ring-1 focus:ring-blue-600"
                           />
                         </label>
-                        <label className="block space-y-1">
-                          <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Bank</span>
+                        <label className="block space-y-2">
+                          <span className="text-caption font-semibold text-slate-500">Bank</span>
                           <input
                             type="text"
                             value={newFinanceAccountBankName}
                             onChange={(e) => setNewFinanceAccountBankName(e.target.value)}
                             placeholder="Bankname"
-                            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-600"
+                            className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption focus:outline-none focus:ring-1 focus:ring-blue-600"
                           />
                         </label>
-                        <label className="block space-y-1">
-                          <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">IBAN</span>
+                        <label className="block space-y-2">
+                          <span className="text-caption font-semibold text-slate-500">IBAN</span>
                           <input
                             type="text"
                             value={newFinanceAccountIban}
                             onChange={(e) => setNewFinanceAccountIban(e.target.value)}
                             placeholder="Optional"
-                            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-600"
+                            className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption focus:outline-none focus:ring-1 focus:ring-blue-600"
                           />
                         </label>
-                        <label className="block space-y-1">
-                          <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Beschreibung</span>
+                        <label className="block space-y-2">
+                          <span className="text-caption font-semibold text-slate-500">Beschreibung</span>
                           <input
                             type="text"
                             value={newFinanceAccountDescription}
                             onChange={(e) => setNewFinanceAccountDescription(e.target.value)}
                             placeholder="Optional"
-                            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-600"
+                            className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption focus:outline-none focus:ring-1 focus:ring-blue-600"
                           />
                         </label>
                         <div className="flex gap-2">
                           <button
                             type="submit"
-                            className="inline-flex flex-1 items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-white hover:bg-slate-800 lg:flex-none"
+                            className="inline-flex flex-1 items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-caption font-semibold text-white hover:bg-slate-800 lg:flex-none"
                           >
                             {editingFinanceAccountId ? "Speichern" : "Konto anlegen"}
                           </button>
@@ -8953,43 +8951,43 @@ export default function Page() {
                     </FormDialog>
                   )}
 
-                  <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-2 md:grid-cols-2 xl:grid-cols-3">
                     {financeAccounts.map((account) => {
                       const totals = getFinanceAccountTotals(account.id);
                       return (
-                        <div key={account.id} className={`rounded-lg border p-4 ${account.isActive ? (totals.balance >= 0 ? "border-emerald-200 bg-emerald-50/30" : "border-rose-200 bg-rose-50/30") : "border-slate-200 bg-slate-50 opacity-70"}`}>
-                          <div className="flex items-start justify-between gap-3">
+                        <div key={account.id} className={`rounded-lg border p-4 ${account.isActive ? (totals.balance >= 0 ? "border-emerald-200 bg-emerald-50/30" : "border-rose-200 bg-rose-50/30") : "border-slate-200 bg-slate-50"}`}>
+                          <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
-                              <p className="truncate text-sm font-bold text-slate-900">{account.name}</p>
-                              <p className="truncate text-[11px] text-slate-500">{account.bankName || "Keine Bank hinterlegt"}</p>
-                              {account.iban && <p className="truncate text-[10px] font-medium text-slate-400">{account.iban}</p>}
+                              <p className="truncate text-body font-semibold text-slate-900">{account.name}</p>
+                              <p className="truncate text-caption text-slate-500">{account.bankName || "Keine Bank hinterlegt"}</p>
+                              {account.iban && <p className="truncate text-caption font-normal text-slate-400">{account.iban}</p>}
                             </div>
-                            <span className={`rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider ${account.isActive ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}`}>
+                            <span className={`rounded-full px-2 py-2 text-caption font-semibold ${account.isActive ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}`}>
                               {account.isActive ? "Aktiv" : "Inaktiv"}
                             </span>
                           </div>
-                          {account.description && <p className="mt-2 text-[11px] text-slate-500">{account.description}</p>}
-                          <div className={`mt-3 rounded-lg border p-3 ${totals.balance >= 0 ? "border-emerald-100 bg-white" : "border-rose-100 bg-white"}`}>
-                            <span className="block text-[9px] font-bold uppercase tracking-widest text-slate-400">Kontostand aus Festbuchungen</span>
-                            <strong className={`mt-1 block text-lg ${totals.balance >= 0 ? "text-emerald-700" : "text-rose-700"}`}>
+                          {account.description && <p className="mt-2 text-caption text-slate-500">{account.description}</p>}
+                          <div className={`mt-2 rounded-lg border p-4 ${totals.balance >= 0 ? "border-emerald-100 bg-white" : "border-rose-100 bg-white"}`}>
+                            <span className="block text-caption font-semibold text-slate-400">Kontostand aus Festbuchungen</span>
+                            <strong className={`mt-2 block text-headline ${totals.balance >= 0 ? "text-emerald-700" : "text-rose-700"}`}>
                               {totals.balance > 0 ? "+" : ""}{formatCurrency(totals.balance)}
                             </strong>
                           </div>
-                          <div className="mt-3 grid grid-cols-2 gap-2 text-[10px]">
+                          <div className="mt-2 grid grid-cols-2 gap-2 text-caption">
                             <div>
-                              <span className="block font-bold uppercase tracking-wider text-slate-400">Einnahmen</span>
+                              <span className="block font-semibold text-slate-400">Einnahmen</span>
                               <strong className="text-emerald-700">+{formatCurrency(totals.revenues)}</strong>
                             </div>
                             <div>
-                              <span className="block font-bold uppercase tracking-wider text-slate-400">Ausgaben</span>
+                              <span className="block font-semibold text-slate-400">Ausgaben</span>
                               <strong className="text-rose-700">-{formatCurrency(totals.expenses)}</strong>
                             </div>
                           </div>
-                          <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+                          <div className="mt-2 flex flex-col gap-2 sm:flex-row">
                             <button
                               type="button"
                               onClick={() => handleEditFinanceAccount(account)}
-                              className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-700 hover:bg-slate-50"
+                              className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption font-semibold text-slate-700 hover:bg-slate-50"
                             >
                               <Pencil className="h-3.5 w-3.5" />
                               Bearbeiten
@@ -8998,7 +8996,7 @@ export default function Page() {
                               <button
                                 type="button"
                                 onClick={() => handleDeactivateFinanceAccount(account.id)}
-                                className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-rose-200 bg-white px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-rose-700 hover:bg-rose-50"
+                                className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-rose-200 bg-white px-4 py-2 text-caption font-semibold text-rose-700 hover:bg-rose-50"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                                 Deaktivieren
@@ -9009,7 +9007,7 @@ export default function Page() {
                       );
                     })}
                     {financeAccounts.length === 0 && (
-                      <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50 p-4 text-xs text-slate-500 md:col-span-2 xl:col-span-3">
+                      <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50 p-4 text-caption text-slate-500 md:col-span-2 xl:col-span-3">
                         Noch keine Konten angelegt. Buchungen können weiterhin ohne Zuordnung erfasst werden.
                       </div>
                     )}
@@ -9020,22 +9018,22 @@ export default function Page() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                   
                   {/* Ledger entries list */}
-                  <div className="lg:col-span-8 bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
-                    <div className="flex flex-col gap-3 border-b border-slate-200 pb-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="lg:col-span-8 bg-white rounded-xl border border-slate-200 p-6 space-y-4">
+                    <div className="flex flex-col gap-2 border-b border-slate-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
                       <div>
                         <div className="flex items-center gap-2">
-                          <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Positionen</h3>
-                          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-bold text-slate-500">
+                          <h3 className="text-headline font-semibold text-slate-900">Positionen</h3>
+                          <span className="rounded-full bg-slate-100 px-2 py-2 text-caption font-semibold text-slate-500">
                             {filteredFinances.length}/{finances.length}
                           </span>
                         </div>
-                        <p className="mt-1 text-[11px] text-slate-500">Positionen durchsuchen, filtern und sortieren. Der Export enthält weiterhin alle Buchungen.</p>
+                        <p className="mt-2 text-caption text-slate-500">Positionen durchsuchen, filtern und sortieren. Der Export enthält weiterhin alle Buchungen.</p>
                       </div>
                       <div className="grid grid-cols-1 gap-2 sm:flex sm:items-center">
                         <button
                           type="button"
                           onClick={exportFinancesToXlsx}
-                          className="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-3 py-2 text-[11px] font-bold uppercase tracking-wide text-white shadow-sm transition-colors hover:bg-slate-800"
+                          className="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-caption font-semibold text-white transition-colors hover:bg-slate-800"
                         >
                           <FileDown className="h-3.5 w-3.5" />
                           Excel exportieren
@@ -9043,7 +9041,7 @@ export default function Page() {
                         <button
                           type="button"
                           onClick={exportFinancesToCsv}
-                          className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[11px] font-bold uppercase tracking-wide text-slate-700 transition-colors hover:bg-slate-50"
+                          className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption font-semibold text-slate-700 transition-colors hover:bg-slate-50"
                         >
                           <FileText className="h-3.5 w-3.5" />
                           CSV exportieren
@@ -9051,38 +9049,38 @@ export default function Page() {
                       </div>
                     </div>
 
-                    <div className="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-3">
-                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
-                        <label className="space-y-1 sm:col-span-2">
-                          <span className="block text-[9px] font-bold uppercase tracking-widest text-slate-500">Suche</span>
+                    <div className="fp-glass space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-4">
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                        <label className="space-y-2 sm:col-span-2">
+                          <span className="block text-caption font-semibold text-slate-500">Suche</span>
                           <input
                             type="search"
                             value={financeSearch}
                             onChange={(event) => setFinanceSearch(event.target.value)}
                             placeholder="Positionsnummer, Kategorie, Beschreibung oder Beleg"
-                            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-600"
+                            className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption focus:outline-none focus:ring-1 focus:ring-blue-600"
                           />
                         </label>
-                        <label className="space-y-1">
-                          <span className="block text-[9px] font-bold uppercase tracking-widest text-slate-500">Typ</span>
-                          <select value={financeTypeFilter} onChange={(event) => setFinanceTypeFilter(event.target.value as typeof financeTypeFilter)} className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-600">
+                        <label className="space-y-2">
+                          <span className="block text-caption font-semibold text-slate-500">Typ</span>
+                          <select value={financeTypeFilter} onChange={(event) => setFinanceTypeFilter(event.target.value as typeof financeTypeFilter)} className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption focus:outline-none focus:ring-1 focus:ring-blue-600">
                             <option value="all">Alle Typen</option>
                             <option value="revenue">Einnahmen</option>
                             <option value="expense">Ausgaben</option>
                           </select>
                         </label>
-                        <label className="space-y-1">
-                          <span className="block text-[9px] font-bold uppercase tracking-widest text-slate-500">Status</span>
-                          <select value={financeStatusFilter} onChange={(event) => setFinanceStatusFilter(event.target.value as typeof financeStatusFilter)} className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-600">
+                        <label className="space-y-2">
+                          <span className="block text-caption font-semibold text-slate-500">Status</span>
+                          <select value={financeStatusFilter} onChange={(event) => setFinanceStatusFilter(event.target.value as typeof financeStatusFilter)} className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption focus:outline-none focus:ring-1 focus:ring-blue-600">
                             <option value="all">Alle Status</option>
                             <option value="Offen">Offen</option>
                             <option value="Bezahlt">Bezahlt</option>
                             <option value="Erhalten">Erhalten</option>
                           </select>
                         </label>
-                        <label className="space-y-1">
-                          <span className="block text-[9px] font-bold uppercase tracking-widest text-slate-500">Konto</span>
-                          <select value={financeAccountFilter} onChange={(event) => setFinanceAccountFilter(event.target.value)} className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-600">
+                        <label className="space-y-2">
+                          <span className="block text-caption font-semibold text-slate-500">Konto</span>
+                          <select value={financeAccountFilter} onChange={(event) => setFinanceAccountFilter(event.target.value)} className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption focus:outline-none focus:ring-1 focus:ring-blue-600">
                             <option value="all">Alle Konten</option>
                             <option value="unassigned">Nicht zugeordnet</option>
                             {financeAccounts.map((account) => (
@@ -9090,26 +9088,26 @@ export default function Page() {
                             ))}
                           </select>
                         </label>
-                        <label className="space-y-1">
-                          <span className="block text-[9px] font-bold uppercase tracking-widest text-slate-500">Kategorie</span>
-                          <select value={financeCategoryFilter} onChange={(event) => setFinanceCategoryFilter(event.target.value)} className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-600">
+                        <label className="space-y-2">
+                          <span className="block text-caption font-semibold text-slate-500">Kategorie</span>
+                          <select value={financeCategoryFilter} onChange={(event) => setFinanceCategoryFilter(event.target.value)} className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption focus:outline-none focus:ring-1 focus:ring-blue-600">
                             <option value="all">Alle Kategorien</option>
                             {financeCategories.map((category) => (
                               <option key={category} value={category}>{category}</option>
                             ))}
                           </select>
                         </label>
-                        <label className="space-y-1">
-                          <span className="block text-[9px] font-bold uppercase tracking-widest text-slate-500">Von</span>
-                          <input type="date" value={financeDateFrom} onChange={(event) => setFinanceDateFrom(event.target.value)} className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-600" />
+                        <label className="space-y-2">
+                          <span className="block text-caption font-semibold text-slate-500">Von</span>
+                          <input type="date" value={financeDateFrom} onChange={(event) => setFinanceDateFrom(event.target.value)} className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption focus:outline-none focus:ring-1 focus:ring-blue-600" />
                         </label>
-                        <label className="space-y-1">
-                          <span className="block text-[9px] font-bold uppercase tracking-widest text-slate-500">Bis</span>
-                          <input type="date" value={financeDateTo} onChange={(event) => setFinanceDateTo(event.target.value)} className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-600" />
+                        <label className="space-y-2">
+                          <span className="block text-caption font-semibold text-slate-500">Bis</span>
+                          <input type="date" value={financeDateTo} onChange={(event) => setFinanceDateTo(event.target.value)} className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption focus:outline-none focus:ring-1 focus:ring-blue-600" />
                         </label>
-                        <label className="space-y-1 sm:col-span-2">
-                          <span className="block text-[9px] font-bold uppercase tracking-widest text-slate-500">Sortierung</span>
-                          <select value={financeSort} onChange={(event) => setFinanceSort(event.target.value as typeof financeSort)} className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-blue-600">
+                        <label className="space-y-2 sm:col-span-2">
+                          <span className="block text-caption font-semibold text-slate-500">Sortierung</span>
+                          <select value={financeSort} onChange={(event) => setFinanceSort(event.target.value as typeof financeSort)} className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption focus:outline-none focus:ring-1 focus:ring-blue-600">
                             <option value="date_desc">Datum: neueste zuerst</option>
                             <option value="date_asc">Datum: älteste zuerst</option>
                             <option value="position_asc">Positionsnummer: aufsteigend</option>
@@ -9120,12 +9118,12 @@ export default function Page() {
                         </label>
                       </div>
 
-                      <div className="flex flex-col gap-2 border-t border-slate-200 pt-3 text-[10px] sm:flex-row sm:items-center sm:justify-between">
+                      <div className="flex flex-col gap-2 border-t border-slate-200 pt-4 text-caption sm:flex-row sm:items-center sm:justify-between">
                         <p className="font-semibold text-slate-600">
                           Auswahl: <span className="text-emerald-700">+{formatCurrency(filteredFinanceRevenue)}</span>
-                          <span className="mx-1.5 text-slate-300">|</span>
+                          <span className="mx-2 text-slate-400">|</span>
                           <span className="text-rose-700">-{formatCurrency(filteredFinanceExpenses)}</span>
-                          <span className="mx-1.5 text-slate-300">|</span>
+                          <span className="mx-2 text-slate-400">|</span>
                           Saldo <span className={filteredFinanceRevenue - filteredFinanceExpenses >= 0 ? "text-blue-700" : "text-rose-700"}>{formatCurrency(filteredFinanceRevenue - filteredFinanceExpenses)}</span>
                         </p>
                         {hasFinanceFilters && (
@@ -9140,7 +9138,7 @@ export default function Page() {
                               setFinanceDateFrom("");
                               setFinanceDateTo("");
                             }}
-                            className="inline-flex items-center justify-center gap-1 self-start rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-bold uppercase tracking-wider text-slate-600 hover:bg-slate-100 sm:self-auto"
+                            className="inline-flex items-center justify-center gap-2 self-start rounded-lg border border-slate-200 bg-white px-2 py-2 font-semibold text-slate-600 hover:bg-slate-100 sm:self-auto"
                           >
                             <X className="h-3 w-3" />
                             Filter zurücksetzen
@@ -9149,28 +9147,28 @@ export default function Page() {
                       </div>
                     </div>
 
-                    <div className="space-y-2.5 max-h-[520px] overflow-y-auto pr-1">
+                    <div className="space-y-2 max-h-[520px] overflow-y-auto pr-2">
                       {filteredFinances.map((f) => (
-                        <div key={f.id} className="flex flex-col gap-3 p-3.5 border border-slate-200 rounded-lg bg-slate-50/50 group hover:bg-slate-50 transition-colors sm:flex-row sm:items-center sm:justify-between">
-                          <div className="min-w-0 space-y-0.5">
-                            <span className="mr-1.5 inline-block rounded border border-blue-200 bg-blue-50 px-1.5 py-0.5 font-mono text-[9px] font-extrabold tracking-wide text-blue-700">
+                        <div key={f.id} className="flex flex-col gap-2 p-4 border border-slate-200 rounded-lg bg-slate-50/50 group hover:bg-slate-50 transition-colors sm:flex-row sm:items-center sm:justify-between">
+                          <div className="min-w-0 space-y-2">
+                            <span className="mr-2 inline-block rounded border border-blue-200 bg-blue-50 px-2 py-2 font-normal text-caption font-semibold text-blue-700">
                               {formatFinancePositionNumber(f.positionNumber)}
                             </span>
-                            <span className={`inline-block text-[9px] uppercase tracking-wide font-extrabold px-1.5 py-0.5 rounded mr-1.5 ${
+                            <span className={`inline-block text-caption font-semibold px-2 py-2 rounded mr-2 ${
                               f.type === "expense" ? "bg-rose-50 text-rose-700 border border-rose-200" : "bg-emerald-50 text-emerald-800 border border-emerald-200"
                             }`}>
                               {f.type === "expense" ? "Ausgabe" : "Einnahme"}
                             </span>
-                            <span className="text-[10px] uppercase font-bold text-slate-400 mb-0.5">{f.category}</span>
-                            <h4 className="text-xs font-bold text-slate-800 leading-tight">{f.description}</h4>
-                            <div className="flex flex-wrap items-center gap-1.5 mt-1">
-                              <span className="text-[10px] font-semibold text-slate-500">{formatOptionalDate(getFinanceItemDate(f))}</span>
-                              <span className="text-[10px] text-slate-400 font-medium mr-1">Status: {f.status}</span>
-                              <span className="rounded bg-white border border-slate-200 px-1.5 py-0.5 text-[9px] font-bold text-slate-600">
+                            <span className="text-caption font-semibold text-slate-400 mb-2">{f.category}</span>
+                            <h4 className="text-caption font-semibold text-slate-800">{f.description}</h4>
+                            <div className="flex flex-wrap items-center gap-2 mt-2">
+                              <span className="text-caption font-semibold text-slate-500">{formatOptionalDate(getFinanceItemDate(f))}</span>
+                              <span className="text-caption text-slate-400 font-normal mr-2">Status: {f.status}</span>
+                              <span className="rounded bg-white border border-slate-200 px-2 py-2 text-caption font-semibold text-slate-600">
                                 Konto: {getFinanceSplitLabel(f)}
                               </span>
                               {financeAccountFilter !== "all" && financeAccountFilter !== "unassigned" && (
-                                <span className="rounded border border-blue-100 bg-blue-50 px-1.5 py-0.5 text-[9px] font-bold text-blue-700">
+                                <span className="rounded border border-blue-100 bg-blue-50 px-2 py-2 text-caption font-semibold text-blue-700">
                                   Anteil {getFinanceAccountName(financeAccountFilter)}: {formatCurrency(getFinanceAmountForAccount(f, financeAccountFilter))}
                                 </span>
                               )}
@@ -9178,7 +9176,7 @@ export default function Page() {
                                 <a 
                                   href={f.attachmentData}
                                   download={f.attachmentName}
-                                  className="inline-flex items-center space-x-1 text-[9px] font-bold text-blue-600 bg-blue-50/70 border border-blue-200 hover:bg-blue-100 hover:text-blue-800 px-1.5 py-0.5 rounded transition-all cursor-pointer leading-none"
+                                  className="inline-flex items-center space-x-2 text-caption font-semibold text-blue-600 bg-blue-50/70 border border-blue-200 hover:bg-blue-100 hover:text-blue-800 px-2 py-2 rounded transition-all cursor-pointer"
                                   title="Anhang/Beleg herunterladen"
                                 >
                                   <Paperclip className="w-2.5 h-2.5" />
@@ -9188,14 +9186,14 @@ export default function Page() {
                             </div>
                           </div>
 
-                          <div className="flex items-center justify-between gap-3 sm:justify-end sm:shrink-0">
-                            <span className={`text-xs font-bold ${f.type === "expense" ? "text-rose-600" : "text-emerald-600"}`}>
+                          <div className="flex items-center justify-between gap-2 sm:justify-end sm:shrink-0">
+                            <span className={`text-caption font-semibold ${f.type === "expense" ? "text-rose-600" : "text-emerald-600"}`}>
                               {f.type === "expense" ? "-" : "+"}{formatCurrency(f.amount)}
                             </span>
                             {f.type === "expense" && f.status === "Offen" && (
                               <button
                                 onClick={() => setFinancePaymentConfirmId(f.id)}
-                                className="inline-flex items-center space-x-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-700 hover:bg-emerald-100 transition-colors"
+                                className="inline-flex items-center space-x-2 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-2 text-caption font-semibold text-emerald-700 hover:bg-emerald-100 transition-colors"
                                 title="Offene Ausgabe als bezahlt markieren"
                               >
                                 <Check className="w-3 h-3" />
@@ -9204,7 +9202,7 @@ export default function Page() {
                             )}
                             <button
                               onClick={() => handleDeleteFinance(f.id)}
-                              className="text-slate-400 hover:text-red-500 p-1 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
+                              className="text-slate-400 hover:text-red-500 p-2 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
                               title="Position löschen"
                               aria-label="Position löschen"
                             >
@@ -9214,9 +9212,9 @@ export default function Page() {
                         </div>
                       ))}
                       {filteredFinances.length === 0 && (
-                        <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-4 py-10 text-center">
-                          <Filter className="mx-auto h-6 w-6 text-slate-300" />
-                          <p className="mt-2 text-xs font-semibold text-slate-600">
+                        <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-4 py-12 text-center">
+                          <Filter className="mx-auto h-6 w-6 text-slate-400" />
+                          <p className="mt-2 text-caption font-semibold text-slate-600">
                             {finances.length === 0 ? "Noch keine Finanzpositionen vorhanden." : "Keine Position entspricht den gewählten Filtern."}
                           </p>
                         </div>
@@ -9225,15 +9223,15 @@ export default function Page() {
                   </div>
 
                   {/* Add manual transaction Sidebar */}
-                  <div className="lg:col-span-4 self-start bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
+                  <div className="lg:col-span-4 self-start bg-white rounded-xl border border-slate-200 p-6 space-y-4">
                     
                     {/* Budget configuration box */}
                     <div className="p-4 bg-slate-50 rounded-lg border border-slate-200">
-                      <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Geplanter Etat (Budget)</label>
+                      <label className="block text-caption font-semibold text-slate-400 mb-2">Geplanter Etat (Budget)</label>
                       <div className="flex items-center space-x-2">
                         <input
                           type="number"
-                          className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 font-bold text-slate-800 text-xs w-full focus:ring-1 focus:ring-blue-600 focus:outline-none transition-all"
+                          className="bg-white border border-slate-200 rounded-lg px-4 py-2 font-semibold text-slate-800 text-caption w-full focus:ring-1 focus:ring-blue-600 focus:outline-none transition-all"
                           value={Number.isNaN(budget) ? "" : budget}
                           onChange={(e) => {
                             const val = e.target.value === "" ? 0 : Number(e.target.value);
@@ -9241,30 +9239,30 @@ export default function Page() {
                             saveToStorage("vfp_budget", val);
                           }}
                         />
-                        <span className="text-xs font-bold text-slate-500">€</span>
+                        <span className="text-caption font-semibold text-slate-500">€</span>
                       </div>
-                      <p className="text-[10px] text-slate-400 mt-1 leading-normal">Aktuelle Auslastung: {Math.round((totalExpenses / (budget || 1)) * 100)}% des Budgets verplant.</p>
+                      <p className="text-caption text-slate-400 mt-2">Aktuelle Auslastung: {Math.round((totalExpenses / (budget || 1)) * 100)}% des Budgets verplant.</p>
                     </div>
 
                     {showFinForm && (
                       <FormDialog title="Position anlegen" error={formError} onClose={() => setShowFinForm(false)}>
-                          <form onSubmit={handleAddFinance} className="space-y-3">
-                            <div className="rounded-lg border border-blue-100 bg-blue-50 px-3 py-2">
-                              <div className="flex items-center justify-between gap-3">
-                                <span className="text-[9px] font-bold uppercase tracking-widest text-blue-600">Positionsnummer</span>
-                                <span className="font-mono text-xs font-extrabold text-blue-800">
+                          <form onSubmit={handleAddFinance} className="space-y-2">
+                            <div className="rounded-lg border border-blue-100 bg-blue-50 px-4 py-2">
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="text-caption font-semibold text-blue-600">Positionsnummer</span>
+                                <span className="font-normal text-caption font-semibold text-blue-800">
                                   {formatFinancePositionNumber(getNextFinancePositionNumber(finances))}
                                 </span>
                               </div>
-                              <p className="mt-1 text-[9px] text-blue-700">Wird automatisch vergeben und bleibt dieser Buchung dauerhaft zugeordnet.</p>
+                              <p className="mt-2 text-caption text-blue-700">Wird automatisch vergeben und bleibt dieser Buchung dauerhaft zugeordnet.</p>
                             </div>
                             <div>
-                              <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-1">Typ</label>
+                              <label className="block text-caption font-semibold text-slate-500 mb-2">Typ</label>
                               <div className="grid grid-cols-2 gap-2">
                                 <button
                                   type="button"
                                   onClick={() => setNewFinType('expense')}
-                                  className={`py-2 rounded-lg text-xs font-bold border transition-all ${
+                                  className={`py-2 rounded-lg text-caption font-semibold border transition-all ${
                                     newFinType === 'expense' 
                                       ? 'bg-rose-50 border-rose-200 text-rose-700' 
                                       : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
@@ -9275,7 +9273,7 @@ export default function Page() {
                                 <button
                                   type="button"
                                   onClick={() => setNewFinType('revenue')}
-                                  className={`py-2 rounded-lg text-xs font-bold border transition-all ${
+                                  className={`py-2 rounded-lg text-caption font-semibold border transition-all ${
                                     newFinType === 'revenue' 
                                       ? 'bg-emerald-50 border-emerald-250 text-emerald-800' 
                                       : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
@@ -9287,10 +9285,10 @@ export default function Page() {
                             </div>
 
                             <div>
-                              <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Buchungsdatum *</label>
+                              <label className="block text-caption font-semibold text-slate-500 mb-2">Buchungsdatum *</label>
                               <input
                                 type="date"
-                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-700 focus:bg-white transition-all"
+                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-700 focus:bg-white transition-all"
                                 value={newFinBookingDate}
                                 onChange={(event) => setNewFinBookingDate(event.target.value)}
                                 required
@@ -9298,10 +9296,10 @@ export default function Page() {
                             </div>
 
                             <div>
-                              <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Kategorie *</label>
+                              <label className="block text-caption font-semibold text-slate-500 mb-2">Kategorie *</label>
                               <input
                                 type="text"
-                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white transition-all"
+                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white transition-all"
                                 placeholder="z.B. Festzelt, Gastro, Werbung"
                                 value={newFinCat}
                                 onChange={(e) => setNewFinCat(e.target.value)}
@@ -9309,10 +9307,10 @@ export default function Page() {
                             </div>
 
                             <div>
-                              <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Beschreibung *</label>
+                              <label className="block text-caption font-semibold text-slate-500 mb-2">Beschreibung *</label>
                               <input
                                 type="text"
-                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white transition-all"
+                                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-700 placeholder-slate-400 focus:bg-white transition-all"
                                 placeholder="z.B. Bandanzahlung, Plakate"
                                 value={newFinDesc}
                                 onChange={(e) => setNewFinDesc(e.target.value)}
@@ -9321,11 +9319,11 @@ export default function Page() {
 
                             <div className="grid grid-cols-2 gap-2">
                               <div>
-                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Summe *</label>
+                                <label className="block text-caption font-semibold text-slate-500 mb-2">Summe *</label>
                                 <input
                                   type="number"
                                   min={1}
-                                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-700 focus:bg-white transition-all"
+                                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-700 focus:bg-white transition-all"
                                   placeholder="in EUR"
                                   value={newFinAmount}
                                   onChange={(e) => setNewFinAmount(e.target.value)}
@@ -9333,9 +9331,9 @@ export default function Page() {
                               </div>
 
                               <div>
-                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">Status</label>
+                                <label className="block text-caption font-semibold text-slate-500 mb-2">Status</label>
                                 <select
-                                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-700 focus:bg-white transition-all"
+                                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none text-slate-700 focus:bg-white transition-all"
                                   value={newFinStatus}
                                   disabled={newFinType === 'revenue'}
                                   onChange={(e) => setNewFinStatus(e.target.value as any)}
@@ -9346,13 +9344,13 @@ export default function Page() {
                               </div>
                             </div>
 
-                            <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-3">
-                              <div className="flex items-start justify-between gap-3">
+                            <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 space-y-2">
+                              <div className="flex items-start justify-between gap-2">
                                 <div>
-                                  <p className="text-xs font-bold uppercase tracking-widest text-slate-500">Konto-Zuordnung</p>
-                                  <p className="mt-0.5 text-[10px] leading-normal text-slate-400">Optional einem Konto zuordnen oder auf mehrere Konten splitten.</p>
+                                  <p className="text-caption font-semibold text-slate-500">Konto-Zuordnung</p>
+                                  <p className="mt-2 text-caption text-slate-400">Optional einem Konto zuordnen oder auf mehrere Konten splitten.</p>
                                 </div>
-                                <label className="flex shrink-0 items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                                <label className="flex shrink-0 items-center gap-2 text-caption font-semibold text-slate-600">
                                   <input
                                     type="checkbox"
                                     checked={newFinUseSplit}
@@ -9371,12 +9369,12 @@ export default function Page() {
                               </div>
 
                               {!newFinUseSplit ? (
-                                <label className="block space-y-1">
-                                  <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Konto</span>
+                                <label className="block space-y-2">
+                                  <span className="text-caption font-semibold text-slate-500">Konto</span>
                                   <select
                                     value={newFinAccountId}
                                     onChange={(e) => setNewFinAccountId(e.target.value)}
-                                    className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none"
+                                    className="w-full bg-white border border-slate-200 rounded-lg px-4 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none"
                                   >
                                     <option value="">Nicht zugeordnet</option>
                                     {activeFinanceAccounts.map((account) => (
@@ -9391,7 +9389,7 @@ export default function Page() {
                                       <select
                                         value={split.accountId}
                                         onChange={(e) => updateFinanceSplit(index, { accountId: e.target.value })}
-                                        className="min-w-0 bg-white border border-slate-200 rounded-lg px-2 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none"
+                                        className="min-w-0 bg-white border border-slate-200 rounded-lg px-2 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none"
                                       >
                                         <option value="">Konto wählen</option>
                                         {activeFinanceAccounts.map((account) => (
@@ -9405,7 +9403,7 @@ export default function Page() {
                                         value={split.amount || ""}
                                         onChange={(e) => updateFinanceSplit(index, { amount: Number(e.target.value) })}
                                         placeholder="Betrag"
-                                        className="bg-white border border-slate-200 rounded-lg px-2 py-2 text-xs focus:ring-1 focus:ring-blue-600 focus:outline-none"
+                                        className="bg-white border border-slate-200 rounded-lg px-2 py-2 text-caption focus:ring-1 focus:ring-blue-600 focus:outline-none"
                                       />
                                       <button
                                         type="button"
@@ -9420,12 +9418,12 @@ export default function Page() {
                                   <button
                                     type="button"
                                     onClick={addFinanceSplitRow}
-                                    className="inline-flex w-full items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-600 hover:bg-slate-50"
+                                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption font-semibold text-slate-600 hover:bg-slate-50"
                                   >
                                     <Plus className="h-3.5 w-3.5" />
                                     Split-Zeile hinzufügen
                                   </button>
-                                  <p className="text-[10px] font-medium text-slate-500">
+                                  <p className="text-caption font-normal text-slate-500">
                                     Split-Summe: {newFinSplits.reduce((sum, split) => sum + (Number(split.amount) || 0), 0).toFixed(2)} € von {(Number(newFinAmount) || 0).toFixed(2)} €
                                   </p>
                                 </div>
@@ -9433,8 +9431,8 @@ export default function Page() {
                             </div>
 
                             {/* File Attachment Uploader */}
-                            <div className="space-y-1">
-                              <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                            <div className="space-y-2">
+                              <label className="block text-caption font-semibold text-slate-500 mb-2">
                                 Anhang / Beleg (z.B. Rechnung oder Angebot)
                               </label>
                               <div
@@ -9442,7 +9440,7 @@ export default function Page() {
                                 onDragOver={handleDrag}
                                 onDragLeave={handleDrag}
                                 onDrop={handleDrop}
-                                className={`border border-dashed rounded-lg p-3 text-center transition-all relative cursor-pointer ${
+                                className={`border border-dashed rounded-lg p-4 text-center transition-all relative cursor-pointer ${
                                   dragActive 
                                     ? 'border-blue-600 bg-blue-50/50' 
                                     : newFinAttachmentName 
@@ -9457,25 +9455,25 @@ export default function Page() {
                                   title=""
                                 />
                                 
-                                <div className="flex flex-col items-center space-y-1 pointer-events-none">
+                                <div className="flex flex-col items-center space-y-2 pointer-events-none">
                                   <Paperclip className={`w-4 h-4 ${
                                     newFinAttachmentName ? 'text-emerald-600 animate-bounce' : 'text-slate-400'
                                   }`} />
                                   {newFinAttachmentName ? (
-                                    <div className="space-y-0.5">
-                                      <p className="text-[11px] font-bold text-emerald-800 truncate max-w-[200px] mx-auto">
+                                    <div className="space-y-2">
+                                      <p className="text-caption font-semibold text-emerald-800 truncate max-w-[200px] mx-auto">
                                         {newFinAttachmentName}
                                       </p>
-                                      <p className="text-[10px] text-emerald-600 font-medium">
+                                      <p className="text-caption text-emerald-600 font-normal">
                                         Beleg bereit (Klicken zum Ändern)
                                       </p>
                                     </div>
                                   ) : (
-                                    <div className="space-y-0.5">
-                                      <p className="text-[11px] font-bold text-slate-650 leading-tight">
+                                    <div className="space-y-2">
+                                      <p className="text-caption font-semibold text-slate-700">
                                         Datei per Drag-and-Drop reinlegen
                                       </p>
-                                      <p className="text-[9px] text-slate-400">
+                                      <p className="text-caption text-slate-400">
                                         oder hier klicken zum Durchsuchen
                                       </p>
                                     </div>
@@ -9486,7 +9484,7 @@ export default function Page() {
 
                             <button
                               type="submit"
-                              className="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 px-4 rounded-lg shadow-sm transition-colors text-xs uppercase"
+                              className="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2 px-4 rounded-lg transition-colors text-caption"
                             >
                               Position verbuchen
                             </button>

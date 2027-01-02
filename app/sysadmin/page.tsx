@@ -365,9 +365,9 @@ export default function SysAdminPage() {
   if (!supabase) {
     return (
       <main className="min-h-screen bg-slate-50 p-6">
-        <div className="mx-auto max-w-xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h1 className="text-lg font-bold text-slate-900">Systemverwaltung</h1>
-          <p className="mt-2 text-sm text-slate-600">Supabase ist nicht konfiguriert.</p>
+        <div className="mx-auto max-w-xl rounded-xl border border-slate-200 bg-white p-6">
+          <h1 className="text-title font-semibold text-slate-900">Systemverwaltung</h1>
+          <p className="mt-2 text-body text-slate-600">Supabase ist nicht konfiguriert.</p>
         </div>
       </main>
     );
@@ -376,7 +376,7 @@ export default function SysAdminPage() {
   if (!authReady) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-slate-50 p-6">
-        <p className="text-sm font-semibold text-slate-500">Lade Systemverwaltung...</p>
+        <p className="text-body font-semibold text-slate-500">Lade Systemverwaltung...</p>
       </main>
     );
   }
@@ -384,70 +384,70 @@ export default function SysAdminPage() {
   if (!user) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-slate-50 p-6">
-        <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="mb-5 flex items-center gap-3">
-            <div className="rounded-lg bg-blue-50 p-3 text-blue-700">
+        <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6">
+          <div className="mb-6 flex items-center gap-2">
+            <div className="rounded-lg bg-blue-50 p-4 text-blue-700">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-lg font-bold text-slate-900">Systemverwaltung</h1>
-              <p className="text-xs text-slate-500">Nur für System-Admins.</p>
+              <h1 className="text-title font-semibold text-slate-900">Systemverwaltung</h1>
+              <p className="text-caption text-slate-500">Nur für System-Admins.</p>
             </div>
           </div>
 
-          <form onSubmit={handleLogin} className="space-y-3">
+          <form onSubmit={handleLogin} className="space-y-2">
             <input
               type="email"
               placeholder="E-Mail-Adresse"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:ring-1 focus:ring-blue-600"
+              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-body outline-none focus:ring-1 focus:ring-blue-600"
             />
             <input
               type="password"
               placeholder="Passwort"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:ring-1 focus:ring-blue-600"
+              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-body outline-none focus:ring-1 focus:ring-blue-600"
             />
             <button
               type="submit"
               disabled={authLoading || !email.trim() || !password}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-500"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-caption font-semibold text-white hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-500"
             >
               <LogIn className="h-4 w-4" />
               {authLoading ? "Anmelden..." : "Anmelden"}
             </button>
           </form>
 
-          {message && <p className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">{message}</p>}
+          {message && <p className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-4 text-caption text-slate-600">{message}</p>}
         </div>
       </main>
     );
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 p-4 text-slate-900 md:p-8">
+    <main className="min-h-screen bg-slate-50 fp-screen py-4 text-slate-900 md:py-8">
       <div className="mx-auto max-w-6xl space-y-6">
-        <header className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-3">
-            <div className="rounded-lg bg-blue-50 p-3 text-blue-700">
+        <header className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-6 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-center gap-2">
+            <div className="rounded-lg bg-blue-50 p-4 text-blue-700">
               <ShieldCheck className="h-6 w-6" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-slate-900">Systemverwaltung</h1>
-              <p className="text-xs text-slate-500">Vereine und ihre Vereins-Admins zentral verwalten.</p>
+              <h1 className="text-title font-semibold text-slate-900">Systemverwaltung</h1>
+              <p className="text-caption text-slate-500">Vereine und ihre Vereins-Admins zentral verwalten.</p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-600">{user.email}</span>
-            <Link href="/" className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold uppercase tracking-wider text-slate-700 hover:bg-slate-50">
+            <span className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-caption font-semibold text-slate-600">{user.email}</span>
+            <Link href="/" className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption font-semibold text-slate-700 hover:bg-slate-50">
               App öffnen
             </Link>
             <button
               type="button"
               onClick={handleLogout}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold uppercase tracking-wider text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption font-semibold text-slate-700 hover:bg-slate-50"
             >
               Abmelden
             </button>
@@ -455,7 +455,7 @@ export default function SysAdminPage() {
         </header>
 
         {message && (
-          <div className="rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm font-semibold text-blue-800">
+          <div className="rounded-xl border border-blue-100 bg-blue-50 p-4 text-body font-semibold text-blue-800">
             {message}
           </div>
         )}
@@ -463,42 +463,42 @@ export default function SysAdminPage() {
         <section>
           {showClubForm && (
             <FormDialog title="Verein anlegen" busy={loading} error={message} onClose={() => { setShowClubForm(false); setAdminPassword(""); }}>
-            <form onSubmit={handleCreateClub} className="space-y-3">
+            <form onSubmit={handleCreateClub} className="space-y-2">
               <input
                 type="text"
                 placeholder="Vereinsname"
                 value={clubName}
                 onChange={(event) => setClubName(event.target.value)}
-                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:ring-1 focus:ring-blue-600"
+                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-body outline-none focus:ring-1 focus:ring-blue-600"
               />
-              <div className="border-t border-slate-100 pt-3">
-                <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">Initialer Vereins-Admin</p>
+              <div className="border-t border-slate-100 pt-4">
+                <p className="mb-2 text-caption font-semibold text-slate-400">Initialer Vereins-Admin</p>
                 <input
                   type="text"
                   placeholder="Name des Admins"
                   value={adminFullName}
                   onChange={(event) => setAdminFullName(event.target.value)}
-                  className="mb-2 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:ring-1 focus:ring-blue-600"
+                  className="mb-2 w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-body outline-none focus:ring-1 focus:ring-blue-600"
                 />
                 <input
                   type="email"
                   placeholder="Admin E-Mail"
                   value={adminEmail}
                   onChange={(event) => setAdminEmail(event.target.value)}
-                  className="mb-2 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:ring-1 focus:ring-blue-600"
+                  className="mb-2 w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-body outline-none focus:ring-1 focus:ring-blue-600"
                 />
                 <input
                   type="password"
                   placeholder="Initiales Passwort"
                   value={adminPassword}
                   onChange={(event) => setAdminPassword(event.target.value)}
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:ring-1 focus:ring-blue-600"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-body outline-none focus:ring-1 focus:ring-blue-600"
                 />
               </div>
               <button
                 type="submit"
                 disabled={loading || !clubName.trim() || !adminEmail.trim() || !adminPassword}
-                className="w-full rounded-lg bg-slate-900 px-4 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-slate-800 disabled:bg-slate-200 disabled:text-slate-500"
+                className="w-full rounded-lg bg-slate-900 px-4 py-2 text-caption font-semibold text-white hover:bg-slate-800 disabled:bg-slate-200 disabled:text-slate-500"
               >
                 {loading ? "Wird angelegt..." : "Verein mit Admin anlegen"}
               </button>
@@ -506,18 +506,18 @@ export default function SysAdminPage() {
             </FormDialog>
           )}
 
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Building2 className="h-5 w-5 text-blue-600" />
-                <h2 className="text-sm font-bold uppercase tracking-wider text-slate-700">Vereine</h2>
+                <h2 className="text-body font-semibold text-slate-700">Vereine</h2>
               </div>
               <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={loadData}
                 disabled={loading}
-                className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-700 hover:bg-slate-50 disabled:text-slate-400"
+                className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-caption font-semibold text-slate-700 hover:bg-slate-50 disabled:text-slate-400"
               >
                 Aktualisieren
               </button>
@@ -529,45 +529,45 @@ export default function SysAdminPage() {
               placeholder="Verein suchen..."
               value={clubSearch}
               onChange={(event) => setClubSearch(event.target.value)}
-              className="mb-4 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:ring-1 focus:ring-blue-600"
+              className="mb-4 w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-body outline-none focus:ring-1 focus:ring-blue-600"
             />
 
-            <div className="space-y-3">
+            <div className="space-y-2">
               {visibleClubs.map((club) => {
                 const clubMembers = membersByClub.get(club.id) ?? [];
                 const adminCount = clubMembers.filter((member) => member.role?.name === "Admin").length;
                 const adminDraft = adminDraftByClub[club.id] ?? EMPTY_ADMIN_DRAFT;
                 return (
-                  <div key={club.id} className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
-                    <div className="flex flex-col gap-3 bg-slate-50 p-4 md:flex-row md:items-center md:justify-between">
-                      <div className="flex min-w-0 items-center gap-3">
-                        <div className="flex h-12 w-16 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white p-1">
+                  <div key={club.id} className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+                    <div className="flex flex-col gap-2 bg-slate-50 p-4 md:flex-row md:items-center md:justify-between">
+                      <div className="flex min-w-0 items-center gap-2">
+                        <div className="flex h-12 w-16 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white p-2">
                           {club.logoUrl ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img src={club.logoUrl} alt={`${club.name} Logo`} className="max-h-full max-w-full object-contain" />
                           ) : (
-                            <Building2 className="h-5 w-5 text-slate-300" />
+                            <Building2 className="h-5 w-5 text-slate-400" />
                           )}
                         </div>
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-bold text-slate-900">{club.name}</p>
-                          <p className="truncate text-[11px] text-slate-500">Slug: {club.slug}</p>
+                          <p className="truncate text-body font-semibold text-slate-900">{club.name}</p>
+                          <p className="truncate text-caption text-slate-500">Slug: {club.slug}</p>
                         </div>
                       </div>
                       <div className="flex flex-wrap gap-2">
-                        <span className={`rounded-full border px-2 py-1 text-[10px] font-bold uppercase tracking-wider ${club.status === "inactive" ? "border-amber-200 bg-amber-50 text-amber-700" : "border-emerald-100 bg-emerald-50 text-emerald-700"}`}>
+                        <span className={`rounded-full border px-2 py-2 text-caption font-semibold ${club.status === "inactive" ? "border-amber-200 bg-amber-50 text-amber-700" : "border-emerald-100 bg-emerald-50 text-emerald-700"}`}>
                           {club.status}
                         </span>
-                        <span className="rounded-full border border-slate-200 bg-white px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                        <span className="rounded-full border border-slate-200 bg-white px-2 py-2 text-caption font-semibold text-slate-500">
                           {clubMembers.length} Benutzer
                         </span>
                       </div>
                     </div>
 
                     <div className="grid gap-4 p-4 lg:grid-cols-[minmax(0,1fr)_auto]">
-                      <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                        <span className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-400">Logo</span>
-                        <span className="mb-2 block text-[10px] font-medium text-slate-500">PNG, JPG, WebP oder SVG, maximal 2 MB.</span>
+                      <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                        <span className="mb-2 block text-caption font-semibold text-slate-400">Logo</span>
+                        <span className="mb-2 block text-caption font-normal text-slate-500">PNG, JPG, WebP oder SVG, maximal 2 MB.</span>
                         <input
                           type="file"
                           accept="image/png,image/jpeg,image/webp,image/svg+xml"
@@ -576,17 +576,17 @@ export default function SysAdminPage() {
                             handleLogoUpload(club, event.target.files?.[0] ?? null);
                             event.currentTarget.value = "";
                           }}
-                          className="block w-full text-xs text-slate-600 file:mr-3 file:rounded-md file:border-0 file:bg-slate-900 file:px-3 file:py-2 file:text-xs file:font-bold file:uppercase file:tracking-wider file:text-white"
+                          className="block w-full text-caption text-slate-600 file:mr-4 file:rounded-md file:border-0 file:bg-slate-900 file:px-4 file:py-2 file:text-caption file:font-semibold file:text-white"
                         />
                       </div>
-                      <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                        <span className="mb-2 block text-[10px] font-bold uppercase tracking-wider text-slate-400">Status</span>
+                      <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+                        <span className="mb-2 block text-caption font-semibold text-slate-400">Status</span>
                         {club.status === "inactive" ? (
                           <button
                             type="button"
                             disabled={loading}
                             onClick={() => handleSetStatus(club, "active")}
-                            className="w-full rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-emerald-700 hover:bg-emerald-100 disabled:text-slate-400"
+                            className="w-full rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-caption font-semibold text-emerald-700 hover:bg-emerald-100 disabled:text-slate-400"
                           >
                             Reaktivieren
                           </button>
@@ -595,7 +595,7 @@ export default function SysAdminPage() {
                             type="button"
                             disabled={loading}
                             onClick={() => handleSetStatus(club, "inactive")}
-                            className="w-full rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-amber-700 hover:bg-amber-100 disabled:text-slate-400"
+                            className="w-full rounded-lg border border-amber-200 bg-amber-50 px-4 py-2 text-caption font-semibold text-amber-700 hover:bg-amber-100 disabled:text-slate-400"
                           >
                             Deaktivieren
                           </button>
@@ -604,18 +604,18 @@ export default function SysAdminPage() {
                     </div>
 
                     <div className="border-t border-slate-200 p-4">
-                      <div className="mb-2 flex items-center justify-between gap-3">
-                        <h3 className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Benutzer</h3>
-                        <span className="text-[10px] font-semibold text-slate-500">{clubMembers.length} zugeordnet · {adminCount} Admin</span>
+                      <div className="mb-2 flex items-center justify-between gap-2">
+                        <h3 className="text-headline font-semibold text-slate-900">Benutzer</h3>
+                        <span className="text-caption font-semibold text-slate-500">{clubMembers.length} zugeordnet · {adminCount} Admin</span>
                       </div>
 
                       {adminCount === 0 && (
-                        <div className="mb-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800">
+                        <div className="mb-2 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2 text-caption font-semibold text-amber-800">
                           Dieser Verein hat aktuell keinen Admin. Lege einen Admin an, damit der Verein wieder verwaltet werden kann.
                         </div>
                       )}
 
-                      <div className="mb-3 flex justify-end">
+                      <div className="mb-2 flex justify-end">
                         <AddButton onClick={() => { setMessage(""); setAdminClubId(club.id); }}>Vereins-Admin anlegen</AddButton>
                       </div>
                       {adminClubId === club.id && (
@@ -624,20 +624,20 @@ export default function SysAdminPage() {
                             setAdminClubId(null);
                             setAdminDraftByClub(current => ({ ...current, [club.id]: { ...current[club.id], password: "" } }));
                           }}>
-                        <form onSubmit={(event) => handleCreateClubAdmin(event, club)} className="grid gap-3 border-t border-blue-100 bg-white p-3 sm:grid-cols-2">
-                          <label className="space-y-1 sm:col-span-2">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Vollständiger Name</span>
+                        <form onSubmit={(event) => handleCreateClubAdmin(event, club)} className="grid gap-2 border-t border-blue-100 bg-white p-4 sm:grid-cols-2">
+                          <label className="space-y-2 sm:col-span-2">
+                            <span className="text-caption font-semibold text-slate-500">Vollständiger Name</span>
                             <input
                               type="text"
                               value={adminDraft.fullName}
                               onChange={(event) => updateAdminDraft(club.id, "fullName", event.target.value)}
                               placeholder="Name des Admins"
                               autoComplete="name"
-                              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:bg-white focus:ring-1 focus:ring-blue-600"
+                              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-body outline-none focus:bg-white focus:ring-1 focus:ring-blue-600"
                             />
                           </label>
-                          <label className="space-y-1">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">E-Mail-Adresse *</span>
+                          <label className="space-y-2">
+                            <span className="text-caption font-semibold text-slate-500">E-Mail-Adresse *</span>
                             <input
                               type="email"
                               required
@@ -645,27 +645,27 @@ export default function SysAdminPage() {
                               onChange={(event) => updateAdminDraft(club.id, "email", event.target.value)}
                               placeholder="admin@verein.de"
                               autoComplete="email"
-                              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:bg-white focus:ring-1 focus:ring-blue-600"
+                              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-body outline-none focus:bg-white focus:ring-1 focus:ring-blue-600"
                             />
                           </label>
-                          <label className="space-y-1">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Initiales Passwort</span>
+                          <label className="space-y-2">
+                            <span className="text-caption font-semibold text-slate-500">Initiales Passwort</span>
                             <input
                               type="password"
                               value={adminDraft.password}
                               onChange={(event) => updateAdminDraft(club.id, "password", event.target.value)}
                               placeholder="Nur für neuen Login"
                               autoComplete="new-password"
-                              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:bg-white focus:ring-1 focus:ring-blue-600"
+                              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-body outline-none focus:bg-white focus:ring-1 focus:ring-blue-600"
                             />
                           </label>
-                          <p className="text-[11px] leading-relaxed text-slate-500 sm:col-span-2">
+                          <p className="text-caption text-slate-500 sm:col-span-2">
                             Für einen neuen Login ist ein Passwort erforderlich. Existiert die E-Mail bereits, wird der Benutzer nur diesem Verein als Admin zugeordnet und behält sein bisheriges Passwort.
                           </p>
                           <button
                             type="submit"
                             disabled={loading || creatingAdminClubId !== null || !adminDraft.email.trim()}
-                            className="rounded-lg bg-blue-600 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-500 sm:col-span-2"
+                            className="rounded-lg bg-blue-600 px-4 py-2 text-caption font-semibold text-white hover:bg-blue-700 disabled:bg-slate-200 disabled:text-slate-500 sm:col-span-2"
                           >
                             {creatingAdminClubId === club.id ? "Admin wird angelegt ..." : "Admin anlegen"}
                           </button>
@@ -673,9 +673,9 @@ export default function SysAdminPage() {
                         </FormDialog>
                       )}
 
-                      <div className="space-y-1">
+                      <div className="space-y-2">
                       {clubMembers.map((member) => (
-                        <div key={`${member.club_id}-${member.user_id}`} className="grid grid-cols-1 gap-2 rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+                        <div key={`${member.club_id}-${member.user_id}`} className="grid grid-cols-1 gap-2 rounded-md border border-slate-200 bg-slate-50 px-4 py-2 text-caption text-slate-600 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
                           <div className="flex min-w-0 flex-wrap items-center gap-2">
                             <Users className="h-3.5 w-3.5 text-slate-400" />
                             <span className="font-semibold">{member.profile?.full_name || member.profile?.email || member.user_id}</span>
@@ -687,7 +687,7 @@ export default function SysAdminPage() {
                             type="button"
                             disabled={loading || member.user_id === user.id || (member.role?.name === "Admin" && adminCount <= 1)}
                             onClick={() => handleDeleteMember(club, member)}
-                            className="inline-flex w-full items-center justify-center gap-1 rounded-md border border-rose-200 bg-white px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-rose-700 hover:bg-rose-50 disabled:bg-slate-100 disabled:text-slate-400 sm:w-auto"
+                            className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-rose-200 bg-white px-2 py-2 text-caption font-semibold text-rose-700 hover:bg-rose-50 disabled:bg-slate-100 disabled:text-slate-400 sm:w-auto"
                             title={member.user_id === user.id
                               ? "Eigener Benutzer kann nicht gelöscht werden"
                               : member.role?.name === "Admin" && adminCount <= 1
@@ -700,7 +700,7 @@ export default function SysAdminPage() {
                         </div>
                       ))}
                       {clubMembers.length === 0 && (
-                        <p className="rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-500">
+                        <p className="rounded-md border border-slate-200 bg-slate-50 px-4 py-2 text-caption text-slate-500">
                           Noch keine Benutzer zugeordnet.
                         </p>
                       )}
@@ -708,9 +708,9 @@ export default function SysAdminPage() {
                     </div>
 
                     <div className="border-t border-rose-100 bg-rose-50/50 p-4">
-                      <div className="mb-3">
-                        <h3 className="text-[10px] font-bold uppercase tracking-wider text-rose-700">Gefahrenzone</h3>
-                        <p className="mt-1 text-xs leading-relaxed text-rose-700/80">
+                      <div className="mb-2">
+                        <h3 className="text-caption font-semibold text-rose-700">Gefahrenzone</h3>
+                        <p className="mt-2 text-caption text-rose-700">
                           Das endgültige Löschen entfernt den Verein inklusive zugehöriger Vereinsdaten.
                         </p>
                       </div>
@@ -720,13 +720,13 @@ export default function SysAdminPage() {
                           placeholder={`Zum Löschen: ${club.name}`}
                           value={deleteConfirmByClub[club.id] ?? ""}
                           onChange={(event) => setDeleteConfirmByClub((current) => ({ ...current, [club.id]: event.target.value }))}
-                          className="min-w-0 rounded-lg border border-rose-200 bg-white px-3 py-2 text-xs outline-none focus:ring-1 focus:ring-rose-500"
+                          className="min-w-0 rounded-lg border border-rose-200 bg-white px-4 py-2 text-caption outline-none focus:ring-1 focus:ring-rose-500"
                         />
                         <button
                           type="button"
                           disabled={loading || (deleteConfirmByClub[club.id] ?? "") !== club.name}
                           onClick={() => handleDeleteClub(club)}
-                          className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-rose-700 hover:bg-rose-100 disabled:bg-slate-100 disabled:text-slate-400"
+                          className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-caption font-semibold text-rose-700 hover:bg-rose-100 disabled:bg-slate-100 disabled:text-slate-400"
                         >
                           Endgültig löschen
                         </button>
@@ -737,13 +737,13 @@ export default function SysAdminPage() {
               })}
 
               {clubs.length > 0 && visibleClubs.length === 0 && (
-                <p className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-500">
+                <p className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-body text-slate-500">
                   Keine Vereine zur Suche gefunden.
                 </p>
               )}
 
               {clubs.length === 0 && (
-                <p className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-500">
+                <p className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-body text-slate-500">
                   Noch keine Vereine vorhanden.
                 </p>
               )}
